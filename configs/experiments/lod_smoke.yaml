@@ -1,0 +1,20 @@
+# Small opt-in smoke suite. Paired arms intentionally share seed and cuda_safe level.
+name: lod_smoke
+runs:
+  - {dataset: cwru, variants: [within_3HP], seeds: [0]}
+models:
+  - {tag: phyq_nomed, config: phyq_paper, overrides: [model.prefilter.enabled=false]}
+  - {tag: phyq_lsl_front, config: phyq_paper, overrides: [model.prefilter.enabled=false, model.score.enabled=true, model.score.placement=front]}
+seeds: [0]
+overrides:
+  - train.epochs=2
+  - train.min_epochs=1
+  - train.amp=false
+  - save_checkpoint=true
+  - cuda_safe=1
+  - eval.noise_types=[white,sas1.5,student3]
+  - eval.snr_modes=[absolute]
+  - eval.snrs=[0,-6]
+  - eval.snr_convention=gsnr
+  - eval.report_nonfinite=true
+  - selection.snr_convention=gsnr

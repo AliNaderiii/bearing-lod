@@ -35,9 +35,12 @@ size, every model sees the identical noisy test set -> paired tests.
 """
 from __future__ import annotations
 
+import math
+import re
 import zlib
 from typing import Optional, Sequence
 
+import numpy as np
 import torch
 
 
@@ -98,9 +101,55 @@ def _recorded(shape, gen: Optional[torch.Generator], device) -> torch.Tensor:
     return bank[idx].view(B, C, L).to(device)
 
 
+def _parameterized_noise(shape, kind: str, gen: Optional[torch.Generator], device) -> Optional[torch.Tensor]:
+    """Float64 CPU generation for heavy-tailed families; legacy generators are untouched."""
+    sas = re.fullmatch(r"sas(0(?:\.\d+)?|1(?:\.\d+)?|2(?:\.0+)?)", kind)
+    ca = re.fullmatch(r"classa(0?\.\d+|1(?:\.0+)?)_(0?\.\d+|1(?:\.0+)?)", kind)
+    student = re.fullmatch(r"student(0?\.\d+|1(?:\.\d+)?|2(?:\.\d+)?|3(?:\.\d+)?|5(?:\.\d+)?)", kind)
+    if not (sas or ca or student):
+        return None
+    if gen is None:
+        seed = int(torch.randint(0, 2**63 - 1, (1,)).item())
+    else:
+        seed = int(torch.randint(0, 2**63 - 1, (1,), generator=gen, device="cpu").item())
+    rng = np.random.default_rng(seed)
+    B, C, L = shape
+    if sas:
+        alpha = float(sas.group(1))
+        if not (0 < alpha <= 2):
+            raise ValueError(f"SαS alpha must be in (0, 2], got {alpha}")
+        v = rng.uniform(-np.pi / 2, np.pi / 2, size=(B, C, L))
+        w = rng.exponential(1.0, size=(B, C, L))
+        if abs(alpha - 1.0) < 1e-12:
+            arr = np.tan(v)
+        elif abs(alpha - 2.0) < 1e-12:
+            arr = np.sqrt(2.0) * rng.standard_normal((B, C, L))
+        else:
+            arr = (np.sin(alpha * v) / np.cos(v) ** (1.0 / alpha)
+                   * (np.cos((1.0 - alpha) * v) / w) ** ((1.0 - alpha) / alpha))
+        arr = np.clip(arr, -1e15, 1e15)  # finite compute guard; declared truncation of the far tail
+    elif ca:
+        A, Gamma = map(float, ca.groups())
+        if A <= 0 or Gamma <= 0:
+            raise ValueError(f"Class-A parameters must be positive, got A={A}, Gamma={Gamma}")
+        m = rng.poisson(A, size=(B, C, L))
+        var = (m / A + Gamma) / (1.0 + Gamma)
+        arr = rng.standard_normal((B, C, L)) * np.sqrt(var)
+    else:
+        nu = float(student.group(1))
+        if nu <= 0:
+            raise ValueError(f"Student-t degrees of freedom must be positive, got nu={nu}")
+        arr = rng.standard_t(nu, size=(B, C, L))
+    arr = np.clip(np.asarray(arr, dtype=np.float64), -1e15, 1e15)
+    return torch.from_numpy(arr).to(device=device, dtype=torch.float32)
+
+
 def _unit_noise(shape, kind: str, gen: Optional[torch.Generator], device, impulse_p: float = 0.01) -> torch.Tensor:
     B, C, L = shape
-    if kind == "white":
+    parameterized = _parameterized_noise(shape, kind, gen, device)
+    if parameterized is not None:
+        n = parameterized
+    elif kind == "white":
         n = torch.randn(shape, generator=gen, device=device)
     elif kind == "pink":
         w = torch.randn(shape, generator=gen, device=device)
@@ -126,9 +175,17 @@ def _unit_noise(shape, kind: str, gen: Optional[torch.Generator], device, impuls
     return n / p.sqrt()
 
 
+def _gpower_unit(n: torch.Tensor) -> torch.Tensor:
+    """Normalize so 2*exp(EulerGamma)*S0^2=1, independently per window/channel."""
+    cg = math.exp(0.5772156649015329)
+    s0 = torch.exp(torch.log(n.abs() + 1e-30).mean(dim=-1, keepdim=True))
+    return n / (2.0 * cg * s0.square()).sqrt().clamp_min(1e-30)
+
+
 def add_noise(x: torch.Tensor, snr_db, kind: str = "white", mode: str = "relative",
-              ref_power: Optional[torch.Tensor] = None, gen: Optional[torch.Generator] = None) -> torch.Tensor:
-    """x: (B, C, L). snr_db: scalar or (B,) tensor. ref_power: (C,) for absolute mode."""
+              ref_power: Optional[torch.Tensor] = None, gen: Optional[torch.Generator] = None,
+              convention: str = "power") -> torch.Tensor:
+    """x: (B, C, L). snr_db: scalar or (B,) tensor. convention=power|gsnr."""
     B, C, L = x.shape
     x = x.float()
     if not torch.is_tensor(snr_db):
@@ -142,9 +199,20 @@ def add_noise(x: torch.Tensor, snr_db, kind: str = "white", mode: str = "relativ
         p_sig = ref_power.to(x.device, torch.float32).view(1, C, 1).expand(B, C, 1)
     else:
         raise ValueError(f"Unknown SNR mode '{mode}'")
+    if convention not in ("power", "gsnr"):
+        raise ValueError(f"Unknown SNR convention {convention!r}; expected power|gsnr")
+    if convention == "power":
+        sas_match = re.fullmatch(r"sas([0-9.]+)", kind)
+        student_match = re.fullmatch(r"student([0-9.]+)", kind)
+        if sas_match and float(sas_match.group(1)) < 2.0:
+            raise ValueError(f"Infinite-variance noise {kind!r} requires convention='gsnr'")
+        if student_match and float(student_match.group(1)) <= 2.0:
+            raise ValueError(f"Infinite-variance noise {kind!r} requires convention='gsnr'")
     p_noise = p_sig / (10.0 ** (snr_db / 10.0))
     gdev = gen.device if gen is not None else x.device
     n = _unit_noise((B, C, L), kind, gen, gdev).to(x.device)
+    if convention == "gsnr":
+        n = _gpower_unit(n)
     return x + n * p_noise.sqrt()
 
 
@@ -158,13 +226,14 @@ def eval_generator(base_seed: int, snr: float, kind: str, batch_id: int) -> torc
 class TrainNoiseAugment:
     """On-the-fly training augmentation: random SNR per sample, random type, mode relative/absolute/mixed."""
 
-    def __init__(self, cfg: dict, ref_power: Optional[torch.Tensor]):
+    def __init__(self, cfg: dict, ref_power: Optional[torch.Tensor], convention: str = "power"):
         self.enabled = bool(cfg.get("enabled", False))
         self.p = float(cfg.get("prob", 0.8))
         self.snr_range = tuple(cfg.get("snr_range", (-10.0, 10.0)))
         self.types: Sequence[str] = cfg.get("types", ["white"])
         self.mode = cfg.get("mode", "relative")
         self.ref_power = ref_power
+        self.convention = str(cfg.get("snr_convention", convention))
 
     def __call__(self, x: torch.Tensor) -> torch.Tensor:
         if not self.enabled:
@@ -177,5 +246,5 @@ class TrainNoiseAugment:
         mode = self.mode
         if mode == "mixed":   # half of the batches relative, half absolute SNR
             mode = "relative" if torch.rand(1).item() < 0.5 else "absolute"
-        xn = add_noise(x, snr, kind, mode, self.ref_power)
+        xn = add_noise(x, snr, kind, mode, self.ref_power, convention=self.convention)
         return apply * xn + (1 - apply) * x

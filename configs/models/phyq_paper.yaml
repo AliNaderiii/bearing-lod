@@ -10,6 +10,12 @@ model:
   fusion: gated          # gated (original) | mean (fixed weight 0.5; ablation of the gate)
   act: metaacon          # metaacon | relu
   input_norm: instance   # instance (Eq. 8) | none (only the global train-fitted scaling)
+  score:
+    enabled: false
+    placement: front
+    form: rational
+    deriv_channel: false
+    whiten: false
   prefilter:             # Neural MED (original LearnedFilter), fitted on TRAIN windows only, then frozen
     enabled: true
     epochs: 3

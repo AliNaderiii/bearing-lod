@@ -1,0 +1,27 @@
+# Tier A confirmatory suite. Freeze the run manifest and preregistration before test evaluation.
+name: lod
+runs:
+  - {dataset: cwru, variants: [within_0HP, within_1HP, within_2HP, within_3HP], seeds: [0, 1, 2]}
+  - {dataset: ims, variants: [chrono], seeds: [0, 1, 2]}
+  - {dataset: nrel, variants: [expwise], seeds: [0, 1, 2]}
+  - {dataset: sdust, variants: [chrono], seeds: [0, 1, 2]}
+  - {dataset: pu, variants: [fold0, fold1, fold2, fold3, fold4], seeds: [0, 1]}
+  - {dataset: pu, variants: [art2real], seeds: [0, 1, 2]}
+models:
+  - {tag: phyq_nomed, config: phyq_paper, overrides: [model.prefilter.enabled=false]}
+  - {tag: phyq_lsl_front, config: phyq_paper, overrides: [model.prefilter.enabled=false, model.score.enabled=true, model.score.placement=front]}
+  - {tag: phyq_lsl_all, config: phyq_paper, overrides: [model.prefilter.enabled=false, model.score.enabled=true, model.score.placement=all]}
+  - {tag: phyq_rc_imp, config: phyq_paper, overrides: [model.prefilter.enabled=false, model.eqc_clip=9, "train.noise_aug.types=[white, impacts]"]}
+  - {tag: phyq_linear, config: phyq_paper, overrides: [model.prefilter.enabled=false, model.quad=false]}
+  - {tag: noquad_lsl, config: phyq_paper, overrides: [model.prefilter.enabled=false, model.quad=false, model.score.enabled=true, model.score.placement=front]}
+seeds: [0, 1, 2]
+overrides:
+  - train.amp=false
+  - save_checkpoint=true
+  - cuda_safe=1
+  - eval.noise_types=[white,pink,impulsive,sas1.0,sas1.5,sas1.8,classa0.1_0.01,student1.5,student3,student5]
+  - eval.snr_modes=[absolute,relative]
+  - eval.snrs=[0,-6,-10]
+  - eval.snr_convention=gsnr
+  - eval.report_nonfinite=true
+  - selection.snr_convention=gsnr

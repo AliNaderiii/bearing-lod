@@ -1,0 +1,639 @@
+{
+  "seed": 41,
+  "noise_seed": 9041,
+  "theta": 0.5,
+  "trials_per_hypothesis": 300,
+  "signal": "unit-variance AR(1), rho=0.8 for rates; random-phase AM carrier for order comparison",
+  "stable_parameterization": "CMS symmetric, characteristic function exp(-|t|^alpha)",
+  "auc_direction": "larger statistic favors H1; no post-hoc flipping",
+  "rows": [
+    {
+      "alpha": 1.0,
+      "n": 256,
+      "trials_per_hypothesis": 300,
+      "theta": 0.5,
+      "method": "energy",
+      "auc": 0.4874222222222222,
+      "ci95_stratified": [
+        0.44156416666666665,
+        0.5321363888888889
+      ]
+    },
+    {
+      "alpha": 1.0,
+      "n": 256,
+      "trials_per_hypothesis": 300,
+      "theta": 0.5,
+      "method": "offdiag",
+      "auc": 0.5295111111111112,
+      "ci95_stratified": [
+        0.4838736111111111,
+        0.5754125
+      ]
+    },
+    {
+      "alpha": 1.0,
+      "n": 256,
+      "trials_per_hypothesis": 300,
+      "theta": 0.5,
+      "method": "huber_offdiag",
+      "auc": 0.6952222222222222,
+      "ci95_stratified": [
+        0.6525188888888889,
+        0.7371575
+      ]
+    },
+    {
+      "alpha": 1.0,
+      "n": 1024,
+      "trials_per_hypothesis": 300,
+      "theta": 0.5,
+      "method": "energy",
+      "auc": 0.5043888888888889,
+      "ci95_stratified": [
+        0.4581591666666667,
+        0.5502458333333333
+      ]
+    },
+    {
+      "alpha": 1.0,
+      "n": 1024,
+      "trials_per_hypothesis": 300,
+      "theta": 0.5,
+      "method": "offdiag",
+      "auc": 0.5395,
+      "ci95_stratified": [
+        0.4927547222222222,
+        0.5860727777777777
+      ]
+    },
+    {
+      "alpha": 1.0,
+      "n": 1024,
+      "trials_per_hypothesis": 300,
+      "theta": 0.5,
+      "method": "huber_offdiag",
+      "auc": 0.8297,
+      "ci95_stratified": [
+        0.798406111111111,
+        0.8611675
+      ]
+    },
+    {
+      "alpha": 1.0,
+      "n": 4096,
+      "trials_per_hypothesis": 300,
+      "theta": 0.5,
+      "method": "energy",
+      "auc": 0.5210333333333333,
+      "ci95_stratified": [
+        0.4731513888888889,
+        0.5659341666666666
+      ]
+    },
+    {
+      "alpha": 1.0,
+      "n": 4096,
+      "trials_per_hypothesis": 300,
+      "theta": 0.5,
+      "method": "offdiag",
+      "auc": 0.5517888888888889,
+      "ci95_stratified": [
+        0.5045544444444444,
+        0.5972119444444444
+      ]
+    },
+    {
+      "alpha": 1.0,
+      "n": 4096,
+      "trials_per_hypothesis": 300,
+      "theta": 0.5,
+      "method": "huber_offdiag",
+      "auc": 0.9807777777777777,
+      "ci95_stratified": [
+        0.9720663888888889,
+        0.9879788888888889
+      ]
+    },
+    {
+      "alpha": 1.5,
+      "n": 256,
+      "trials_per_hypothesis": 300,
+      "theta": 0.5,
+      "method": "energy",
+      "auc": 0.5245,
+      "ci95_stratified": [
+        0.47831805555555557,
+        0.5715791666666666
+      ]
+    },
+    {
+      "alpha": 1.5,
+      "n": 256,
+      "trials_per_hypothesis": 300,
+      "theta": 0.5,
+      "method": "offdiag",
+      "auc": 0.6007222222222223,
+      "ci95_stratified": [
+        0.5531327777777778,
+        0.6442530555555555
+      ]
+    },
+    {
+      "alpha": 1.5,
+      "n": 256,
+      "trials_per_hypothesis": 300,
+      "theta": 0.5,
+      "method": "huber_offdiag",
+      "auc": 0.7914111111111111,
+      "ci95_stratified": [
+        0.7549,
+        0.8247155555555555
+      ]
+    },
+    {
+      "alpha": 1.5,
+      "n": 1024,
+      "trials_per_hypothesis": 300,
+      "theta": 0.5,
+      "method": "energy",
+      "auc": 0.4965888888888889,
+      "ci95_stratified": [
+        0.4488063888888889,
+        0.5402908333333334
+      ]
+    },
+    {
+      "alpha": 1.5,
+      "n": 1024,
+      "trials_per_hypothesis": 300,
+      "theta": 0.5,
+      "method": "offdiag",
+      "auc": 0.6579555555555555,
+      "ci95_stratified": [
+        0.6136766666666666,
+        0.7010683333333333
+      ]
+    },
+    {
+      "alpha": 1.5,
+      "n": 1024,
+      "trials_per_hypothesis": 300,
+      "theta": 0.5,
+      "method": "huber_offdiag",
+      "auc": 0.9389666666666666,
+      "ci95_stratified": [
+        0.9207333333333333,
+        0.9564672222222222
+      ]
+    },
+    {
+      "alpha": 1.5,
+      "n": 4096,
+      "trials_per_hypothesis": 300,
+      "theta": 0.5,
+      "method": "energy",
+      "auc": 0.48002222222222224,
+      "ci95_stratified": [
+        0.434575,
+        0.5249127777777778
+      ]
+    },
+    {
+      "alpha": 1.5,
+      "n": 4096,
+      "trials_per_hypothesis": 300,
+      "theta": 0.5,
+      "method": "offdiag",
+      "auc": 0.6854,
+      "ci95_stratified": [
+        0.6425266666666666,
+        0.7283138888888889
+      ]
+    },
+    {
+      "alpha": 1.5,
+      "n": 4096,
+      "trials_per_hypothesis": 300,
+      "theta": 0.5,
+      "method": "huber_offdiag",
+      "auc": 0.9992333333333333,
+      "ci95_stratified": [
+        0.9978777777777778,
+        0.9999666666666667
+      ]
+    },
+    {
+      "alpha": 1.8,
+      "n": 256,
+      "trials_per_hypothesis": 300,
+      "theta": 0.5,
+      "method": "energy",
+      "auc": 0.5801111111111111,
+      "ci95_stratified": [
+        0.5356283333333333,
+        0.625441111111111
+      ]
+    },
+    {
+      "alpha": 1.8,
+      "n": 256,
+      "trials_per_hypothesis": 300,
+      "theta": 0.5,
+      "method": "offdiag",
+      "auc": 0.7225666666666667,
+      "ci95_stratified": [
+        0.6802219444444444,
+        0.762515
+      ]
+    },
+    {
+      "alpha": 1.8,
+      "n": 256,
+      "trials_per_hypothesis": 300,
+      "theta": 0.5,
+      "method": "huber_offdiag",
+      "auc": 0.7994111111111111,
+      "ci95_stratified": [
+        0.7626508333333333,
+        0.8345702777777778
+      ]
+    },
+    {
+      "alpha": 1.8,
+      "n": 1024,
+      "trials_per_hypothesis": 300,
+      "theta": 0.5,
+      "method": "energy",
+      "auc": 0.5988,
+      "ci95_stratified": [
+        0.5546311111111111,
+        0.6443394444444444
+      ]
+    },
+    {
+      "alpha": 1.8,
+      "n": 1024,
+      "trials_per_hypothesis": 300,
+      "theta": 0.5,
+      "method": "offdiag",
+      "auc": 0.8728666666666667,
+      "ci95_stratified": [
+        0.8437294444444444,
+        0.900273611111111
+      ]
+    },
+    {
+      "alpha": 1.8,
+      "n": 1024,
+      "trials_per_hypothesis": 300,
+      "theta": 0.5,
+      "method": "huber_offdiag",
+      "auc": 0.9572888888888889,
+      "ci95_stratified": [
+        0.9422886111111111,
+        0.9705225
+      ]
+    },
+    {
+      "alpha": 1.8,
+      "n": 4096,
+      "trials_per_hypothesis": 300,
+      "theta": 0.5,
+      "method": "energy",
+      "auc": 0.5474555555555556,
+      "ci95_stratified": [
+        0.5001091666666666,
+        0.5922255555555556
+      ]
+    },
+    {
+      "alpha": 1.8,
+      "n": 4096,
+      "trials_per_hypothesis": 300,
+      "theta": 0.5,
+      "method": "offdiag",
+      "auc": 0.9557,
+      "ci95_stratified": [
+        0.9368441666666667,
+        0.9727891666666667
+      ]
+    },
+    {
+      "alpha": 1.8,
+      "n": 4096,
+      "trials_per_hypothesis": 300,
+      "theta": 0.5,
+      "method": "huber_offdiag",
+      "auc": 0.9996777777777778,
+      "ci95_stratified": [
+        0.9991441666666666,
+        1.0
+      ]
+    },
+    {
+      "alpha": 2.0,
+      "n": 256,
+      "trials_per_hypothesis": 300,
+      "theta": 0.5,
+      "method": "energy",
+      "auc": 0.8148,
+      "ci95_stratified": [
+        0.7807936111111111,
+        0.8463455555555556
+      ]
+    },
+    {
+      "alpha": 2.0,
+      "n": 256,
+      "trials_per_hypothesis": 300,
+      "theta": 0.5,
+      "method": "offdiag",
+      "auc": 0.8467777777777777,
+      "ci95_stratified": [
+        0.8144930555555555,
+        0.8762891666666667
+      ]
+    },
+    {
+      "alpha": 2.0,
+      "n": 256,
+      "trials_per_hypothesis": 300,
+      "theta": 0.5,
+      "method": "huber_offdiag",
+      "auc": 0.8206888888888889,
+      "ci95_stratified": [
+        0.7877875,
+        0.8526569444444445
+      ]
+    },
+    {
+      "alpha": 2.0,
+      "n": 1024,
+      "trials_per_hypothesis": 300,
+      "theta": 0.5,
+      "method": "energy",
+      "auc": 0.9737222222222223,
+      "ci95_stratified": [
+        0.9618197222222222,
+        0.9840138888888889
+      ]
+    },
+    {
+      "alpha": 2.0,
+      "n": 1024,
+      "trials_per_hypothesis": 300,
+      "theta": 0.5,
+      "method": "offdiag",
+      "auc": 0.9772444444444445,
+      "ci95_stratified": [
+        0.9668877777777778,
+        0.9863594444444445
+      ]
+    },
+    {
+      "alpha": 2.0,
+      "n": 1024,
+      "trials_per_hypothesis": 300,
+      "theta": 0.5,
+      "method": "huber_offdiag",
+      "auc": 0.9677222222222223,
+      "ci95_stratified": [
+        0.9542272222222222,
+        0.978845
+      ]
+    },
+    {
+      "alpha": 2.0,
+      "n": 4096,
+      "trials_per_hypothesis": 300,
+      "theta": 0.5,
+      "method": "energy",
+      "auc": 0.9998,
+      "ci95_stratified": [
+        0.9994333333333333,
+        1.0
+      ]
+    },
+    {
+      "alpha": 2.0,
+      "n": 4096,
+      "trials_per_hypothesis": 300,
+      "theta": 0.5,
+      "method": "offdiag",
+      "auc": 1.0,
+      "ci95_stratified": [
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "alpha": 2.0,
+      "n": 4096,
+      "trials_per_hypothesis": 300,
+      "theta": 0.5,
+      "method": "huber_offdiag",
+      "auc": 1.0,
+      "ci95_stratified": [
+        1.0,
+        1.0
+      ]
+    }
+  ],
+  "detector_order_rows": [
+    {
+      "alpha": 1.0,
+      "n_samples": 2048,
+      "trials_per_hypothesis": 300,
+      "theta": 0.5,
+      "gsnr_db": -6.0,
+      "bandpass_fir_taps": 31,
+      "bandpass_cycles_per_sample": [
+        0.1,
+        0.24
+      ],
+      "huber_k": 1.5,
+      "validation_trials_per_hypothesis": 150,
+      "validation_seed": 17042,
+      "validation_noise_seed": 36042,
+      "clip_c_grid": [
+        1.0,
+        3.0,
+        5.0,
+        9.0,
+        15.0,
+        30.0
+      ],
+      "validation_auc_by_c": {
+        "1.0": 0.9049333333333334,
+        "3.0": 0.8597777777777778,
+        "5.0": 0.8297777777777777,
+        "9.0": 0.7933333333333333,
+        "15.0": 0.7638222222222222,
+        "30.0": 0.7247555555555556
+      },
+      "selected_clip_c": 1.0,
+      "huber_pre_bp": {
+        "auc": 0.9999888888888889,
+        "ci95": [
+          0.9999333333333333,
+          1.0
+        ],
+        "deflection": 8.538810200918139
+      },
+      "post_bp_clip_selected": {
+        "auc": 0.9407777777777778,
+        "ci95": [
+          0.9221994444444445,
+          0.9566338888888889
+        ],
+        "deflection": 2.5622671527359113
+      },
+      "post_bp_clip_c9": {
+        "auc": 0.8375,
+        "ci95": [
+          0.8057763888888889,
+          0.8686797222222222
+        ],
+        "deflection": 1.6028165429978078
+      }
+    },
+    {
+      "alpha": 1.5,
+      "n_samples": 2048,
+      "trials_per_hypothesis": 300,
+      "theta": 0.5,
+      "gsnr_db": -6.0,
+      "bandpass_fir_taps": 31,
+      "bandpass_cycles_per_sample": [
+        0.1,
+        0.24
+      ],
+      "huber_k": 1.5,
+      "validation_trials_per_hypothesis": 150,
+      "validation_seed": 17042,
+      "validation_noise_seed": 36042,
+      "clip_c_grid": [
+        1.0,
+        3.0,
+        5.0,
+        9.0,
+        15.0,
+        30.0
+      ],
+      "validation_auc_by_c": {
+        "1.0": 0.9999555555555556,
+        "3.0": 0.9998666666666667,
+        "5.0": 0.9991111111111111,
+        "9.0": 0.9943555555555555,
+        "15.0": 0.9798666666666667,
+        "30.0": 0.9406666666666667
+      },
+      "selected_clip_c": 1.0,
+      "huber_pre_bp": {
+        "auc": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "deflection": 11.284198078037418
+      },
+      "post_bp_clip_selected": {
+        "auc": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "deflection": 8.385127266728427
+      },
+      "post_bp_clip_c9": {
+        "auc": 0.9962222222222222,
+        "ci95": [
+          0.9933552777777778,
+          0.9984222222222222
+        ],
+        "deflection": 5.189928314396301
+      }
+    },
+    {
+      "alpha": 1.8,
+      "n_samples": 2048,
+      "trials_per_hypothesis": 300,
+      "theta": 0.5,
+      "gsnr_db": -6.0,
+      "bandpass_fir_taps": 31,
+      "bandpass_cycles_per_sample": [
+        0.1,
+        0.24
+      ],
+      "huber_k": 1.5,
+      "validation_trials_per_hypothesis": 150,
+      "validation_seed": 17042,
+      "validation_noise_seed": 36042,
+      "clip_c_grid": [
+        1.0,
+        3.0,
+        5.0,
+        9.0,
+        15.0,
+        30.0
+      ],
+      "validation_auc_by_c": {
+        "1.0": 1.0,
+        "3.0": 1.0,
+        "5.0": 1.0,
+        "9.0": 1.0,
+        "15.0": 0.9998222222222222,
+        "30.0": 0.9974222222222222
+      },
+      "selected_clip_c": 1.0,
+      "huber_pre_bp": {
+        "auc": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "deflection": 11.995272608679816
+      },
+      "post_bp_clip_selected": {
+        "auc": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "deflection": 11.685169647175382
+      },
+      "post_bp_clip_c9": {
+        "auc": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "deflection": 8.843763245648912
+      }
+    }
+  ],
+  "git_sha": "c83cbe86b807f49acb0d59142cf371c44cca1e54",
+  "working_tree_dirty": true,
+  "code_sha256": "3f6b2abf2b6060249b8b149a1897ff6303c34899fb369ed543f9289fd98ee44b",
+  "arguments": {
+    "trials": 300,
+    "seed": 41,
+    "noise_seed": 9041,
+    "theta": 0.5,
+    "alphas": [
+      1.0,
+      1.5,
+      1.8,
+      2.0
+    ],
+    "lengths": [
+      256,
+      1024,
+      4096
+    ],
+    "bootstrap": 2000,
+    "base_git_sha": "c83cbe86b807f49acb0d59142cf371c44cca1e54",
+    "out": "results/lod_pilot/e0_heavytail_v2.json"
+  }
+}

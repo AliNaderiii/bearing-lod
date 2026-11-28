@@ -50,6 +50,8 @@ selection:                    # early stopping / model selection on VALIDATION o
   batch_size: 256
 
 eval:
+  snr_convention: power       # power (legacy, default) | gsnr (geometric SNR for heavy-tailed families)
+  report_nonfinite: false
   batch_size: 256             # keep fixed: noise realisations are tied to batches
   noise_seed: 12345
   noise_types: [white]

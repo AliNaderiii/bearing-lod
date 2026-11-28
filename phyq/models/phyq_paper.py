@@ -35,6 +35,8 @@ import torch.nn as nn
 import torch.nn.functional as F
 import torch.nn.init as init
 
+from .score import LearnableScore, LearnableWhitening
+
 
 # ============================================================ original components (verbatim logic)
 class MetaAconC(nn.Module):
@@ -94,6 +96,7 @@ class QuadraticConv1d(nn.Module):
             self.c = nn.Parameter(torch.zeros(out_channels))
         else:
             self.register_parameter("c", None)
+        self.input_score = None
         self.reset_parameters()
 
     def reset_parameters(self):
@@ -108,6 +111,8 @@ class QuadraticConv1d(nn.Module):
             init.zeros_(self.c)
 
     def forward(self, x):
+        if self.input_score is not None:
+            x = self.input_score(x)
         out = self.conv_r(x) * self.conv_g(x) + self.conv_b(x * x)
         out = out + self.c.view(1, -1, 1) if self.c is not None else out
         if self.clip is not None:
@@ -268,7 +273,21 @@ class PhyQTransNet(nn.Module):
             raise ValueError("width_mult must be > 0")
         c1, c2, c3 = (max(4, int(round(c * wm / 4)) * 4) for c in (32, 64, 128))
         self.width_mult = wm
-        self.stem = nn.Sequential(_conv(quad, in_ch, c1, 15, 2, 7, clip), nn.BatchNorm1d(c1), _act(act, c1),
+        scfg = cfg.get("score", {}) or {}
+        self.score_enabled = bool(scfg.get("enabled", False))
+        self.score_placement = str(scfg.get("placement", "front"))
+        if self.score_enabled and self.score_placement not in ("front", "all"):
+            raise ValueError("model.score.placement must be front|all")
+        if self.score_enabled and self.score_placement == "all" and bool(scfg.get("deriv_channel", False)):
+            raise ValueError("model.score.deriv_channel currently supports front placement only")
+        self.score_whitener = LearnableWhitening(in_ch) if self.score_enabled and bool(scfg.get("whiten", False)) else None
+        self.score_front = LearnableScore(in_ch, form=str(scfg.get("form", "rational")),
+                                          deriv_channel=bool(scfg.get("deriv_channel", False)),
+                                          bounded=bool(scfg.get("bounded", True))) \
+            if self.score_enabled and self.score_placement == "front" else None
+        self.score_h = self.score_fused = self.score_deep = None
+        stem_in = in_ch * (2 if self.score_front is not None and bool(scfg.get("deriv_channel", False)) else 1)
+        self.stem = nn.Sequential(_conv(quad, stem_in, c1, 15, 2, 7, clip), nn.BatchNorm1d(c1), _act(act, c1),
                                   nn.MaxPool1d(2))
         self.branch_1 = nn.Sequential(_conv(quad, c1, c2, 31, 1, 15, clip), nn.BatchNorm1d(c2), _act(act, c2), nn.MaxPool1d(2))
         self.branch_2 = nn.Sequential(_conv(quad, c1, c2, 15, 1, 7, clip), nn.BatchNorm1d(c2), _act(act, c2), nn.MaxPool1d(2))
@@ -295,6 +314,13 @@ class PhyQTransNet(nn.Module):
         self.classifier = nn.Sequential(nn.LayerNorm(128), nn.Dropout(0.3), nn.Linear(128, n_classes))
         self.streams = ["deep", "stats"] if self.use_stats else ["deep"]
         self.last_alpha = None
+        if self.score_enabled and self.score_placement == "all":
+            for block in (self.stem, self.branch_1, self.branch_2, self.branch_3, self.deep_stage):
+                for layer in block.modules():
+                    if isinstance(layer, QuadraticConv1d):
+                        layer.input_score = LearnableScore(layer.conv_r.in_channels,
+                                                            form=str(scfg.get("form", "rational")),
+                                                            bounded=bool(scfg.get("bounded", True)))
         self._init_weights()
 
     def _init_weights(self):        # original
@@ -361,6 +387,8 @@ class PhyQTransNet(nn.Module):
     def forward(self, x):
         x = self._apply_prefilter(x)
         xs = x
+        if self.score_whitener is not None:
+            xs = self.score_whitener(xs)
         if self.input_norm == "instance":                 # Eq. (8)
             xs = (x - x.mean(-1, keepdim=True)) / (x.std(-1, keepdim=True) + 1e-5)
         elif self.input_norm == "robust":                 # E3: median / MAD (impulse-insensitive scale)
@@ -369,9 +397,18 @@ class PhyQTransNet(nn.Module):
                 med = xf.median(dim=-1, keepdim=True).values
                 mad = (xf - med).abs().median(dim=-1, keepdim=True).values
                 xs = ((xf - med) / (1.4826 * mad + 1e-5)).to(x.dtype)
+        if self.score_front is not None:
+            xs = self.score_front(xs)
         h = self.stem(xs)
+        if self.score_h is not None:
+            h = self.score_h(h)
         fused = (self.branch_1(h) + self.branch_2(h) + self.branch_3(h)) / 3.0
-        cnn_out = self.width_proj(self.deep_stage(self.fusion_conv(fused)))
+        if self.score_fused is not None:
+            fused = self.score_fused(fused)
+        deep_in = self.fusion_conv(fused)
+        if self.score_deep is not None:
+            deep_in = self.score_deep(deep_in)
+        cnn_out = self.width_proj(self.deep_stage(deep_in))
         if self.use_tf:
             t = cnn_out.permute(0, 2, 1)
             t = t + self.pos_embedding[:, :t.size(1), :].to(t.dtype)

@@ -1,0 +1,17 @@
+# DRSN-CW comparator is limited to CWRU as preregistered.
+name: lod_tierB_drsn
+runs:
+  - {dataset: cwru, variants: [within_0HP, within_1HP, within_2HP, within_3HP], seeds: [0, 1, 2]}
+models:
+  - {tag: drsn_cw, config: drsn}
+seeds: [0, 1, 2]
+overrides:
+  - train.amp=false
+  - save_checkpoint=true
+  - cuda_safe=1
+  - eval.noise_types=[white,pink,impulsive,sas1.0,sas1.5,sas1.8,classa0.1_0.01,student1.5,student3,student5]
+  - eval.snr_modes=[absolute,relative]
+  - eval.snrs=[0,-6,-10]
+  - eval.snr_convention=gsnr
+  - eval.report_nonfinite=true
+  - selection.snr_convention=gsnr
