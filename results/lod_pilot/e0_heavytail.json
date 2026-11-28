@@ -1,0 +1,224 @@
+{
+  "seed": 41,
+  "noise_seed": 9041,
+  "signal": "unit-variance AR(1), rho=0.8",
+  "stable_parameterization": "CMS symmetric, characteristic function exp(-|t|^alpha)",
+  "rows": [
+    {
+      "alpha": 1.0,
+      "n": 256,
+      "trials_per_hypothesis": 300,
+      "theta": 0.5,
+      "method": "energy",
+      "auc": 0.5002,
+      "ci95_percentile": [
+        0.45386361111111106,
+        0.5458872222222222
+      ]
+    },
+    {
+      "alpha": 1.0,
+      "n": 256,
+      "trials_per_hypothesis": 300,
+      "theta": 0.5,
+      "method": "offdiag",
+      "auc": 0.5007222222222223,
+      "ci95_percentile": [
+        0.4514866666666667,
+        0.5468391666666667
+      ]
+    },
+    {
+      "alpha": 1.0,
+      "n": 256,
+      "trials_per_hypothesis": 300,
+      "theta": 0.5,
+      "method": "huber_offdiag",
+      "auc": 0.6942333333333334,
+      "ci95_percentile": [
+        0.6510302777777778,
+        0.7368897222222223
+      ]
+    },
+    {
+      "alpha": 1.0,
+      "n": 1024,
+      "trials_per_hypothesis": 300,
+      "theta": 0.5,
+      "method": "energy",
+      "auc": 0.5116333333333334,
+      "ci95_percentile": [
+        0.46461888888888886,
+        0.5589513888888888
+      ]
+    },
+    {
+      "alpha": 1.0,
+      "n": 1024,
+      "trials_per_hypothesis": 300,
+      "theta": 0.5,
+      "method": "offdiag",
+      "auc": 0.5229444444444444,
+      "ci95_percentile": [
+        0.4758997222222222,
+        0.5696597222222222
+      ]
+    },
+    {
+      "alpha": 1.0,
+      "n": 1024,
+      "trials_per_hypothesis": 300,
+      "theta": 0.5,
+      "method": "huber_offdiag",
+      "auc": 0.8582555555555555,
+      "ci95_percentile": [
+        0.8287513888888889,
+        0.8865925
+      ]
+    },
+    {
+      "alpha": 1.0,
+      "n": 4096,
+      "trials_per_hypothesis": 300,
+      "theta": 0.5,
+      "method": "energy",
+      "auc": 0.5244333333333333,
+      "ci95_percentile": [
+        0.47782833333333335,
+        0.5711747222222222
+      ]
+    },
+    {
+      "alpha": 1.0,
+      "n": 4096,
+      "trials_per_hypothesis": 300,
+      "theta": 0.5,
+      "method": "offdiag",
+      "auc": 0.5093222222222222,
+      "ci95_percentile": [
+        0.4614841666666667,
+        0.5536269444444444
+      ]
+    },
+    {
+      "alpha": 1.0,
+      "n": 4096,
+      "trials_per_hypothesis": 300,
+      "theta": 0.5,
+      "method": "huber_offdiag",
+      "auc": 0.9916888888888888,
+      "ci95_percentile": [
+        0.9868111111111111,
+        0.9958336111111111
+      ]
+    },
+    {
+      "alpha": 1.5,
+      "n": 256,
+      "trials_per_hypothesis": 300,
+      "theta": 0.5,
+      "method": "energy",
+      "auc": 0.5005555555555555,
+      "ci95_percentile": [
+        0.45689305555555554,
+        0.5460438888888888
+      ]
+    },
+    {
+      "alpha": 1.5,
+      "n": 256,
+      "trials_per_hypothesis": 300,
+      "theta": 0.5,
+      "method": "offdiag",
+      "auc": 0.5939444444444445,
+      "ci95_percentile": [
+        0.5470952777777778,
+        0.6411811111111111
+      ]
+    },
+    {
+      "alpha": 1.5,
+      "n": 256,
+      "trials_per_hypothesis": 300,
+      "theta": 0.5,
+      "method": "huber_offdiag",
+      "auc": 0.781,
+      "ci95_percentile": [
+        0.7463077777777778,
+        0.8172227777777777
+      ]
+    },
+    {
+      "alpha": 1.5,
+      "n": 1024,
+      "trials_per_hypothesis": 300,
+      "theta": 0.5,
+      "method": "energy",
+      "auc": 0.5039888888888888,
+      "ci95_percentile": [
+        0.45781833333333344,
+        0.5496444444444444
+      ]
+    },
+    {
+      "alpha": 1.5,
+      "n": 1024,
+      "trials_per_hypothesis": 300,
+      "theta": 0.5,
+      "method": "offdiag",
+      "auc": 0.6277555555555555,
+      "ci95_percentile": [
+        0.5835063888888888,
+        0.6716447222222223
+      ]
+    },
+    {
+      "alpha": 1.5,
+      "n": 1024,
+      "trials_per_hypothesis": 300,
+      "theta": 0.5,
+      "method": "huber_offdiag",
+      "auc": 0.9557,
+      "ci95_percentile": [
+        0.9410658333333334,
+        0.9692113888888889
+      ]
+    },
+    {
+      "alpha": 1.5,
+      "n": 4096,
+      "trials_per_hypothesis": 300,
+      "theta": 0.5,
+      "method": "energy",
+      "auc": 0.5327,
+      "ci95_percentile": [
+        0.4872161111111112,
+        0.5812469444444445
+      ]
+    },
+    {
+      "alpha": 1.5,
+      "n": 4096,
+      "trials_per_hypothesis": 300,
+      "theta": 0.5,
+      "method": "offdiag",
+      "auc": 0.6729666666666667,
+      "ci95_percentile": [
+        0.6296925,
+        0.7160116666666667
+      ]
+    },
+    {
+      "alpha": 1.5,
+      "n": 4096,
+      "trials_per_hypothesis": 300,
+      "theta": 0.5,
+      "method": "huber_offdiag",
+      "auc": 0.9994,
+      "ci95_percentile": [
+        0.9984105555555556,
+        0.9999777777777777
+      ]
+    }
+  ]
+}
