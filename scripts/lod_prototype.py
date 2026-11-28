@@ -173,7 +173,7 @@ def auc(pos, neg):
     return float((r[: len(pos)].sum() - len(pos) * (len(pos) + 1) / 2) / (len(pos) * len(neg)))
 
 
-def pilot(n: int, seed: int = 31):
+def pilot(n: int, seed: int = 31, noise_seed: int = 1000):
     from scipy.signal import firwin, lfilter
     from phyq.sim.bearing_sim import SimConfig, simulate_one
     sm = _sm()
@@ -206,7 +206,7 @@ def pilot(n: int, seed: int = 31):
     rows = []
     for kind, kw, conv in settings:
         for snr in (0, -6):
-            nrng = np.random.default_rng(1000 + snr)
+            nrng = np.random.default_rng(noise_seed + snr)
             noisy = {c: add_noise_np(data[c][0], kind, snr, nrng, conv, **kw) for c in data}
             res = []
             for pname, P in pipelines.items():
@@ -257,13 +257,16 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("cmd", choices=["pilot", "selftest"])
     ap.add_argument("--n", type=int, default=100)
+    ap.add_argument("--seed", type=int, default=31, help="signal/simulator RNG seed")
+    ap.add_argument("--noise-seed", type=int, default=1000, help="independent base seed for noise realizations")
     a = ap.parse_args()
     if a.cmd == "selftest":
         selftest()
     else:
         import json
-        rows = pilot(a.n)
+        rows = pilot(a.n, seed=a.seed, noise_seed=a.noise_seed)
         out = ROOT / "results" / "lod_pilot"
         out.mkdir(parents=True, exist_ok=True)
-        (out / "pilot_detector_auc.json").write_text(json.dumps(rows, indent=1))
+        payload = {"n_per_class": a.n, "seed": a.seed, "noise_seed": a.noise_seed, "rows": rows}
+        (out / "pilot_detector_auc.json").write_text(json.dumps(payload, indent=2))
         print("->", out / "pilot_detector_auc.json")
