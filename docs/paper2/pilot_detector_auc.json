@@ -1,0 +1,660 @@
+[
+ {
+  "noise": "gaussian",
+  "conv": "power",
+  "snr": 0,
+  "pipeline": "square law (EQC / paper 1)",
+  "auc": 1.0
+ },
+ {
+  "noise": "gaussian",
+  "conv": "power",
+  "snr": 0,
+  "pipeline": "clipped square (paper-1 RC)",
+  "auc": 1.0
+ },
+ {
+  "noise": "gaussian",
+  "conv": "power",
+  "snr": 0,
+  "pipeline": "log square",
+  "auc": 1.0
+ },
+ {
+  "noise": "gaussian",
+  "conv": "power",
+  "snr": 0,
+  "pipeline": "ReLU (linear law)",
+  "auc": 1.0
+ },
+ {
+  "noise": "gaussian",
+  "conv": "power",
+  "snr": 0,
+  "pipeline": "LO: Huber k=1.5 -> BP -> square",
+  "auc": 0.999
+ },
+ {
+  "noise": "gaussian",
+  "conv": "power",
+  "snr": 0,
+  "pipeline": "LO: Cauchy g=2u/(1+u^2) -> BP -> square",
+  "auc": 0.921
+ },
+ {
+  "noise": "gaussian",
+  "conv": "power",
+  "snr": 0,
+  "pipeline": "LO: sign (Laplace LO) -> BP -> square",
+  "auc": 0.934
+ },
+ {
+  "noise": "gaussian",
+  "conv": "power",
+  "snr": -6,
+  "pipeline": "square law (EQC / paper 1)",
+  "auc": 0.988
+ },
+ {
+  "noise": "gaussian",
+  "conv": "power",
+  "snr": -6,
+  "pipeline": "clipped square (paper-1 RC)",
+  "auc": 0.987
+ },
+ {
+  "noise": "gaussian",
+  "conv": "power",
+  "snr": -6,
+  "pipeline": "log square",
+  "auc": 0.982
+ },
+ {
+  "noise": "gaussian",
+  "conv": "power",
+  "snr": -6,
+  "pipeline": "ReLU (linear law)",
+  "auc": 0.983
+ },
+ {
+  "noise": "gaussian",
+  "conv": "power",
+  "snr": -6,
+  "pipeline": "LO: Huber k=1.5 -> BP -> square",
+  "auc": 0.966
+ },
+ {
+  "noise": "gaussian",
+  "conv": "power",
+  "snr": -6,
+  "pipeline": "LO: Cauchy g=2u/(1+u^2) -> BP -> square",
+  "auc": 0.811
+ },
+ {
+  "noise": "gaussian",
+  "conv": "power",
+  "snr": -6,
+  "pipeline": "LO: sign (Laplace LO) -> BP -> square",
+  "auc": 0.78
+ },
+ {
+  "noise": "bg",
+  "conv": "power",
+  "snr": 0,
+  "pipeline": "square law (EQC / paper 1)",
+  "auc": 0.981
+ },
+ {
+  "noise": "bg",
+  "conv": "power",
+  "snr": 0,
+  "pipeline": "clipped square (paper-1 RC)",
+  "auc": 1.0
+ },
+ {
+  "noise": "bg",
+  "conv": "power",
+  "snr": 0,
+  "pipeline": "log square",
+  "auc": 1.0
+ },
+ {
+  "noise": "bg",
+  "conv": "power",
+  "snr": 0,
+  "pipeline": "ReLU (linear law)",
+  "auc": 0.999
+ },
+ {
+  "noise": "bg",
+  "conv": "power",
+  "snr": 0,
+  "pipeline": "LO: Huber k=1.5 -> BP -> square",
+  "auc": 1.0
+ },
+ {
+  "noise": "bg",
+  "conv": "power",
+  "snr": 0,
+  "pipeline": "LO: Cauchy g=2u/(1+u^2) -> BP -> square",
+  "auc": 0.916
+ },
+ {
+  "noise": "bg",
+  "conv": "power",
+  "snr": 0,
+  "pipeline": "LO: sign (Laplace LO) -> BP -> square",
+  "auc": 0.974
+ },
+ {
+  "noise": "bg",
+  "conv": "power",
+  "snr": -6,
+  "pipeline": "square law (EQC / paper 1)",
+  "auc": 0.721
+ },
+ {
+  "noise": "bg",
+  "conv": "power",
+  "snr": -6,
+  "pipeline": "clipped square (paper-1 RC)",
+  "auc": 1.0
+ },
+ {
+  "noise": "bg",
+  "conv": "power",
+  "snr": -6,
+  "pipeline": "log square",
+  "auc": 0.998
+ },
+ {
+  "noise": "bg",
+  "conv": "power",
+  "snr": -6,
+  "pipeline": "ReLU (linear law)",
+  "auc": 0.977
+ },
+ {
+  "noise": "bg",
+  "conv": "power",
+  "snr": -6,
+  "pipeline": "LO: Huber k=1.5 -> BP -> square",
+  "auc": 1.0
+ },
+ {
+  "noise": "bg",
+  "conv": "power",
+  "snr": -6,
+  "pipeline": "LO: Cauchy g=2u/(1+u^2) -> BP -> square",
+  "auc": 0.932
+ },
+ {
+  "noise": "bg",
+  "conv": "power",
+  "snr": -6,
+  "pipeline": "LO: sign (Laplace LO) -> BP -> square",
+  "auc": 0.961
+ },
+ {
+  "noise": "sas",
+  "alpha": 1.8,
+  "conv": "gsnr",
+  "snr": 0,
+  "pipeline": "square law (EQC / paper 1)",
+  "auc": 0.889
+ },
+ {
+  "noise": "sas",
+  "alpha": 1.8,
+  "conv": "gsnr",
+  "snr": 0,
+  "pipeline": "clipped square (paper-1 RC)",
+  "auc": 1.0
+ },
+ {
+  "noise": "sas",
+  "alpha": 1.8,
+  "conv": "gsnr",
+  "snr": 0,
+  "pipeline": "log square",
+  "auc": 0.999
+ },
+ {
+  "noise": "sas",
+  "alpha": 1.8,
+  "conv": "gsnr",
+  "snr": 0,
+  "pipeline": "ReLU (linear law)",
+  "auc": 0.981
+ },
+ {
+  "noise": "sas",
+  "alpha": 1.8,
+  "conv": "gsnr",
+  "snr": 0,
+  "pipeline": "LO: Huber k=1.5 -> BP -> square",
+  "auc": 0.999
+ },
+ {
+  "noise": "sas",
+  "alpha": 1.8,
+  "conv": "gsnr",
+  "snr": 0,
+  "pipeline": "LO: Cauchy g=2u/(1+u^2) -> BP -> square",
+  "auc": 0.943
+ },
+ {
+  "noise": "sas",
+  "alpha": 1.8,
+  "conv": "gsnr",
+  "snr": 0,
+  "pipeline": "LO: sign (Laplace LO) -> BP -> square",
+  "auc": 0.945
+ },
+ {
+  "noise": "sas",
+  "alpha": 1.8,
+  "conv": "gsnr",
+  "snr": -6,
+  "pipeline": "square law (EQC / paper 1)",
+  "auc": 0.745
+ },
+ {
+  "noise": "sas",
+  "alpha": 1.8,
+  "conv": "gsnr",
+  "snr": -6,
+  "pipeline": "clipped square (paper-1 RC)",
+  "auc": 0.953
+ },
+ {
+  "noise": "sas",
+  "alpha": 1.8,
+  "conv": "gsnr",
+  "snr": -6,
+  "pipeline": "log square",
+  "auc": 0.94
+ },
+ {
+  "noise": "sas",
+  "alpha": 1.8,
+  "conv": "gsnr",
+  "snr": -6,
+  "pipeline": "ReLU (linear law)",
+  "auc": 0.892
+ },
+ {
+  "noise": "sas",
+  "alpha": 1.8,
+  "conv": "gsnr",
+  "snr": -6,
+  "pipeline": "LO: Huber k=1.5 -> BP -> square",
+  "auc": 0.971
+ },
+ {
+  "noise": "sas",
+  "alpha": 1.8,
+  "conv": "gsnr",
+  "snr": -6,
+  "pipeline": "LO: Cauchy g=2u/(1+u^2) -> BP -> square",
+  "auc": 0.852
+ },
+ {
+  "noise": "sas",
+  "alpha": 1.8,
+  "conv": "gsnr",
+  "snr": -6,
+  "pipeline": "LO: sign (Laplace LO) -> BP -> square",
+  "auc": 0.806
+ },
+ {
+  "noise": "sas",
+  "alpha": 1.5,
+  "conv": "gsnr",
+  "snr": 0,
+  "pipeline": "square law (EQC / paper 1)",
+  "auc": 0.651
+ },
+ {
+  "noise": "sas",
+  "alpha": 1.5,
+  "conv": "gsnr",
+  "snr": 0,
+  "pipeline": "clipped square (paper-1 RC)",
+  "auc": 0.986
+ },
+ {
+  "noise": "sas",
+  "alpha": 1.5,
+  "conv": "gsnr",
+  "snr": 0,
+  "pipeline": "log square",
+  "auc": 0.959
+ },
+ {
+  "noise": "sas",
+  "alpha": 1.5,
+  "conv": "gsnr",
+  "snr": 0,
+  "pipeline": "ReLU (linear law)",
+  "auc": 0.832
+ },
+ {
+  "noise": "sas",
+  "alpha": 1.5,
+  "conv": "gsnr",
+  "snr": 0,
+  "pipeline": "LO: Huber k=1.5 -> BP -> square",
+  "auc": 0.998
+ },
+ {
+  "noise": "sas",
+  "alpha": 1.5,
+  "conv": "gsnr",
+  "snr": 0,
+  "pipeline": "LO: Cauchy g=2u/(1+u^2) -> BP -> square",
+  "auc": 0.949
+ },
+ {
+  "noise": "sas",
+  "alpha": 1.5,
+  "conv": "gsnr",
+  "snr": 0,
+  "pipeline": "LO: sign (Laplace LO) -> BP -> square",
+  "auc": 0.945
+ },
+ {
+  "noise": "sas",
+  "alpha": 1.5,
+  "conv": "gsnr",
+  "snr": -6,
+  "pipeline": "square law (EQC / paper 1)",
+  "auc": 0.533
+ },
+ {
+  "noise": "sas",
+  "alpha": 1.5,
+  "conv": "gsnr",
+  "snr": -6,
+  "pipeline": "clipped square (paper-1 RC)",
+  "auc": 0.784
+ },
+ {
+  "noise": "sas",
+  "alpha": 1.5,
+  "conv": "gsnr",
+  "snr": -6,
+  "pipeline": "log square",
+  "auc": 0.742
+ },
+ {
+  "noise": "sas",
+  "alpha": 1.5,
+  "conv": "gsnr",
+  "snr": -6,
+  "pipeline": "ReLU (linear law)",
+  "auc": 0.642
+ },
+ {
+  "noise": "sas",
+  "alpha": 1.5,
+  "conv": "gsnr",
+  "snr": -6,
+  "pipeline": "LO: Huber k=1.5 -> BP -> square",
+  "auc": 0.967
+ },
+ {
+  "noise": "sas",
+  "alpha": 1.5,
+  "conv": "gsnr",
+  "snr": -6,
+  "pipeline": "LO: Cauchy g=2u/(1+u^2) -> BP -> square",
+  "auc": 0.865
+ },
+ {
+  "noise": "sas",
+  "alpha": 1.5,
+  "conv": "gsnr",
+  "snr": -6,
+  "pipeline": "LO: sign (Laplace LO) -> BP -> square",
+  "auc": 0.79
+ },
+ {
+  "noise": "sas",
+  "alpha": 1.0,
+  "conv": "gsnr",
+  "snr": 0,
+  "pipeline": "square law (EQC / paper 1)",
+  "auc": 0.497
+ },
+ {
+  "noise": "sas",
+  "alpha": 1.0,
+  "conv": "gsnr",
+  "snr": 0,
+  "pipeline": "clipped square (paper-1 RC)",
+  "auc": 0.677
+ },
+ {
+  "noise": "sas",
+  "alpha": 1.0,
+  "conv": "gsnr",
+  "snr": 0,
+  "pipeline": "log square",
+  "auc": 0.591
+ },
+ {
+  "noise": "sas",
+  "alpha": 1.0,
+  "conv": "gsnr",
+  "snr": 0,
+  "pipeline": "ReLU (linear law)",
+  "auc": 0.516
+ },
+ {
+  "noise": "sas",
+  "alpha": 1.0,
+  "conv": "gsnr",
+  "snr": 0,
+  "pipeline": "LO: Huber k=1.5 -> BP -> square",
+  "auc": 0.998
+ },
+ {
+  "noise": "sas",
+  "alpha": 1.0,
+  "conv": "gsnr",
+  "snr": 0,
+  "pipeline": "LO: Cauchy g=2u/(1+u^2) -> BP -> square",
+  "auc": 0.957
+ },
+ {
+  "noise": "sas",
+  "alpha": 1.0,
+  "conv": "gsnr",
+  "snr": 0,
+  "pipeline": "LO: sign (Laplace LO) -> BP -> square",
+  "auc": 0.92
+ },
+ {
+  "noise": "sas",
+  "alpha": 1.0,
+  "conv": "gsnr",
+  "snr": -6,
+  "pipeline": "square law (EQC / paper 1)",
+  "auc": 0.499
+ },
+ {
+  "noise": "sas",
+  "alpha": 1.0,
+  "conv": "gsnr",
+  "snr": -6,
+  "pipeline": "clipped square (paper-1 RC)",
+  "auc": 0.477
+ },
+ {
+  "noise": "sas",
+  "alpha": 1.0,
+  "conv": "gsnr",
+  "snr": -6,
+  "pipeline": "log square",
+  "auc": 0.473
+ },
+ {
+  "noise": "sas",
+  "alpha": 1.0,
+  "conv": "gsnr",
+  "snr": -6,
+  "pipeline": "ReLU (linear law)",
+  "auc": 0.474
+ },
+ {
+  "noise": "sas",
+  "alpha": 1.0,
+  "conv": "gsnr",
+  "snr": -6,
+  "pipeline": "LO: Huber k=1.5 -> BP -> square",
+  "auc": 0.953
+ },
+ {
+  "noise": "sas",
+  "alpha": 1.0,
+  "conv": "gsnr",
+  "snr": -6,
+  "pipeline": "LO: Cauchy g=2u/(1+u^2) -> BP -> square",
+  "auc": 0.902
+ },
+ {
+  "noise": "sas",
+  "alpha": 1.0,
+  "conv": "gsnr",
+  "snr": -6,
+  "pipeline": "LO: sign (Laplace LO) -> BP -> square",
+  "auc": 0.789
+ },
+ {
+  "noise": "class_a",
+  "A": 0.1,
+  "Gamma": 0.01,
+  "conv": "power",
+  "snr": 0,
+  "pipeline": "square law (EQC / paper 1)",
+  "auc": 1.0
+ },
+ {
+  "noise": "class_a",
+  "A": 0.1,
+  "Gamma": 0.01,
+  "conv": "power",
+  "snr": 0,
+  "pipeline": "clipped square (paper-1 RC)",
+  "auc": 1.0
+ },
+ {
+  "noise": "class_a",
+  "A": 0.1,
+  "Gamma": 0.01,
+  "conv": "power",
+  "snr": 0,
+  "pipeline": "log square",
+  "auc": 1.0
+ },
+ {
+  "noise": "class_a",
+  "A": 0.1,
+  "Gamma": 0.01,
+  "conv": "power",
+  "snr": 0,
+  "pipeline": "ReLU (linear law)",
+  "auc": 1.0
+ },
+ {
+  "noise": "class_a",
+  "A": 0.1,
+  "Gamma": 0.01,
+  "conv": "power",
+  "snr": 0,
+  "pipeline": "LO: Huber k=1.5 -> BP -> square",
+  "auc": 1.0
+ },
+ {
+  "noise": "class_a",
+  "A": 0.1,
+  "Gamma": 0.01,
+  "conv": "power",
+  "snr": 0,
+  "pipeline": "LO: Cauchy g=2u/(1+u^2) -> BP -> square",
+  "auc": 0.888
+ },
+ {
+  "noise": "class_a",
+  "A": 0.1,
+  "Gamma": 0.01,
+  "conv": "power",
+  "snr": 0,
+  "pipeline": "LO: sign (Laplace LO) -> BP -> square",
+  "auc": 0.947
+ },
+ {
+  "noise": "class_a",
+  "A": 0.1,
+  "Gamma": 0.01,
+  "conv": "power",
+  "snr": -6,
+  "pipeline": "square law (EQC / paper 1)",
+  "auc": 0.917
+ },
+ {
+  "noise": "class_a",
+  "A": 0.1,
+  "Gamma": 0.01,
+  "conv": "power",
+  "snr": -6,
+  "pipeline": "clipped square (paper-1 RC)",
+  "auc": 0.991
+ },
+ {
+  "noise": "class_a",
+  "A": 0.1,
+  "Gamma": 0.01,
+  "conv": "power",
+  "snr": -6,
+  "pipeline": "log square",
+  "auc": 0.99
+ },
+ {
+  "noise": "class_a",
+  "A": 0.1,
+  "Gamma": 0.01,
+  "conv": "power",
+  "snr": -6,
+  "pipeline": "ReLU (linear law)",
+  "auc": 0.981
+ },
+ {
+  "noise": "class_a",
+  "A": 0.1,
+  "Gamma": 0.01,
+  "conv": "power",
+  "snr": -6,
+  "pipeline": "LO: Huber k=1.5 -> BP -> square",
+  "auc": 1.0
+ },
+ {
+  "noise": "class_a",
+  "A": 0.1,
+  "Gamma": 0.01,
+  "conv": "power",
+  "snr": -6,
+  "pipeline": "LO: Cauchy g=2u/(1+u^2) -> BP -> square",
+  "auc": 0.904
+ },
+ {
+  "noise": "class_a",
+  "A": 0.1,
+  "Gamma": 0.01,
+  "conv": "power",
+  "snr": -6,
+  "pipeline": "LO: sign (Laplace LO) -> BP -> square",
+  "auc": 0.948
+ }
+]

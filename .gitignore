@@ -1,0 +1,12 @@
+configs/paths.yaml
+cache/
+results/
+checkpoints/
+/data/
+.venv/
+__pycache__/
+*.pyc
+*.log
+.pytest_cache/
+*.pt
+*.ckpt
