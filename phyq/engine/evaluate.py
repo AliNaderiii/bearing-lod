@@ -31,7 +31,7 @@ def predict(model, ds, device, batch_size: int = 256, snr: Optional[float] = Non
             g = eval_generator(noise_seed, float(snr), kind, b)
             clean = x.float()
             x = add_noise(clean, float(snr), kind, mode, ref_power, gen=g, convention=snr_convention)
-            if return_gsnr:
+            if return_gsnr or (return_info and snr_convention == "gsnr"):
                 noise = x.float() - clean
                 s0 = torch.exp(torch.log(noise.abs() + 1e-30).mean(-1))
                 cg = float(np.exp(0.5772156649015329))
