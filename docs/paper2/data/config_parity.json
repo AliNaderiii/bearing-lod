@@ -1,0 +1,1430 @@
+{
+ "paper1_root": "D:\\PhyQ-Bearing\\results",
+ "suites": [
+  "lod_tierA",
+  "lod_tierB_wdcnn",
+  "lod_tierB_classbd",
+  "lod_tierB_drsn"
+ ],
+ "checks": [
+  {
+   "dataset": "cwru",
+   "variant": "within_0HP",
+   "model_tag": "classbd",
+   "reference": "D:\\PhyQ-Bearing\\results\\main_tuned\\cwru\\within_0HP\\classbd\\seed0\\config.yaml",
+   "changed": [
+    {
+     "key": "data.channels",
+     "paper2": [
+      "DE"
+     ],
+     "reference": [
+      "DE",
+      "FE"
+     ]
+    }
+   ],
+   "only_paper2": [],
+   "only_paper1": [],
+   "status": "FAIL"
+  },
+  {
+   "dataset": "cwru",
+   "variant": "within_0HP",
+   "model_tag": "classbd_lsl",
+   "reference": "paper-2 partner classbd",
+   "changed": [],
+   "status": "OK"
+  },
+  {
+   "dataset": "cwru",
+   "variant": "within_0HP",
+   "model_tag": "drsn_cw",
+   "reference": "D:\\PhyQ-Bearing\\results\\main_tuned\\cwru\\within_0HP\\drsn\\seed0\\config.yaml",
+   "changed": [
+    {
+     "key": "data.channels",
+     "paper2": [
+      "DE"
+     ],
+     "reference": [
+      "DE",
+      "FE"
+     ]
+    }
+   ],
+   "only_paper2": [],
+   "only_paper1": [],
+   "status": "FAIL"
+  },
+  {
+   "dataset": "cwru",
+   "variant": "within_0HP",
+   "model_tag": "noquad_lsl",
+   "reference": "paper-2 partner phyq_linear",
+   "changed": [],
+   "status": "OK"
+  },
+  {
+   "dataset": "cwru",
+   "variant": "within_0HP",
+   "model_tag": "phyq_linear",
+   "reference": "D:\\PhyQ-Bearing\\results\\main_tuned\\cwru\\within_0HP\\phyq_nomed_noquad\\seed0\\config.yaml",
+   "changed": [
+    {
+     "key": "data.channels",
+     "paper2": [
+      "DE"
+     ],
+     "reference": [
+      "DE",
+      "FE"
+     ]
+    }
+   ],
+   "only_paper2": [
+    {
+     "key": "model.fusion",
+     "paper2": "gated"
+    }
+   ],
+   "only_paper1": [],
+   "status": "FAIL"
+  },
+  {
+   "dataset": "cwru",
+   "variant": "within_0HP",
+   "model_tag": "phyq_lsl_all",
+   "reference": "paper-2 partner phyq_nomed",
+   "changed": [],
+   "status": "OK"
+  },
+  {
+   "dataset": "cwru",
+   "variant": "within_0HP",
+   "model_tag": "phyq_lsl_front",
+   "reference": "paper-2 partner phyq_nomed",
+   "changed": [],
+   "status": "OK"
+  },
+  {
+   "dataset": "cwru",
+   "variant": "within_0HP",
+   "model_tag": "phyq_nomed",
+   "reference": "D:\\PhyQ-Bearing\\results\\main_tuned\\cwru\\within_0HP\\phyq_nomed\\seed0\\config.yaml",
+   "changed": [
+    {
+     "key": "data.channels",
+     "paper2": [
+      "DE"
+     ],
+     "reference": [
+      "DE",
+      "FE"
+     ]
+    }
+   ],
+   "only_paper2": [
+    {
+     "key": "model.fusion",
+     "paper2": "gated"
+    }
+   ],
+   "only_paper1": [],
+   "status": "FAIL"
+  },
+  {
+   "dataset": "cwru",
+   "variant": "within_0HP",
+   "model_tag": "phyq_rc_imp",
+   "reference": "D:\\PhyQ-Bearing\\results\\robust\\cwru\\within_0HP\\phyq_rc_imp\\seed0\\config.yaml",
+   "changed": [
+    {
+     "key": "data.channels",
+     "paper2": [
+      "DE"
+     ],
+     "reference": [
+      "DE",
+      "FE"
+     ]
+    }
+   ],
+   "only_paper2": [
+    {
+     "key": "model.fusion",
+     "paper2": "gated"
+    }
+   ],
+   "only_paper1": [],
+   "status": "FAIL"
+  },
+  {
+   "dataset": "cwru",
+   "variant": "within_0HP",
+   "model_tag": "wdcnn",
+   "reference": "D:\\PhyQ-Bearing\\results\\main_tuned\\cwru\\within_0HP\\wdcnn\\seed0\\config.yaml",
+   "changed": [
+    {
+     "key": "data.channels",
+     "paper2": [
+      "DE"
+     ],
+     "reference": [
+      "DE",
+      "FE"
+     ]
+    }
+   ],
+   "only_paper2": [],
+   "only_paper1": [],
+   "status": "FAIL"
+  },
+  {
+   "dataset": "cwru",
+   "variant": "within_0HP",
+   "model_tag": "wdcnn_lsl",
+   "reference": "paper-2 partner wdcnn",
+   "changed": [],
+   "status": "OK"
+  },
+  {
+   "dataset": "cwru",
+   "variant": "within_1HP",
+   "model_tag": "classbd",
+   "reference": "D:\\PhyQ-Bearing\\results\\main_tuned\\cwru\\within_1HP\\classbd\\seed0\\config.yaml",
+   "changed": [
+    {
+     "key": "data.channels",
+     "paper2": [
+      "DE"
+     ],
+     "reference": [
+      "DE",
+      "FE"
+     ]
+    }
+   ],
+   "only_paper2": [],
+   "only_paper1": [],
+   "status": "FAIL"
+  },
+  {
+   "dataset": "cwru",
+   "variant": "within_1HP",
+   "model_tag": "classbd_lsl",
+   "reference": "paper-2 partner classbd",
+   "changed": [],
+   "status": "OK"
+  },
+  {
+   "dataset": "cwru",
+   "variant": "within_1HP",
+   "model_tag": "drsn_cw",
+   "reference": "D:\\PhyQ-Bearing\\results\\main_tuned\\cwru\\within_1HP\\drsn\\seed0\\config.yaml",
+   "changed": [
+    {
+     "key": "data.channels",
+     "paper2": [
+      "DE"
+     ],
+     "reference": [
+      "DE",
+      "FE"
+     ]
+    }
+   ],
+   "only_paper2": [],
+   "only_paper1": [],
+   "status": "FAIL"
+  },
+  {
+   "dataset": "cwru",
+   "variant": "within_1HP",
+   "model_tag": "noquad_lsl",
+   "reference": "paper-2 partner phyq_linear",
+   "changed": [],
+   "status": "OK"
+  },
+  {
+   "dataset": "cwru",
+   "variant": "within_1HP",
+   "model_tag": "phyq_linear",
+   "reference": "D:\\PhyQ-Bearing\\results\\main_tuned\\cwru\\within_1HP\\phyq_nomed_noquad\\seed0\\config.yaml",
+   "changed": [
+    {
+     "key": "data.channels",
+     "paper2": [
+      "DE"
+     ],
+     "reference": [
+      "DE",
+      "FE"
+     ]
+    }
+   ],
+   "only_paper2": [
+    {
+     "key": "model.fusion",
+     "paper2": "gated"
+    }
+   ],
+   "only_paper1": [],
+   "status": "FAIL"
+  },
+  {
+   "dataset": "cwru",
+   "variant": "within_1HP",
+   "model_tag": "phyq_lsl_all",
+   "reference": "paper-2 partner phyq_nomed",
+   "changed": [],
+   "status": "OK"
+  },
+  {
+   "dataset": "cwru",
+   "variant": "within_1HP",
+   "model_tag": "phyq_lsl_front",
+   "reference": "paper-2 partner phyq_nomed",
+   "changed": [],
+   "status": "OK"
+  },
+  {
+   "dataset": "cwru",
+   "variant": "within_1HP",
+   "model_tag": "phyq_nomed",
+   "reference": "D:\\PhyQ-Bearing\\results\\main_tuned\\cwru\\within_1HP\\phyq_nomed\\seed0\\config.yaml",
+   "changed": [
+    {
+     "key": "data.channels",
+     "paper2": [
+      "DE"
+     ],
+     "reference": [
+      "DE",
+      "FE"
+     ]
+    }
+   ],
+   "only_paper2": [
+    {
+     "key": "model.fusion",
+     "paper2": "gated"
+    }
+   ],
+   "only_paper1": [],
+   "status": "FAIL"
+  },
+  {
+   "dataset": "cwru",
+   "variant": "within_1HP",
+   "model_tag": "phyq_rc_imp",
+   "reference": "D:\\PhyQ-Bearing\\results\\robust\\cwru\\within_1HP\\phyq_rc_imp\\seed0\\config.yaml",
+   "changed": [
+    {
+     "key": "data.channels",
+     "paper2": [
+      "DE"
+     ],
+     "reference": [
+      "DE",
+      "FE"
+     ]
+    }
+   ],
+   "only_paper2": [
+    {
+     "key": "model.fusion",
+     "paper2": "gated"
+    }
+   ],
+   "only_paper1": [],
+   "status": "FAIL"
+  },
+  {
+   "dataset": "cwru",
+   "variant": "within_1HP",
+   "model_tag": "wdcnn",
+   "reference": "D:\\PhyQ-Bearing\\results\\main_tuned\\cwru\\within_1HP\\wdcnn\\seed0\\config.yaml",
+   "changed": [
+    {
+     "key": "data.channels",
+     "paper2": [
+      "DE"
+     ],
+     "reference": [
+      "DE",
+      "FE"
+     ]
+    }
+   ],
+   "only_paper2": [],
+   "only_paper1": [],
+   "status": "FAIL"
+  },
+  {
+   "dataset": "cwru",
+   "variant": "within_1HP",
+   "model_tag": "wdcnn_lsl",
+   "reference": "paper-2 partner wdcnn",
+   "changed": [],
+   "status": "OK"
+  },
+  {
+   "dataset": "cwru",
+   "variant": "within_2HP",
+   "model_tag": "classbd",
+   "reference": "D:\\PhyQ-Bearing\\results\\main_tuned\\cwru\\within_2HP\\classbd\\seed0\\config.yaml",
+   "changed": [
+    {
+     "key": "data.channels",
+     "paper2": [
+      "DE"
+     ],
+     "reference": [
+      "DE",
+      "FE"
+     ]
+    }
+   ],
+   "only_paper2": [],
+   "only_paper1": [],
+   "status": "FAIL"
+  },
+  {
+   "dataset": "cwru",
+   "variant": "within_2HP",
+   "model_tag": "classbd_lsl",
+   "reference": "paper-2 partner classbd",
+   "changed": [],
+   "status": "OK"
+  },
+  {
+   "dataset": "cwru",
+   "variant": "within_2HP",
+   "model_tag": "drsn_cw",
+   "reference": "D:\\PhyQ-Bearing\\results\\main_tuned\\cwru\\within_2HP\\drsn\\seed0\\config.yaml",
+   "changed": [
+    {
+     "key": "data.channels",
+     "paper2": [
+      "DE"
+     ],
+     "reference": [
+      "DE",
+      "FE"
+     ]
+    }
+   ],
+   "only_paper2": [],
+   "only_paper1": [],
+   "status": "FAIL"
+  },
+  {
+   "dataset": "cwru",
+   "variant": "within_2HP",
+   "model_tag": "noquad_lsl",
+   "reference": "paper-2 partner phyq_linear",
+   "changed": [],
+   "status": "OK"
+  },
+  {
+   "dataset": "cwru",
+   "variant": "within_2HP",
+   "model_tag": "phyq_linear",
+   "reference": "D:\\PhyQ-Bearing\\results\\main_tuned\\cwru\\within_2HP\\phyq_nomed_noquad\\seed0\\config.yaml",
+   "changed": [
+    {
+     "key": "data.channels",
+     "paper2": [
+      "DE"
+     ],
+     "reference": [
+      "DE",
+      "FE"
+     ]
+    }
+   ],
+   "only_paper2": [
+    {
+     "key": "model.fusion",
+     "paper2": "gated"
+    }
+   ],
+   "only_paper1": [],
+   "status": "FAIL"
+  },
+  {
+   "dataset": "cwru",
+   "variant": "within_2HP",
+   "model_tag": "phyq_lsl_all",
+   "reference": "paper-2 partner phyq_nomed",
+   "changed": [],
+   "status": "OK"
+  },
+  {
+   "dataset": "cwru",
+   "variant": "within_2HP",
+   "model_tag": "phyq_lsl_front",
+   "reference": "paper-2 partner phyq_nomed",
+   "changed": [],
+   "status": "OK"
+  },
+  {
+   "dataset": "cwru",
+   "variant": "within_2HP",
+   "model_tag": "phyq_nomed",
+   "reference": "D:\\PhyQ-Bearing\\results\\main_tuned\\cwru\\within_2HP\\phyq_nomed\\seed0\\config.yaml",
+   "changed": [
+    {
+     "key": "data.channels",
+     "paper2": [
+      "DE"
+     ],
+     "reference": [
+      "DE",
+      "FE"
+     ]
+    }
+   ],
+   "only_paper2": [
+    {
+     "key": "model.fusion",
+     "paper2": "gated"
+    }
+   ],
+   "only_paper1": [],
+   "status": "FAIL"
+  },
+  {
+   "dataset": "cwru",
+   "variant": "within_2HP",
+   "model_tag": "phyq_rc_imp",
+   "reference": "D:\\PhyQ-Bearing\\results\\robust\\cwru\\within_2HP\\phyq_rc_imp\\seed0\\config.yaml",
+   "changed": [
+    {
+     "key": "data.channels",
+     "paper2": [
+      "DE"
+     ],
+     "reference": [
+      "DE",
+      "FE"
+     ]
+    }
+   ],
+   "only_paper2": [
+    {
+     "key": "model.fusion",
+     "paper2": "gated"
+    }
+   ],
+   "only_paper1": [],
+   "status": "FAIL"
+  },
+  {
+   "dataset": "cwru",
+   "variant": "within_2HP",
+   "model_tag": "wdcnn",
+   "reference": "D:\\PhyQ-Bearing\\results\\main_tuned\\cwru\\within_2HP\\wdcnn\\seed0\\config.yaml",
+   "changed": [
+    {
+     "key": "data.channels",
+     "paper2": [
+      "DE"
+     ],
+     "reference": [
+      "DE",
+      "FE"
+     ]
+    }
+   ],
+   "only_paper2": [],
+   "only_paper1": [],
+   "status": "FAIL"
+  },
+  {
+   "dataset": "cwru",
+   "variant": "within_2HP",
+   "model_tag": "wdcnn_lsl",
+   "reference": "paper-2 partner wdcnn",
+   "changed": [],
+   "status": "OK"
+  },
+  {
+   "dataset": "cwru",
+   "variant": "within_3HP",
+   "model_tag": "classbd",
+   "reference": "D:\\PhyQ-Bearing\\results\\main_tuned\\cwru\\within_3HP\\classbd\\seed0\\config.yaml",
+   "changed": [
+    {
+     "key": "data.channels",
+     "paper2": [
+      "DE"
+     ],
+     "reference": [
+      "DE",
+      "FE"
+     ]
+    }
+   ],
+   "only_paper2": [],
+   "only_paper1": [],
+   "status": "FAIL"
+  },
+  {
+   "dataset": "cwru",
+   "variant": "within_3HP",
+   "model_tag": "classbd_lsl",
+   "reference": "paper-2 partner classbd",
+   "changed": [],
+   "status": "OK"
+  },
+  {
+   "dataset": "cwru",
+   "variant": "within_3HP",
+   "model_tag": "drsn_cw",
+   "reference": "D:\\PhyQ-Bearing\\results\\main_tuned\\cwru\\within_3HP\\drsn\\seed0\\config.yaml",
+   "changed": [
+    {
+     "key": "data.channels",
+     "paper2": [
+      "DE"
+     ],
+     "reference": [
+      "DE",
+      "FE"
+     ]
+    }
+   ],
+   "only_paper2": [],
+   "only_paper1": [],
+   "status": "FAIL"
+  },
+  {
+   "dataset": "cwru",
+   "variant": "within_3HP",
+   "model_tag": "noquad_lsl",
+   "reference": "paper-2 partner phyq_linear",
+   "changed": [],
+   "status": "OK"
+  },
+  {
+   "dataset": "cwru",
+   "variant": "within_3HP",
+   "model_tag": "phyq_linear",
+   "reference": "D:\\PhyQ-Bearing\\results\\main_tuned\\cwru\\within_3HP\\phyq_nomed_noquad\\seed0\\config.yaml",
+   "changed": [
+    {
+     "key": "data.channels",
+     "paper2": [
+      "DE"
+     ],
+     "reference": [
+      "DE",
+      "FE"
+     ]
+    }
+   ],
+   "only_paper2": [
+    {
+     "key": "model.fusion",
+     "paper2": "gated"
+    }
+   ],
+   "only_paper1": [],
+   "status": "FAIL"
+  },
+  {
+   "dataset": "cwru",
+   "variant": "within_3HP",
+   "model_tag": "phyq_lsl_all",
+   "reference": "paper-2 partner phyq_nomed",
+   "changed": [],
+   "status": "OK"
+  },
+  {
+   "dataset": "cwru",
+   "variant": "within_3HP",
+   "model_tag": "phyq_lsl_front",
+   "reference": "paper-2 partner phyq_nomed",
+   "changed": [],
+   "status": "OK"
+  },
+  {
+   "dataset": "cwru",
+   "variant": "within_3HP",
+   "model_tag": "phyq_nomed",
+   "reference": "D:\\PhyQ-Bearing\\results\\main_tuned\\cwru\\within_3HP\\phyq_nomed\\seed0\\config.yaml",
+   "changed": [
+    {
+     "key": "data.channels",
+     "paper2": [
+      "DE"
+     ],
+     "reference": [
+      "DE",
+      "FE"
+     ]
+    }
+   ],
+   "only_paper2": [
+    {
+     "key": "model.fusion",
+     "paper2": "gated"
+    }
+   ],
+   "only_paper1": [],
+   "status": "FAIL"
+  },
+  {
+   "dataset": "cwru",
+   "variant": "within_3HP",
+   "model_tag": "phyq_rc_imp",
+   "reference": "D:\\PhyQ-Bearing\\results\\robust\\cwru\\within_3HP\\phyq_rc_imp\\seed0\\config.yaml",
+   "changed": [
+    {
+     "key": "data.channels",
+     "paper2": [
+      "DE"
+     ],
+     "reference": [
+      "DE",
+      "FE"
+     ]
+    }
+   ],
+   "only_paper2": [
+    {
+     "key": "model.fusion",
+     "paper2": "gated"
+    }
+   ],
+   "only_paper1": [],
+   "status": "FAIL"
+  },
+  {
+   "dataset": "cwru",
+   "variant": "within_3HP",
+   "model_tag": "wdcnn",
+   "reference": "D:\\PhyQ-Bearing\\results\\main_tuned\\cwru\\within_3HP\\wdcnn\\seed0\\config.yaml",
+   "changed": [
+    {
+     "key": "data.channels",
+     "paper2": [
+      "DE"
+     ],
+     "reference": [
+      "DE",
+      "FE"
+     ]
+    }
+   ],
+   "only_paper2": [],
+   "only_paper1": [],
+   "status": "FAIL"
+  },
+  {
+   "dataset": "cwru",
+   "variant": "within_3HP",
+   "model_tag": "wdcnn_lsl",
+   "reference": "paper-2 partner wdcnn",
+   "changed": [],
+   "status": "OK"
+  },
+  {
+   "dataset": "ims",
+   "variant": "chrono",
+   "model_tag": "noquad_lsl",
+   "reference": "paper-2 partner phyq_linear",
+   "changed": [],
+   "status": "OK"
+  },
+  {
+   "dataset": "ims",
+   "variant": "chrono",
+   "model_tag": "phyq_linear",
+   "reference": "D:\\PhyQ-Bearing\\results\\main_tuned\\ims\\chrono\\phyq_nomed_noquad\\seed0\\config.yaml",
+   "changed": [],
+   "only_paper2": [
+    {
+     "key": "model.fusion",
+     "paper2": "gated"
+    }
+   ],
+   "only_paper1": [],
+   "status": "REVIEW"
+  },
+  {
+   "dataset": "ims",
+   "variant": "chrono",
+   "model_tag": "phyq_lsl_all",
+   "reference": "paper-2 partner phyq_nomed",
+   "changed": [],
+   "status": "OK"
+  },
+  {
+   "dataset": "ims",
+   "variant": "chrono",
+   "model_tag": "phyq_lsl_front",
+   "reference": "paper-2 partner phyq_nomed",
+   "changed": [],
+   "status": "OK"
+  },
+  {
+   "dataset": "ims",
+   "variant": "chrono",
+   "model_tag": "phyq_nomed",
+   "reference": "D:\\PhyQ-Bearing\\results\\main_tuned\\ims\\chrono\\phyq_nomed\\seed0\\config.yaml",
+   "changed": [],
+   "only_paper2": [
+    {
+     "key": "model.fusion",
+     "paper2": "gated"
+    }
+   ],
+   "only_paper1": [],
+   "status": "REVIEW"
+  },
+  {
+   "dataset": "ims",
+   "variant": "chrono",
+   "model_tag": "phyq_rc_imp",
+   "reference": "D:\\PhyQ-Bearing\\results\\robust\\ims\\chrono\\phyq_rc_imp\\seed0\\config.yaml",
+   "changed": [],
+   "only_paper2": [
+    {
+     "key": "model.fusion",
+     "paper2": "gated"
+    }
+   ],
+   "only_paper1": [],
+   "status": "REVIEW"
+  },
+  {
+   "dataset": "nrel",
+   "variant": "expwise",
+   "model_tag": "noquad_lsl",
+   "reference": "paper-2 partner phyq_linear",
+   "changed": [],
+   "status": "OK"
+  },
+  {
+   "dataset": "nrel",
+   "variant": "expwise",
+   "model_tag": "phyq_linear",
+   "reference": "D:\\PhyQ-Bearing\\results\\main_tuned\\nrel\\expwise\\phyq_nomed_noquad\\seed0\\config.yaml",
+   "changed": [],
+   "only_paper2": [
+    {
+     "key": "model.fusion",
+     "paper2": "gated"
+    }
+   ],
+   "only_paper1": [],
+   "status": "REVIEW"
+  },
+  {
+   "dataset": "nrel",
+   "variant": "expwise",
+   "model_tag": "phyq_lsl_all",
+   "reference": "paper-2 partner phyq_nomed",
+   "changed": [],
+   "status": "OK"
+  },
+  {
+   "dataset": "nrel",
+   "variant": "expwise",
+   "model_tag": "phyq_lsl_front",
+   "reference": "paper-2 partner phyq_nomed",
+   "changed": [],
+   "status": "OK"
+  },
+  {
+   "dataset": "nrel",
+   "variant": "expwise",
+   "model_tag": "phyq_nomed",
+   "reference": "D:\\PhyQ-Bearing\\results\\main_tuned\\nrel\\expwise\\phyq_nomed\\seed0\\config.yaml",
+   "changed": [],
+   "only_paper2": [
+    {
+     "key": "model.fusion",
+     "paper2": "gated"
+    }
+   ],
+   "only_paper1": [],
+   "status": "REVIEW"
+  },
+  {
+   "dataset": "nrel",
+   "variant": "expwise",
+   "model_tag": "phyq_rc_imp",
+   "reference": "D:\\PhyQ-Bearing\\results\\robust\\nrel\\expwise\\phyq_rc_imp\\seed0\\config.yaml",
+   "changed": [],
+   "only_paper2": [
+    {
+     "key": "model.fusion",
+     "paper2": "gated"
+    }
+   ],
+   "only_paper1": [],
+   "status": "REVIEW"
+  },
+  {
+   "dataset": "pu",
+   "variant": "art2real",
+   "model_tag": "classbd",
+   "reference": "D:\\PhyQ-Bearing\\results\\main_benchmark\\pu\\art2real\\classbd\\seed0\\config.yaml",
+   "changed": [],
+   "only_paper2": [],
+   "only_paper1": [],
+   "status": "OK"
+  },
+  {
+   "dataset": "pu",
+   "variant": "art2real",
+   "model_tag": "classbd_lsl",
+   "reference": "paper-2 partner classbd",
+   "changed": [],
+   "status": "OK"
+  },
+  {
+   "dataset": "pu",
+   "variant": "art2real",
+   "model_tag": "noquad_lsl",
+   "reference": "paper-2 partner phyq_linear",
+   "changed": [],
+   "status": "OK"
+  },
+  {
+   "dataset": "pu",
+   "variant": "art2real",
+   "model_tag": "phyq_linear",
+   "reference": "D:\\PhyQ-Bearing\\results\\main_benchmark\\pu\\art2real\\phyq_nomed_noquad\\seed0\\config.yaml",
+   "changed": [],
+   "only_paper2": [
+    {
+     "key": "model.fusion",
+     "paper2": "gated"
+    }
+   ],
+   "only_paper1": [],
+   "status": "REVIEW"
+  },
+  {
+   "dataset": "pu",
+   "variant": "art2real",
+   "model_tag": "phyq_lsl_all",
+   "reference": "paper-2 partner phyq_nomed",
+   "changed": [],
+   "status": "OK"
+  },
+  {
+   "dataset": "pu",
+   "variant": "art2real",
+   "model_tag": "phyq_lsl_front",
+   "reference": "paper-2 partner phyq_nomed",
+   "changed": [],
+   "status": "OK"
+  },
+  {
+   "dataset": "pu",
+   "variant": "art2real",
+   "model_tag": "phyq_nomed",
+   "reference": "D:\\PhyQ-Bearing\\results\\main_benchmark\\pu\\art2real\\phyq_nomed\\seed0\\config.yaml",
+   "changed": [],
+   "only_paper2": [
+    {
+     "key": "model.fusion",
+     "paper2": "gated"
+    }
+   ],
+   "only_paper1": [],
+   "status": "REVIEW"
+  },
+  {
+   "dataset": "pu",
+   "variant": "art2real",
+   "model_tag": "phyq_rc_imp",
+   "reference": "D:\\PhyQ-Bearing\\results\\robust\\pu\\art2real\\phyq_rc_imp\\seed0\\config.yaml",
+   "changed": [],
+   "only_paper2": [
+    {
+     "key": "model.fusion",
+     "paper2": "gated"
+    }
+   ],
+   "only_paper1": [],
+   "status": "REVIEW"
+  },
+  {
+   "dataset": "pu",
+   "variant": "art2real",
+   "model_tag": "wdcnn",
+   "reference": "D:\\PhyQ-Bearing\\results\\main_benchmark\\pu\\art2real\\wdcnn\\seed0\\config.yaml",
+   "changed": [],
+   "only_paper2": [],
+   "only_paper1": [],
+   "status": "OK"
+  },
+  {
+   "dataset": "pu",
+   "variant": "art2real",
+   "model_tag": "wdcnn_lsl",
+   "reference": "paper-2 partner wdcnn",
+   "changed": [],
+   "status": "OK"
+  },
+  {
+   "dataset": "pu",
+   "variant": "fold0",
+   "model_tag": "noquad_lsl",
+   "reference": "paper-2 partner phyq_linear",
+   "changed": [],
+   "status": "OK"
+  },
+  {
+   "dataset": "pu",
+   "variant": "fold0",
+   "model_tag": "phyq_linear",
+   "reference": "D:\\PhyQ-Bearing\\results\\main_benchmark\\pu\\fold0\\phyq_nomed_noquad\\seed0\\config.yaml",
+   "changed": [],
+   "only_paper2": [
+    {
+     "key": "model.fusion",
+     "paper2": "gated"
+    }
+   ],
+   "only_paper1": [],
+   "status": "REVIEW"
+  },
+  {
+   "dataset": "pu",
+   "variant": "fold0",
+   "model_tag": "phyq_lsl_all",
+   "reference": "paper-2 partner phyq_nomed",
+   "changed": [],
+   "status": "OK"
+  },
+  {
+   "dataset": "pu",
+   "variant": "fold0",
+   "model_tag": "phyq_lsl_front",
+   "reference": "paper-2 partner phyq_nomed",
+   "changed": [],
+   "status": "OK"
+  },
+  {
+   "dataset": "pu",
+   "variant": "fold0",
+   "model_tag": "phyq_nomed",
+   "reference": "D:\\PhyQ-Bearing\\results\\main_benchmark\\pu\\fold0\\phyq_nomed\\seed0\\config.yaml",
+   "changed": [],
+   "only_paper2": [
+    {
+     "key": "model.fusion",
+     "paper2": "gated"
+    }
+   ],
+   "only_paper1": [],
+   "status": "REVIEW"
+  },
+  {
+   "dataset": "pu",
+   "variant": "fold0",
+   "model_tag": "phyq_rc_imp",
+   "reference": "D:\\PhyQ-Bearing\\results\\robust\\pu\\fold0\\phyq_rc_imp\\seed0\\config.yaml",
+   "changed": [],
+   "only_paper2": [
+    {
+     "key": "model.fusion",
+     "paper2": "gated"
+    }
+   ],
+   "only_paper1": [],
+   "status": "REVIEW"
+  },
+  {
+   "dataset": "pu",
+   "variant": "fold1",
+   "model_tag": "noquad_lsl",
+   "reference": "paper-2 partner phyq_linear",
+   "changed": [],
+   "status": "OK"
+  },
+  {
+   "dataset": "pu",
+   "variant": "fold1",
+   "model_tag": "phyq_linear",
+   "reference": "D:\\PhyQ-Bearing\\results\\main_benchmark\\pu\\fold1\\phyq_nomed_noquad\\seed0\\config.yaml",
+   "changed": [],
+   "only_paper2": [
+    {
+     "key": "model.fusion",
+     "paper2": "gated"
+    }
+   ],
+   "only_paper1": [],
+   "status": "REVIEW"
+  },
+  {
+   "dataset": "pu",
+   "variant": "fold1",
+   "model_tag": "phyq_lsl_all",
+   "reference": "paper-2 partner phyq_nomed",
+   "changed": [],
+   "status": "OK"
+  },
+  {
+   "dataset": "pu",
+   "variant": "fold1",
+   "model_tag": "phyq_lsl_front",
+   "reference": "paper-2 partner phyq_nomed",
+   "changed": [],
+   "status": "OK"
+  },
+  {
+   "dataset": "pu",
+   "variant": "fold1",
+   "model_tag": "phyq_nomed",
+   "reference": "D:\\PhyQ-Bearing\\results\\main_benchmark\\pu\\fold1\\phyq_nomed\\seed0\\config.yaml",
+   "changed": [],
+   "only_paper2": [
+    {
+     "key": "model.fusion",
+     "paper2": "gated"
+    }
+   ],
+   "only_paper1": [],
+   "status": "REVIEW"
+  },
+  {
+   "dataset": "pu",
+   "variant": "fold1",
+   "model_tag": "phyq_rc_imp",
+   "reference": "D:\\PhyQ-Bearing\\results\\robust\\pu\\fold1\\phyq_rc_imp\\seed0\\config.yaml",
+   "changed": [],
+   "only_paper2": [
+    {
+     "key": "model.fusion",
+     "paper2": "gated"
+    }
+   ],
+   "only_paper1": [],
+   "status": "REVIEW"
+  },
+  {
+   "dataset": "pu",
+   "variant": "fold2",
+   "model_tag": "noquad_lsl",
+   "reference": "paper-2 partner phyq_linear",
+   "changed": [],
+   "status": "OK"
+  },
+  {
+   "dataset": "pu",
+   "variant": "fold2",
+   "model_tag": "phyq_linear",
+   "reference": "D:\\PhyQ-Bearing\\results\\main_benchmark\\pu\\fold2\\phyq_nomed_noquad\\seed0\\config.yaml",
+   "changed": [],
+   "only_paper2": [
+    {
+     "key": "model.fusion",
+     "paper2": "gated"
+    }
+   ],
+   "only_paper1": [],
+   "status": "REVIEW"
+  },
+  {
+   "dataset": "pu",
+   "variant": "fold2",
+   "model_tag": "phyq_lsl_all",
+   "reference": "paper-2 partner phyq_nomed",
+   "changed": [],
+   "status": "OK"
+  },
+  {
+   "dataset": "pu",
+   "variant": "fold2",
+   "model_tag": "phyq_lsl_front",
+   "reference": "paper-2 partner phyq_nomed",
+   "changed": [],
+   "status": "OK"
+  },
+  {
+   "dataset": "pu",
+   "variant": "fold2",
+   "model_tag": "phyq_nomed",
+   "reference": "D:\\PhyQ-Bearing\\results\\main_benchmark\\pu\\fold2\\phyq_nomed\\seed0\\config.yaml",
+   "changed": [],
+   "only_paper2": [
+    {
+     "key": "model.fusion",
+     "paper2": "gated"
+    }
+   ],
+   "only_paper1": [],
+   "status": "REVIEW"
+  },
+  {
+   "dataset": "pu",
+   "variant": "fold2",
+   "model_tag": "phyq_rc_imp",
+   "reference": "D:\\PhyQ-Bearing\\results\\robust\\pu\\fold2\\phyq_rc_imp\\seed0\\config.yaml",
+   "changed": [],
+   "only_paper2": [
+    {
+     "key": "model.fusion",
+     "paper2": "gated"
+    }
+   ],
+   "only_paper1": [],
+   "status": "REVIEW"
+  },
+  {
+   "dataset": "pu",
+   "variant": "fold3",
+   "model_tag": "noquad_lsl",
+   "reference": "paper-2 partner phyq_linear",
+   "changed": [],
+   "status": "OK"
+  },
+  {
+   "dataset": "pu",
+   "variant": "fold3",
+   "model_tag": "phyq_linear",
+   "reference": "D:\\PhyQ-Bearing\\results\\main_benchmark\\pu\\fold3\\phyq_nomed_noquad\\seed0\\config.yaml",
+   "changed": [],
+   "only_paper2": [
+    {
+     "key": "model.fusion",
+     "paper2": "gated"
+    }
+   ],
+   "only_paper1": [],
+   "status": "REVIEW"
+  },
+  {
+   "dataset": "pu",
+   "variant": "fold3",
+   "model_tag": "phyq_lsl_all",
+   "reference": "paper-2 partner phyq_nomed",
+   "changed": [],
+   "status": "OK"
+  },
+  {
+   "dataset": "pu",
+   "variant": "fold3",
+   "model_tag": "phyq_lsl_front",
+   "reference": "paper-2 partner phyq_nomed",
+   "changed": [],
+   "status": "OK"
+  },
+  {
+   "dataset": "pu",
+   "variant": "fold3",
+   "model_tag": "phyq_nomed",
+   "reference": "D:\\PhyQ-Bearing\\results\\main_benchmark\\pu\\fold3\\phyq_nomed\\seed0\\config.yaml",
+   "changed": [],
+   "only_paper2": [
+    {
+     "key": "model.fusion",
+     "paper2": "gated"
+    }
+   ],
+   "only_paper1": [],
+   "status": "REVIEW"
+  },
+  {
+   "dataset": "pu",
+   "variant": "fold3",
+   "model_tag": "phyq_rc_imp",
+   "reference": "D:\\PhyQ-Bearing\\results\\robust\\pu\\fold3\\phyq_rc_imp\\seed0\\config.yaml",
+   "changed": [],
+   "only_paper2": [
+    {
+     "key": "model.fusion",
+     "paper2": "gated"
+    }
+   ],
+   "only_paper1": [],
+   "status": "REVIEW"
+  },
+  {
+   "dataset": "pu",
+   "variant": "fold4",
+   "model_tag": "noquad_lsl",
+   "reference": "paper-2 partner phyq_linear",
+   "changed": [],
+   "status": "OK"
+  },
+  {
+   "dataset": "pu",
+   "variant": "fold4",
+   "model_tag": "phyq_linear",
+   "reference": "D:\\PhyQ-Bearing\\results\\main_benchmark\\pu\\fold4\\phyq_nomed_noquad\\seed0\\config.yaml",
+   "changed": [],
+   "only_paper2": [
+    {
+     "key": "model.fusion",
+     "paper2": "gated"
+    }
+   ],
+   "only_paper1": [],
+   "status": "REVIEW"
+  },
+  {
+   "dataset": "pu",
+   "variant": "fold4",
+   "model_tag": "phyq_lsl_all",
+   "reference": "paper-2 partner phyq_nomed",
+   "changed": [],
+   "status": "OK"
+  },
+  {
+   "dataset": "pu",
+   "variant": "fold4",
+   "model_tag": "phyq_lsl_front",
+   "reference": "paper-2 partner phyq_nomed",
+   "changed": [],
+   "status": "OK"
+  },
+  {
+   "dataset": "pu",
+   "variant": "fold4",
+   "model_tag": "phyq_nomed",
+   "reference": "D:\\PhyQ-Bearing\\results\\main_benchmark\\pu\\fold4\\phyq_nomed\\seed0\\config.yaml",
+   "changed": [],
+   "only_paper2": [
+    {
+     "key": "model.fusion",
+     "paper2": "gated"
+    }
+   ],
+   "only_paper1": [],
+   "status": "REVIEW"
+  },
+  {
+   "dataset": "pu",
+   "variant": "fold4",
+   "model_tag": "phyq_rc_imp",
+   "reference": "D:\\PhyQ-Bearing\\results\\robust\\pu\\fold4\\phyq_rc_imp\\seed0\\config.yaml",
+   "changed": [],
+   "only_paper2": [
+    {
+     "key": "model.fusion",
+     "paper2": "gated"
+    }
+   ],
+   "only_paper1": [],
+   "status": "REVIEW"
+  },
+  {
+   "dataset": "sdust",
+   "variant": "chrono",
+   "model_tag": "classbd",
+   "reference": "D:\\PhyQ-Bearing\\results\\main_tuned\\sdust\\chrono\\classbd\\seed0\\config.yaml",
+   "changed": [],
+   "only_paper2": [],
+   "only_paper1": [],
+   "status": "OK"
+  },
+  {
+   "dataset": "sdust",
+   "variant": "chrono",
+   "model_tag": "classbd_lsl",
+   "reference": "paper-2 partner classbd",
+   "changed": [],
+   "status": "OK"
+  },
+  {
+   "dataset": "sdust",
+   "variant": "chrono",
+   "model_tag": "noquad_lsl",
+   "reference": "paper-2 partner phyq_linear",
+   "changed": [],
+   "status": "OK"
+  },
+  {
+   "dataset": "sdust",
+   "variant": "chrono",
+   "model_tag": "phyq_linear",
+   "reference": "D:\\PhyQ-Bearing\\results\\main_tuned\\sdust\\chrono\\phyq_nomed_noquad\\seed0\\config.yaml",
+   "changed": [],
+   "only_paper2": [
+    {
+     "key": "model.fusion",
+     "paper2": "gated"
+    }
+   ],
+   "only_paper1": [],
+   "status": "REVIEW"
+  },
+  {
+   "dataset": "sdust",
+   "variant": "chrono",
+   "model_tag": "phyq_lsl_all",
+   "reference": "paper-2 partner phyq_nomed",
+   "changed": [],
+   "status": "OK"
+  },
+  {
+   "dataset": "sdust",
+   "variant": "chrono",
+   "model_tag": "phyq_lsl_front",
+   "reference": "paper-2 partner phyq_nomed",
+   "changed": [],
+   "status": "OK"
+  },
+  {
+   "dataset": "sdust",
+   "variant": "chrono",
+   "model_tag": "phyq_nomed",
+   "reference": "D:\\PhyQ-Bearing\\results\\main_tuned\\sdust\\chrono\\phyq_nomed\\seed0\\config.yaml",
+   "changed": [],
+   "only_paper2": [
+    {
+     "key": "model.fusion",
+     "paper2": "gated"
+    }
+   ],
+   "only_paper1": [],
+   "status": "REVIEW"
+  },
+  {
+   "dataset": "sdust",
+   "variant": "chrono",
+   "model_tag": "phyq_rc_imp",
+   "reference": "D:\\PhyQ-Bearing\\results\\robust\\sdust\\chrono\\phyq_rc_imp\\seed0\\config.yaml",
+   "changed": [],
+   "only_paper2": [
+    {
+     "key": "model.fusion",
+     "paper2": "gated"
+    }
+   ],
+   "only_paper1": [],
+   "status": "REVIEW"
+  },
+  {
+   "dataset": "sdust",
+   "variant": "chrono",
+   "model_tag": "wdcnn",
+   "reference": "D:\\PhyQ-Bearing\\results\\main_tuned\\sdust\\chrono\\wdcnn\\seed0\\config.yaml",
+   "changed": [],
+   "only_paper2": [],
+   "only_paper1": [],
+   "status": "OK"
+  },
+  {
+   "dataset": "sdust",
+   "variant": "chrono",
+   "model_tag": "wdcnn_lsl",
+   "reference": "paper-2 partner wdcnn",
+   "changed": [],
+   "status": "OK"
+  }
+ ],
+ "n_checked": 106,
+ "n_fail": 24
+}
