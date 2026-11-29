@@ -1,0 +1,265 @@
+{
+  "tag": "continuity_impulsive_power",
+  "noise": "impulsive",
+  "snr_convention": "power",
+  "snr_mode": "absolute",
+  "snrs": [
+    0,
+    -6,
+    -10
+  ],
+  "exploratory": true,
+  "runs": [
+    {
+      "run_dir": "cwru\\within_3HP\\classbd\\seed0",
+      "model_tag": "classbd",
+      "checkpoint_sha256": "16417bac24e546f9c5136ddd4ea1872be49ce93528e776ec1eb7cad81a98ad19",
+      "cells": {
+        "0": {
+          "acc": 47.74774774774775,
+          "macro_f1": 41.32205513784461,
+          "nonfinite": 0,
+          "n": 111
+        },
+        "-6": {
+          "acc": 28.82882882882883,
+          "macro_f1": 21.011441647597255,
+          "nonfinite": 0,
+          "n": 111
+        },
+        "-10": {
+          "acc": 22.52252252252252,
+          "macro_f1": 15.555995599559957,
+          "nonfinite": 0,
+          "n": 111
+        }
+      }
+    },
+    {
+      "run_dir": "cwru\\within_3HP\\classbd_lsl\\seed0",
+      "model_tag": "classbd_lsl",
+      "checkpoint_sha256": "580b54e1a92bdf1df21e3fe9e1b705601f3cfbb50f2851df51b3851413ad0069",
+      "cells": {
+        "0": {
+          "acc": 62.16216216216216,
+          "macro_f1": 51.685296782070964,
+          "nonfinite": 0,
+          "n": 111
+        },
+        "-6": {
+          "acc": 48.64864864864865,
+          "macro_f1": 41.85736485736486,
+          "nonfinite": 0,
+          "n": 111
+        },
+        "-10": {
+          "acc": 47.74774774774775,
+          "macro_f1": 44.63691115086464,
+          "nonfinite": 0,
+          "n": 111
+        }
+      }
+    },
+    {
+      "run_dir": "cwru\\within_3HP\\noquad_lsl\\seed0",
+      "model_tag": "noquad_lsl",
+      "checkpoint_sha256": "a7a0004b9583813afccc56e8ec8ebb2d1da71cc57a04e5bd94459f65fe5d530b",
+      "cells": {
+        "0": {
+          "acc": 100.0,
+          "macro_f1": 100.0,
+          "nonfinite": 0,
+          "n": 111
+        },
+        "-6": {
+          "acc": 92.7927927927928,
+          "macro_f1": 92.62703553756187,
+          "nonfinite": 0,
+          "n": 111
+        },
+        "-10": {
+          "acc": 78.37837837837837,
+          "macro_f1": 78.24183751118736,
+          "nonfinite": 0,
+          "n": 111
+        }
+      }
+    },
+    {
+      "run_dir": "cwru\\within_3HP\\phyq_linear\\seed0",
+      "model_tag": "phyq_linear",
+      "checkpoint_sha256": "b35f07b55053439d3fa5b7e107745d1b6d54725143494269ff71d42512a449fb",
+      "cells": {
+        "0": {
+          "acc": 30.630630630630627,
+          "macro_f1": 23.499925295084417,
+          "nonfinite": 0,
+          "n": 111
+        },
+        "-6": {
+          "acc": 11.711711711711711,
+          "macro_f1": 4.705882352941177,
+          "nonfinite": 0,
+          "n": 111
+        },
+        "-10": {
+          "acc": 9.90990990990991,
+          "macro_f1": 1.8032786885245904,
+          "nonfinite": 0,
+          "n": 111
+        }
+      }
+    },
+    {
+      "run_dir": "cwru\\within_3HP\\phyq_lsl_all\\seed0",
+      "model_tag": "phyq_lsl_all",
+      "checkpoint_sha256": "f1b58921b5bbafa7e9d002632efb0dc79308ac37a1011a6569b63b86414dfb55",
+      "cells": {
+        "0": {
+          "acc": 54.054054054054056,
+          "macro_f1": 48.469906530251365,
+          "nonfinite": 0,
+          "n": 111
+        },
+        "-6": {
+          "acc": 49.549549549549546,
+          "macro_f1": 45.69401052097519,
+          "nonfinite": 0,
+          "n": 111
+        },
+        "-10": {
+          "acc": 45.04504504504504,
+          "macro_f1": 38.085851561611385,
+          "nonfinite": 0,
+          "n": 111
+        }
+      }
+    },
+    {
+      "run_dir": "cwru\\within_3HP\\phyq_lsl_front\\seed0",
+      "model_tag": "phyq_lsl_front",
+      "checkpoint_sha256": "eee9bc379a4ebf88c9610d6f52efa3ff6f2846e5991c8be649ca8a8c9a13cec2",
+      "cells": {
+        "0": {
+          "acc": 74.77477477477478,
+          "macro_f1": 72.22699306795417,
+          "nonfinite": 0,
+          "n": 111
+        },
+        "-6": {
+          "acc": 87.38738738738738,
+          "macro_f1": 86.61751211751213,
+          "nonfinite": 0,
+          "n": 111
+        },
+        "-10": {
+          "acc": 66.66666666666666,
+          "macro_f1": 63.90587415739546,
+          "nonfinite": 0,
+          "n": 111
+        }
+      }
+    },
+    {
+      "run_dir": "cwru\\within_3HP\\phyq_nomed\\seed0",
+      "model_tag": "phyq_nomed",
+      "checkpoint_sha256": "d404c24c2191e25bd4665af5306f30125e835e8eed6af29be721a1cfc06e7f9d",
+      "cells": {
+        "0": {
+          "acc": 13.513513513513514,
+          "macro_f1": 5.949999999999999,
+          "nonfinite": 9,
+          "n": 111
+        },
+        "-6": {
+          "acc": 12.612612612612612,
+          "macro_f1": 5.776141384388807,
+          "nonfinite": 15,
+          "n": 111
+        },
+        "-10": {
+          "acc": 12.612612612612612,
+          "macro_f1": 5.098039215686274,
+          "nonfinite": 18,
+          "n": 111
+        }
+      }
+    },
+    {
+      "run_dir": "cwru\\within_3HP\\phyq_rc_imp\\seed0",
+      "model_tag": "phyq_rc_imp",
+      "checkpoint_sha256": "16441439dc90b83e7ff030573b4c4ef38e7455dfc6be8e39816316424c910e60",
+      "cells": {
+        "0": {
+          "acc": 23.423423423423422,
+          "macro_f1": 14.278531925590748,
+          "nonfinite": 0,
+          "n": 111
+        },
+        "-6": {
+          "acc": 18.91891891891892,
+          "macro_f1": 10.973928032751564,
+          "nonfinite": 0,
+          "n": 111
+        },
+        "-10": {
+          "acc": 13.513513513513514,
+          "macro_f1": 6.694619147449335,
+          "nonfinite": 0,
+          "n": 111
+        }
+      }
+    },
+    {
+      "run_dir": "cwru\\within_3HP\\wdcnn\\seed0",
+      "model_tag": "wdcnn",
+      "checkpoint_sha256": "1a55c80e54a45b54e2b7fb99919706c40cf38fb573b73c83030a6a99f7823e16",
+      "cells": {
+        "0": {
+          "acc": 36.93693693693694,
+          "macro_f1": 32.530566493908346,
+          "nonfinite": 0,
+          "n": 111
+        },
+        "-6": {
+          "acc": 19.81981981981982,
+          "macro_f1": 15.882258064516128,
+          "nonfinite": 0,
+          "n": 111
+        },
+        "-10": {
+          "acc": 11.711711711711711,
+          "macro_f1": 5.440587449933244,
+          "nonfinite": 0,
+          "n": 111
+        }
+      }
+    },
+    {
+      "run_dir": "cwru\\within_3HP\\wdcnn_lsl\\seed0",
+      "model_tag": "wdcnn_lsl",
+      "checkpoint_sha256": "157b0021e2c0dac1395e01f8e296c0a7fe99bedcfea0f5899a35f967a99e0c48",
+      "cells": {
+        "0": {
+          "acc": 66.66666666666666,
+          "macro_f1": 60.37892808945441,
+          "nonfinite": 0,
+          "n": 111
+        },
+        "-6": {
+          "acc": 49.549549549549546,
+          "macro_f1": 42.63573926073926,
+          "nonfinite": 0,
+          "n": 111
+        },
+        "-10": {
+          "acc": 31.53153153153153,
+          "macro_f1": 24.349744357767467,
+          "nonfinite": 0,
+          "n": 111
+        }
+      }
+    }
+  ],
+  "failed": []
+}

@@ -1,0 +1,4480 @@
+{
+ "cells": [
+  "sas1.0:-10:absolute",
+  "sas1.5:-6:absolute",
+  "student3:-6:absolute"
+ ],
+ "runs": [
+  {
+   "run_dir": "results\\lod_smoke2\\cwru\\within_3HP\\classbd\\seed0",
+   "model_tag": "classbd",
+   "dataset": "cwru",
+   "variant": "within_3HP",
+   "snr_convention": "gsnr",
+   "eval_noise_seed": 12345,
+   "batch_size": 256,
+   "max_batches": 1,
+   "cells": {
+    "sas1.0|absolute|-10": {
+     "first_nonfinite_module": null,
+     "nonfinite_windows": 0,
+     "n_windows": 111,
+     "noisy_input_max_abs": 827196.8125,
+     "stats_stream_input": {},
+     "top_max_abs_modules": [
+      {
+       "module": "time_filter.3",
+       "max_abs": 613.9949340820312,
+       "nonfinite": false
+      },
+      {
+       "module": "time_filter.0",
+       "max_abs": 140.2455596923828,
+       "nonfinite": false
+      },
+      {
+       "module": "time_filter.3.b",
+       "max_abs": 122.41075897216797,
+       "nonfinite": false
+      },
+      {
+       "module": "freq_filter",
+       "max_abs": 86.63277435302734,
+       "nonfinite": false
+      },
+      {
+       "module": "time_filter.3.r",
+       "max_abs": 83.1673355102539,
+       "nonfinite": false
+      },
+      {
+       "module": "time_filter.4",
+       "max_abs": 78.22160339355469,
+       "nonfinite": false
+      },
+      {
+       "module": "time_filter.5",
+       "max_abs": 78.22160339355469,
+       "nonfinite": false
+      },
+      {
+       "module": "time_filter.0.r",
+       "max_abs": 78.00492095947266,
+       "nonfinite": false
+      },
+      {
+       "module": "time_filter.0.b",
+       "max_abs": 43.65517044067383,
+       "nonfinite": false
+      },
+      {
+       "module": "time_filter.1",
+       "max_abs": 37.859214782714844,
+       "nonfinite": false
+      },
+      {
+       "module": "time_filter.2",
+       "max_abs": 35.250396728515625,
+       "nonfinite": false
+      },
+      {
+       "module": "time_filter.3.g",
+       "max_abs": 8.53428840637207,
+       "nonfinite": false
+      },
+      {
+       "module": "cnn.bn2",
+       "max_abs": 4.200361728668213,
+       "nonfinite": false
+      },
+      {
+       "module": "cnn.r2",
+       "max_abs": 4.200361728668213,
+       "nonfinite": false
+      },
+      {
+       "module": "cnn.p2",
+       "max_abs": 4.200361728668213,
+       "nonfinite": false
+      }
+     ],
+     "trace_to_first_nonfinite": []
+    },
+    "sas1.5|absolute|-6": {
+     "first_nonfinite_module": null,
+     "nonfinite_windows": 0,
+     "n_windows": 111,
+     "noisy_input_max_abs": 7040.81103515625,
+     "stats_stream_input": {},
+     "top_max_abs_modules": [
+      {
+       "module": "time_filter.3",
+       "max_abs": 609.0779418945312,
+       "nonfinite": false
+      },
+      {
+       "module": "time_filter.0",
+       "max_abs": 135.6569061279297,
+       "nonfinite": false
+      },
+      {
+       "module": "time_filter.3.b",
+       "max_abs": 121.38815307617188,
+       "nonfinite": false
+      },
+      {
+       "module": "freq_filter",
+       "max_abs": 88.16795349121094,
+       "nonfinite": false
+      },
+      {
+       "module": "time_filter.3.r",
+       "max_abs": 80.20526885986328,
+       "nonfinite": false
+      },
+      {
+       "module": "time_filter.0.r",
+       "max_abs": 77.99658966064453,
+       "nonfinite": false
+      },
+      {
+       "module": "time_filter.4",
+       "max_abs": 77.59123229980469,
+       "nonfinite": false
+      },
+      {
+       "module": "time_filter.5",
+       "max_abs": 77.59123229980469,
+       "nonfinite": false
+      },
+      {
+       "module": "time_filter.0.b",
+       "max_abs": 43.577545166015625,
+       "nonfinite": false
+      },
+      {
+       "module": "time_filter.1",
+       "max_abs": 37.78712844848633,
+       "nonfinite": false
+      },
+      {
+       "module": "time_filter.2",
+       "max_abs": 34.095115661621094,
+       "nonfinite": false
+      },
+      {
+       "module": "time_filter.3.g",
+       "max_abs": 8.256086349487305,
+       "nonfinite": false
+      },
+      {
+       "module": "cnn.bn1",
+       "max_abs": 4.204372882843018,
+       "nonfinite": false
+      },
+      {
+       "module": "cnn.r1",
+       "max_abs": 4.204372882843018,
+       "nonfinite": false
+      },
+      {
+       "module": "cnn.p1",
+       "max_abs": 4.204372882843018,
+       "nonfinite": false
+      }
+     ],
+     "trace_to_first_nonfinite": []
+    },
+    "student3|absolute|-6": {
+     "first_nonfinite_module": null,
+     "nonfinite_windows": 0,
+     "n_windows": 111,
+     "noisy_input_max_abs": 220.57164001464844,
+     "stats_stream_input": {},
+     "top_max_abs_modules": [
+      {
+       "module": "time_filter.3",
+       "max_abs": 437.8940734863281,
+       "nonfinite": false
+      },
+      {
+       "module": "time_filter.0",
+       "max_abs": 120.7366943359375,
+       "nonfinite": false
+      },
+      {
+       "module": "freq_filter",
+       "max_abs": 93.08103942871094,
+       "nonfinite": false
+      },
+      {
+       "module": "time_filter.3.b",
+       "max_abs": 84.46395111083984,
+       "nonfinite": false
+      },
+      {
+       "module": "time_filter.0.r",
+       "max_abs": 69.79621887207031,
+       "nonfinite": false
+      },
+      {
+       "module": "time_filter.3.r",
+       "max_abs": 69.26793670654297,
+       "nonfinite": false
+      },
+      {
+       "module": "time_filter.4",
+       "max_abs": 55.64516067504883,
+       "nonfinite": false
+      },
+      {
+       "module": "time_filter.5",
+       "max_abs": 55.64516067504883,
+       "nonfinite": false
+      },
+      {
+       "module": "time_filter.0.b",
+       "max_abs": 33.093990325927734,
+       "nonfinite": false
+      },
+      {
+       "module": "time_filter.1",
+       "max_abs": 30.338665008544922,
+       "nonfinite": false
+      },
+      {
+       "module": "time_filter.2",
+       "max_abs": 30.338665008544922,
+       "nonfinite": false
+      },
+      {
+       "module": "time_filter.3.g",
+       "max_abs": 7.378486633300781,
+       "nonfinite": false
+      },
+      {
+       "module": "cnn.bn1",
+       "max_abs": 4.511346817016602,
+       "nonfinite": false
+      },
+      {
+       "module": "cnn.r1",
+       "max_abs": 4.511346817016602,
+       "nonfinite": false
+      },
+      {
+       "module": "cnn.p1",
+       "max_abs": 4.511346817016602,
+       "nonfinite": false
+      }
+     ],
+     "trace_to_first_nonfinite": []
+    }
+   }
+  },
+  {
+   "run_dir": "results\\lod_smoke2\\cwru\\within_3HP\\classbd_lsl\\seed0",
+   "model_tag": "classbd_lsl",
+   "dataset": "cwru",
+   "variant": "within_3HP",
+   "snr_convention": "gsnr",
+   "eval_noise_seed": 12345,
+   "batch_size": 256,
+   "max_batches": 1,
+   "cells": {
+    "sas1.0|absolute|-10": {
+     "first_nonfinite_module": null,
+     "nonfinite_windows": 0,
+     "n_windows": 111,
+     "noisy_input_max_abs": 827196.8125,
+     "stats_stream_input": {},
+     "top_max_abs_modules": [
+      {
+       "module": "backbone.freq_filter",
+       "max_abs": 123.64918518066406,
+       "nonfinite": false
+      },
+      {
+       "module": "backbone.time_filter.3",
+       "max_abs": 41.15407180786133,
+       "nonfinite": false
+      },
+      {
+       "module": "backbone.time_filter.0",
+       "max_abs": 23.304826736450195,
+       "nonfinite": false
+      },
+      {
+       "module": "backbone.time_filter.0.r",
+       "max_abs": 20.629451751708984,
+       "nonfinite": false
+      },
+      {
+       "module": "backbone.time_filter.3.r",
+       "max_abs": 11.901203155517578,
+       "nonfinite": false
+      },
+      {
+       "module": "backbone.time_filter.4",
+       "max_abs": 8.357348442077637,
+       "nonfinite": false
+      },
+      {
+       "module": "backbone.time_filter.5",
+       "max_abs": 8.357348442077637,
+       "nonfinite": false
+      },
+      {
+       "module": "score",
+       "max_abs": 6.803215503692627,
+       "nonfinite": false
+      },
+      {
+       "module": "backbone.time_filter.3.b",
+       "max_abs": 5.871942043304443,
+       "nonfinite": false
+      },
+      {
+       "module": "backbone.time_filter.1",
+       "max_abs": 5.860550880432129,
+       "nonfinite": false
+      },
+      {
+       "module": "backbone.time_filter.2",
+       "max_abs": 5.860550880432129,
+       "nonfinite": false
+      },
+      {
+       "module": "backbone.cnn.bn1",
+       "max_abs": 4.896291255950928,
+       "nonfinite": false
+      },
+      {
+       "module": "backbone.cnn.r1",
+       "max_abs": 4.896291255950928,
+       "nonfinite": false
+      },
+      {
+       "module": "backbone.cnn.p1",
+       "max_abs": 4.896291255950928,
+       "nonfinite": false
+      },
+      {
+       "module": "backbone.time_filter.3.g",
+       "max_abs": 4.293740749359131,
+       "nonfinite": false
+      }
+     ],
+     "trace_to_first_nonfinite": []
+    },
+    "sas1.5|absolute|-6": {
+     "first_nonfinite_module": null,
+     "nonfinite_windows": 0,
+     "n_windows": 111,
+     "noisy_input_max_abs": 7040.81103515625,
+     "stats_stream_input": {},
+     "top_max_abs_modules": [
+      {
+       "module": "backbone.freq_filter",
+       "max_abs": 128.87606811523438,
+       "nonfinite": false
+      },
+      {
+       "module": "backbone.time_filter.3",
+       "max_abs": 49.73137283325195,
+       "nonfinite": false
+      },
+      {
+       "module": "backbone.time_filter.0",
+       "max_abs": 22.67177963256836,
+       "nonfinite": false
+      },
+      {
+       "module": "backbone.time_filter.0.r",
+       "max_abs": 20.965560913085938,
+       "nonfinite": false
+      },
+      {
+       "module": "backbone.time_filter.3.r",
+       "max_abs": 12.438017845153809,
+       "nonfinite": false
+      },
+      {
+       "module": "backbone.time_filter.4",
+       "max_abs": 10.166820526123047,
+       "nonfinite": false
+      },
+      {
+       "module": "backbone.time_filter.5",
+       "max_abs": 10.166820526123047,
+       "nonfinite": false
+      },
+      {
+       "module": "backbone.time_filter.3.b",
+       "max_abs": 6.512378692626953,
+       "nonfinite": false
+      },
+      {
+       "module": "backbone.time_filter.1",
+       "max_abs": 6.101929664611816,
+       "nonfinite": false
+      },
+      {
+       "module": "backbone.time_filter.2",
+       "max_abs": 6.101929664611816,
+       "nonfinite": false
+      },
+      {
+       "module": "backbone.cnn.bn1",
+       "max_abs": 5.192167282104492,
+       "nonfinite": false
+      },
+      {
+       "module": "backbone.cnn.r1",
+       "max_abs": 5.192167282104492,
+       "nonfinite": false
+      },
+      {
+       "module": "backbone.cnn.p1",
+       "max_abs": 5.192167282104492,
+       "nonfinite": false
+      },
+      {
+       "module": "score",
+       "max_abs": 4.8954033851623535,
+       "nonfinite": false
+      },
+      {
+       "module": "backbone.cnn.bn6",
+       "max_abs": 4.515450477600098,
+       "nonfinite": false
+      }
+     ],
+     "trace_to_first_nonfinite": []
+    },
+    "student3|absolute|-6": {
+     "first_nonfinite_module": null,
+     "nonfinite_windows": 0,
+     "n_windows": 111,
+     "noisy_input_max_abs": 220.57164001464844,
+     "stats_stream_input": {},
+     "top_max_abs_modules": [
+      {
+       "module": "backbone.freq_filter",
+       "max_abs": 128.57814025878906,
+       "nonfinite": false
+      },
+      {
+       "module": "backbone.time_filter.3",
+       "max_abs": 53.96910858154297,
+       "nonfinite": false
+      },
+      {
+       "module": "backbone.time_filter.0",
+       "max_abs": 22.93119239807129,
+       "nonfinite": false
+      },
+      {
+       "module": "backbone.time_filter.0.r",
+       "max_abs": 21.671092987060547,
+       "nonfinite": false
+      },
+      {
+       "module": "backbone.time_filter.3.r",
+       "max_abs": 13.873549461364746,
+       "nonfinite": false
+      },
+      {
+       "module": "backbone.time_filter.4",
+       "max_abs": 11.060815811157227,
+       "nonfinite": false
+      },
+      {
+       "module": "backbone.time_filter.5",
+       "max_abs": 11.060815811157227,
+       "nonfinite": false
+      },
+      {
+       "module": "backbone.time_filter.3.b",
+       "max_abs": 6.933765888214111,
+       "nonfinite": false
+      },
+      {
+       "module": "backbone.time_filter.1",
+       "max_abs": 5.789731502532959,
+       "nonfinite": false
+      },
+      {
+       "module": "backbone.time_filter.2",
+       "max_abs": 5.789731502532959,
+       "nonfinite": false
+      },
+      {
+       "module": "backbone.cnn.bn1",
+       "max_abs": 5.131018161773682,
+       "nonfinite": false
+      },
+      {
+       "module": "backbone.cnn.r1",
+       "max_abs": 5.131018161773682,
+       "nonfinite": false
+      },
+      {
+       "module": "backbone.cnn.p1",
+       "max_abs": 5.131018161773682,
+       "nonfinite": false
+      },
+      {
+       "module": "score",
+       "max_abs": 5.063655853271484,
+       "nonfinite": false
+      },
+      {
+       "module": "backbone.cnn.bn2",
+       "max_abs": 4.254233360290527,
+       "nonfinite": false
+      }
+     ],
+     "trace_to_first_nonfinite": []
+    }
+   }
+  },
+  {
+   "run_dir": "results\\lod_smoke2\\cwru\\within_3HP\\noquad_lsl\\seed0",
+   "model_tag": "noquad_lsl",
+   "dataset": "cwru",
+   "variant": "within_3HP",
+   "snr_convention": "gsnr",
+   "eval_noise_seed": 12345,
+   "batch_size": 256,
+   "max_batches": 1,
+   "cells": {
+    "sas1.0|absolute|-10": {
+     "first_nonfinite_module": null,
+     "nonfinite_windows": 0,
+     "n_windows": 111,
+     "noisy_input_max_abs": 827196.8125,
+     "stats_stream_input": {
+      "stats_scaler": {
+       "input_max_abs": 55.9776725769043,
+       "input_nonfinite": false
+      }
+     },
+     "top_max_abs_modules": [
+      {
+       "module": "deep_stage.2.act1",
+       "max_abs": 14.423894882202148,
+       "nonfinite": false
+      },
+      {
+       "module": "branch_1.2",
+       "max_abs": 13.68636703491211,
+       "nonfinite": false
+      },
+      {
+       "module": "branch_1.3",
+       "max_abs": 13.68636703491211,
+       "nonfinite": false
+      },
+      {
+       "module": "branch_1",
+       "max_abs": 13.68636703491211,
+       "nonfinite": false
+      },
+      {
+       "module": "branch_2.2",
+       "max_abs": 12.412285804748535,
+       "nonfinite": false
+      },
+      {
+       "module": "branch_2.3",
+       "max_abs": 12.412285804748535,
+       "nonfinite": false
+      },
+      {
+       "module": "branch_2",
+       "max_abs": 12.412285804748535,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.0.act1",
+       "max_abs": 11.857107162475586,
+       "nonfinite": false
+      },
+      {
+       "module": "branch_3.2",
+       "max_abs": 11.686767578125,
+       "nonfinite": false
+      },
+      {
+       "module": "branch_3.3",
+       "max_abs": 11.686767578125,
+       "nonfinite": false
+      },
+      {
+       "module": "branch_3",
+       "max_abs": 11.686767578125,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.2.act2",
+       "max_abs": 11.472307205200195,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.2",
+       "max_abs": 11.472307205200195,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage",
+       "max_abs": 11.472307205200195,
+       "nonfinite": false
+      },
+      {
+       "module": "width_proj",
+       "max_abs": 11.472307205200195,
+       "nonfinite": false
+      }
+     ],
+     "trace_to_first_nonfinite": []
+    },
+    "sas1.5|absolute|-6": {
+     "first_nonfinite_module": null,
+     "nonfinite_windows": 0,
+     "n_windows": 111,
+     "noisy_input_max_abs": 7040.81103515625,
+     "stats_stream_input": {
+      "stats_scaler": {
+       "input_max_abs": 30.986391067504883,
+       "input_nonfinite": false
+      }
+     },
+     "top_max_abs_modules": [
+      {
+       "module": "deep_stage.2.act1",
+       "max_abs": 17.020875930786133,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.2.act2",
+       "max_abs": 13.930477142333984,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.2",
+       "max_abs": 13.930477142333984,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage",
+       "max_abs": 13.930477142333984,
+       "nonfinite": false
+      },
+      {
+       "module": "width_proj",
+       "max_abs": 13.930477142333984,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.0.act1",
+       "max_abs": 13.39223575592041,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.2.conv2",
+       "max_abs": 13.297945022583008,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.2.bn2",
+       "max_abs": 13.209966659545898,
+       "nonfinite": false
+      },
+      {
+       "module": "branch_2.2",
+       "max_abs": 12.460561752319336,
+       "nonfinite": false
+      },
+      {
+       "module": "branch_2.3",
+       "max_abs": 12.460561752319336,
+       "nonfinite": false
+      },
+      {
+       "module": "branch_2",
+       "max_abs": 12.460561752319336,
+       "nonfinite": false
+      },
+      {
+       "module": "branch_1.2",
+       "max_abs": 12.250428199768066,
+       "nonfinite": false
+      },
+      {
+       "module": "branch_1.3",
+       "max_abs": 12.250428199768066,
+       "nonfinite": false
+      },
+      {
+       "module": "branch_1",
+       "max_abs": 12.250428199768066,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.2.bn1",
+       "max_abs": 11.411825180053711,
+       "nonfinite": false
+      }
+     ],
+     "trace_to_first_nonfinite": []
+    },
+    "student3|absolute|-6": {
+     "first_nonfinite_module": null,
+     "nonfinite_windows": 0,
+     "n_windows": 111,
+     "noisy_input_max_abs": 220.57164001464844,
+     "stats_stream_input": {
+      "stats_scaler": {
+       "input_max_abs": 32.9495849609375,
+       "input_nonfinite": false
+      }
+     },
+     "top_max_abs_modules": [
+      {
+       "module": "deep_stage.2.act1",
+       "max_abs": 18.08694076538086,
+       "nonfinite": false
+      },
+      {
+       "module": "branch_1.2",
+       "max_abs": 14.409392356872559,
+       "nonfinite": false
+      },
+      {
+       "module": "branch_1.3",
+       "max_abs": 14.409392356872559,
+       "nonfinite": false
+      },
+      {
+       "module": "branch_1",
+       "max_abs": 14.409392356872559,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.2.act2",
+       "max_abs": 14.31030559539795,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.2",
+       "max_abs": 14.31030559539795,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage",
+       "max_abs": 14.31030559539795,
+       "nonfinite": false
+      },
+      {
+       "module": "width_proj",
+       "max_abs": 14.31030559539795,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.2.bn2",
+       "max_abs": 12.732034683227539,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.2.conv2",
+       "max_abs": 12.627891540527344,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.0.act1",
+       "max_abs": 12.582954406738281,
+       "nonfinite": false
+      },
+      {
+       "module": "branch_3.2",
+       "max_abs": 12.210345268249512,
+       "nonfinite": false
+      },
+      {
+       "module": "branch_3.3",
+       "max_abs": 12.210345268249512,
+       "nonfinite": false
+      },
+      {
+       "module": "branch_3",
+       "max_abs": 12.210345268249512,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.2.bn1",
+       "max_abs": 11.317684173583984,
+       "nonfinite": false
+      }
+     ],
+     "trace_to_first_nonfinite": []
+    }
+   }
+  },
+  {
+   "run_dir": "results\\lod_smoke2\\cwru\\within_3HP\\phyq_linear\\seed0",
+   "model_tag": "phyq_linear",
+   "dataset": "cwru",
+   "variant": "within_3HP",
+   "snr_convention": "gsnr",
+   "eval_noise_seed": 12345,
+   "batch_size": 256,
+   "max_batches": 1,
+   "cells": {
+    "sas1.0|absolute|-10": {
+     "first_nonfinite_module": null,
+     "nonfinite_windows": 0,
+     "n_windows": 111,
+     "noisy_input_max_abs": 827196.8125,
+     "stats_stream_input": {
+      "stats_scaler": {
+       "input_max_abs": 1959106560.0,
+       "input_nonfinite": false
+      }
+     },
+     "top_max_abs_modules": [
+      {
+       "module": "stats_scaler",
+       "max_abs": 81612288.0,
+       "nonfinite": false,
+       "input_max_abs": 1959106560.0,
+       "input_nonfinite": false
+      },
+      {
+       "module": "aux_net.1",
+       "max_abs": 26369104.0,
+       "nonfinite": false
+      },
+      {
+       "module": "aux_net.2",
+       "max_abs": 26369104.0,
+       "nonfinite": false
+      },
+      {
+       "module": "aux_net.3",
+       "max_abs": 26369104.0,
+       "nonfinite": false
+      },
+      {
+       "module": "aux_net.4",
+       "max_abs": 7587826.5,
+       "nonfinite": false
+      },
+      {
+       "module": "aux_net.5",
+       "max_abs": 6785627.5,
+       "nonfinite": false
+      },
+      {
+       "module": "aux_net",
+       "max_abs": 6785627.5,
+       "nonfinite": false
+      },
+      {
+       "module": "aux_net.0",
+       "max_abs": 4365889.0,
+       "nonfinite": false
+      },
+      {
+       "module": "fusion_gate.0",
+       "max_abs": 1957895.375,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.2.act1",
+       "max_abs": 130.14744567871094,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.0.act1",
+       "max_abs": 104.79833221435547,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.2.act2",
+       "max_abs": 95.07090759277344,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.2",
+       "max_abs": 95.07090759277344,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage",
+       "max_abs": 95.07090759277344,
+       "nonfinite": false
+      },
+      {
+       "module": "width_proj",
+       "max_abs": 95.07090759277344,
+       "nonfinite": false
+      }
+     ],
+     "trace_to_first_nonfinite": []
+    },
+    "sas1.5|absolute|-6": {
+     "first_nonfinite_module": null,
+     "nonfinite_windows": 0,
+     "n_windows": 111,
+     "noisy_input_max_abs": 7040.81103515625,
+     "stats_stream_input": {
+      "stats_scaler": {
+       "input_max_abs": 142183.765625,
+       "input_nonfinite": false
+      }
+     },
+     "top_max_abs_modules": [
+      {
+       "module": "stats_scaler",
+       "max_abs": 5922.482421875,
+       "nonfinite": false,
+       "input_max_abs": 142183.765625,
+       "input_nonfinite": false
+      },
+      {
+       "module": "aux_net.1",
+       "max_abs": 2067.79541015625,
+       "nonfinite": false
+      },
+      {
+       "module": "aux_net.2",
+       "max_abs": 2067.79541015625,
+       "nonfinite": false
+      },
+      {
+       "module": "aux_net.3",
+       "max_abs": 2067.79541015625,
+       "nonfinite": false
+      },
+      {
+       "module": "aux_net.4",
+       "max_abs": 727.8870849609375,
+       "nonfinite": false
+      },
+      {
+       "module": "aux_net.5",
+       "max_abs": 673.589111328125,
+       "nonfinite": false
+      },
+      {
+       "module": "aux_net",
+       "max_abs": 673.589111328125,
+       "nonfinite": false
+      },
+      {
+       "module": "aux_net.0",
+       "max_abs": 365.34228515625,
+       "nonfinite": false
+      },
+      {
+       "module": "fusion_gate.0",
+       "max_abs": 174.5093536376953,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.2.act1",
+       "max_abs": 117.6747817993164,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.0.act1",
+       "max_abs": 99.1585464477539,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.2.act2",
+       "max_abs": 90.93324279785156,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.2",
+       "max_abs": 90.93324279785156,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage",
+       "max_abs": 90.93324279785156,
+       "nonfinite": false
+      },
+      {
+       "module": "width_proj",
+       "max_abs": 90.93324279785156,
+       "nonfinite": false
+      }
+     ],
+     "trace_to_first_nonfinite": []
+    },
+    "student3|absolute|-6": {
+     "first_nonfinite_module": null,
+     "nonfinite_windows": 0,
+     "n_windows": 111,
+     "noisy_input_max_abs": 220.57164001464844,
+     "stats_stream_input": {
+      "stats_scaler": {
+       "input_max_abs": 1173.146728515625,
+       "input_nonfinite": false
+      }
+     },
+     "top_max_abs_modules": [
+      {
+       "module": "stats_scaler",
+       "max_abs": 268.2601013183594,
+       "nonfinite": false,
+       "input_max_abs": 1173.146728515625,
+       "input_nonfinite": false
+      },
+      {
+       "module": "aux_net.1",
+       "max_abs": 153.38668823242188,
+       "nonfinite": false
+      },
+      {
+       "module": "aux_net.2",
+       "max_abs": 153.38668823242188,
+       "nonfinite": false
+      },
+      {
+       "module": "aux_net.3",
+       "max_abs": 153.38668823242188,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.0.act1",
+       "max_abs": 64.97071075439453,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.2.act1",
+       "max_abs": 64.54574584960938,
+       "nonfinite": false
+      },
+      {
+       "module": "branch_2.2",
+       "max_abs": 62.063411712646484,
+       "nonfinite": false
+      },
+      {
+       "module": "branch_2.3",
+       "max_abs": 62.063411712646484,
+       "nonfinite": false
+      },
+      {
+       "module": "branch_2",
+       "max_abs": 62.063411712646484,
+       "nonfinite": false
+      },
+      {
+       "module": "branch_3.2",
+       "max_abs": 57.164093017578125,
+       "nonfinite": false
+      },
+      {
+       "module": "branch_3.3",
+       "max_abs": 57.164093017578125,
+       "nonfinite": false
+      },
+      {
+       "module": "branch_3",
+       "max_abs": 57.164093017578125,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.2.act2",
+       "max_abs": 48.885677337646484,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.2",
+       "max_abs": 48.885677337646484,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage",
+       "max_abs": 48.885677337646484,
+       "nonfinite": false
+      }
+     ],
+     "trace_to_first_nonfinite": []
+    }
+   }
+  },
+  {
+   "run_dir": "results\\lod_smoke2\\cwru\\within_3HP\\phyq_lsl_all\\seed0",
+   "model_tag": "phyq_lsl_all",
+   "dataset": "cwru",
+   "variant": "within_3HP",
+   "snr_convention": "gsnr",
+   "eval_noise_seed": 12345,
+   "batch_size": 256,
+   "max_batches": 1,
+   "cells": {
+    "sas1.0|absolute|-10": {
+     "first_nonfinite_module": null,
+     "nonfinite_windows": 0,
+     "n_windows": 111,
+     "noisy_input_max_abs": 827196.8125,
+     "stats_stream_input": {
+      "stats_scaler": {
+       "input_max_abs": 49.36124801635742,
+       "input_nonfinite": false
+      }
+     },
+     "top_max_abs_modules": [
+      {
+       "module": "deep_stage.2.conv2",
+       "max_abs": 21103.609375,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.2.conv2.conv_b",
+       "max_abs": 11559.21484375,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.2.act2",
+       "max_abs": 2216.107421875,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.2",
+       "max_abs": 2216.107421875,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage",
+       "max_abs": 2216.107421875,
+       "nonfinite": false
+      },
+      {
+       "module": "width_proj",
+       "max_abs": 2216.107421875,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.2.bn2",
+       "max_abs": 1703.3583984375,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.2.attn",
+       "max_abs": 1567.307373046875,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.2.shrinkage",
+       "max_abs": 1567.240478515625,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.2.attn.pool",
+       "max_abs": 427.06903076171875,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.2.shrinkage.avg_pool",
+       "max_abs": 427.06903076171875,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.2.attn.act",
+       "max_abs": 352.4707946777344,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.2.conv1",
+       "max_abs": 347.081787109375,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.2.act1",
+       "max_abs": 333.4669189453125,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.2.attn.conv1",
+       "max_abs": 293.1360778808594,
+       "nonfinite": false
+      }
+     ],
+     "trace_to_first_nonfinite": []
+    },
+    "sas1.5|absolute|-6": {
+     "first_nonfinite_module": null,
+     "nonfinite_windows": 0,
+     "n_windows": 111,
+     "noisy_input_max_abs": 7040.81103515625,
+     "stats_stream_input": {
+      "stats_scaler": {
+       "input_max_abs": 28.1502685546875,
+       "input_nonfinite": false
+      }
+     },
+     "top_max_abs_modules": [
+      {
+       "module": "deep_stage.2.conv2",
+       "max_abs": 88.137939453125,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.2.conv2.conv_b",
+       "max_abs": 40.81787872314453,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.2.act2",
+       "max_abs": 34.083984375,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.2",
+       "max_abs": 34.083984375,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage",
+       "max_abs": 34.083984375,
+       "nonfinite": false
+      },
+      {
+       "module": "width_proj",
+       "max_abs": 34.083984375,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.0.conv2",
+       "max_abs": 29.35042381286621,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.2.conv1",
+       "max_abs": 28.865007400512695,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.2.act1",
+       "max_abs": 24.34575653076172,
+       "nonfinite": false
+      },
+      {
+       "module": "branch_3.2",
+       "max_abs": 18.94174575805664,
+       "nonfinite": false
+      },
+      {
+       "module": "branch_3.3",
+       "max_abs": 18.94174575805664,
+       "nonfinite": false
+      },
+      {
+       "module": "branch_3",
+       "max_abs": 18.94174575805664,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.2.conv1.conv_b",
+       "max_abs": 18.090730667114258,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.0.act2",
+       "max_abs": 16.331880569458008,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.0",
+       "max_abs": 16.331880569458008,
+       "nonfinite": false
+      }
+     ],
+     "trace_to_first_nonfinite": []
+    },
+    "student3|absolute|-6": {
+     "first_nonfinite_module": null,
+     "nonfinite_windows": 0,
+     "n_windows": 111,
+     "noisy_input_max_abs": 220.57164001464844,
+     "stats_stream_input": {
+      "stats_scaler": {
+       "input_max_abs": 30.05478858947754,
+       "input_nonfinite": false
+      }
+     },
+     "top_max_abs_modules": [
+      {
+       "module": "deep_stage.2.conv2",
+       "max_abs": 30.138689041137695,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.0.conv2",
+       "max_abs": 22.548999786376953,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.2.act2",
+       "max_abs": 21.92807388305664,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.2",
+       "max_abs": 21.92807388305664,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage",
+       "max_abs": 21.92807388305664,
+       "nonfinite": false
+      },
+      {
+       "module": "width_proj",
+       "max_abs": 21.92807388305664,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.2.conv1",
+       "max_abs": 17.024381637573242,
+       "nonfinite": false
+      },
+      {
+       "module": "branch_1.2",
+       "max_abs": 16.61201286315918,
+       "nonfinite": false
+      },
+      {
+       "module": "branch_1.3",
+       "max_abs": 16.61201286315918,
+       "nonfinite": false
+      },
+      {
+       "module": "branch_1",
+       "max_abs": 16.61201286315918,
+       "nonfinite": false
+      },
+      {
+       "module": "branch_3.2",
+       "max_abs": 15.597481727600098,
+       "nonfinite": false
+      },
+      {
+       "module": "branch_3.3",
+       "max_abs": 15.597481727600098,
+       "nonfinite": false
+      },
+      {
+       "module": "branch_3",
+       "max_abs": 15.597481727600098,
+       "nonfinite": false
+      },
+      {
+       "module": "branch_1.0",
+       "max_abs": 14.591848373413086,
+       "nonfinite": false
+      },
+      {
+       "module": "branch_2.2",
+       "max_abs": 14.375696182250977,
+       "nonfinite": false
+      }
+     ],
+     "trace_to_first_nonfinite": []
+    }
+   }
+  },
+  {
+   "run_dir": "results\\lod_smoke2\\cwru\\within_3HP\\phyq_lsl_front\\seed0",
+   "model_tag": "phyq_lsl_front",
+   "dataset": "cwru",
+   "variant": "within_3HP",
+   "snr_convention": "gsnr",
+   "eval_noise_seed": 12345,
+   "batch_size": 256,
+   "max_batches": 1,
+   "cells": {
+    "sas1.0|absolute|-10": {
+     "first_nonfinite_module": null,
+     "nonfinite_windows": 0,
+     "n_windows": 111,
+     "noisy_input_max_abs": 827196.8125,
+     "stats_stream_input": {
+      "stats_scaler": {
+       "input_max_abs": 53.806766510009766,
+       "input_nonfinite": false
+      }
+     },
+     "top_max_abs_modules": [
+      {
+       "module": "deep_stage.2.conv2",
+       "max_abs": 26825.369140625,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.2.conv2.conv_b",
+       "max_abs": 10592.064453125,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.2.conv1",
+       "max_abs": 2973.0048828125,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.2.conv1.conv_b",
+       "max_abs": 2584.933837890625,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.0.conv2",
+       "max_abs": 2344.6298828125,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.0.conv2.conv_b",
+       "max_abs": 886.89990234375,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.2.act2",
+       "max_abs": 506.3421325683594,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.2",
+       "max_abs": 506.3421325683594,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage",
+       "max_abs": 506.3421325683594,
+       "nonfinite": false
+      },
+      {
+       "module": "width_proj",
+       "max_abs": 506.3421325683594,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.2.act1",
+       "max_abs": 187.63064575195312,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.2.conv2.conv_g",
+       "max_abs": 153.98789978027344,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.2.conv2.conv_r",
+       "max_abs": 150.93539428710938,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.2.bn2",
+       "max_abs": 146.39259338378906,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.2.attn",
+       "max_abs": 144.7404022216797,
+       "nonfinite": false
+      }
+     ],
+     "trace_to_first_nonfinite": []
+    },
+    "sas1.5|absolute|-6": {
+     "first_nonfinite_module": null,
+     "nonfinite_windows": 0,
+     "n_windows": 111,
+     "noisy_input_max_abs": 7040.81103515625,
+     "stats_stream_input": {
+      "stats_scaler": {
+       "input_max_abs": 30.218475341796875,
+       "input_nonfinite": false
+      }
+     },
+     "top_max_abs_modules": [
+      {
+       "module": "deep_stage.2.conv2",
+       "max_abs": 6196.81689453125,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.2.conv2.conv_b",
+       "max_abs": 2201.58349609375,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.0.conv2",
+       "max_abs": 1446.9173583984375,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.2.conv1",
+       "max_abs": 1435.085205078125,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.2.conv1.conv_b",
+       "max_abs": 1002.352783203125,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.0.conv2.conv_b",
+       "max_abs": 574.0409545898438,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.2.act2",
+       "max_abs": 161.6609649658203,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.2",
+       "max_abs": 161.6609649658203,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage",
+       "max_abs": 161.6609649658203,
+       "nonfinite": false
+      },
+      {
+       "module": "width_proj",
+       "max_abs": 161.6609649658203,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.2.act1",
+       "max_abs": 98.12092590332031,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.0.act2",
+       "max_abs": 84.02496337890625,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.0",
+       "max_abs": 84.02496337890625,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.1",
+       "max_abs": 84.02496337890625,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.2.conv2.conv_g",
+       "max_abs": 82.24222564697266,
+       "nonfinite": false
+      }
+     ],
+     "trace_to_first_nonfinite": []
+    },
+    "student3|absolute|-6": {
+     "first_nonfinite_module": null,
+     "nonfinite_windows": 0,
+     "n_windows": 111,
+     "noisy_input_max_abs": 220.57164001464844,
+     "stats_stream_input": {
+      "stats_scaler": {
+       "input_max_abs": 32.19386291503906,
+       "input_nonfinite": false
+      }
+     },
+     "top_max_abs_modules": [
+      {
+       "module": "deep_stage.2.conv2",
+       "max_abs": 17599.138671875,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.2.conv2.conv_b",
+       "max_abs": 6406.6591796875,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.0.conv2",
+       "max_abs": 2157.4365234375,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.2.conv1",
+       "max_abs": 2138.556640625,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.2.conv1.conv_b",
+       "max_abs": 1969.4671630859375,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.0.conv2.conv_b",
+       "max_abs": 687.8824462890625,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.2.act2",
+       "max_abs": 318.58758544921875,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.2",
+       "max_abs": 318.58758544921875,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage",
+       "max_abs": 318.58758544921875,
+       "nonfinite": false
+      },
+      {
+       "module": "width_proj",
+       "max_abs": 318.58758544921875,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.2.act1",
+       "max_abs": 178.88780212402344,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.2.conv2.conv_g",
+       "max_abs": 126.36168670654297,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.2.conv2.conv_r",
+       "max_abs": 120.37039184570312,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.0.act2",
+       "max_abs": 108.30477905273438,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.0",
+       "max_abs": 108.30477905273438,
+       "nonfinite": false
+      }
+     ],
+     "trace_to_first_nonfinite": []
+    }
+   }
+  },
+  {
+   "run_dir": "results\\lod_smoke2\\cwru\\within_3HP\\phyq_nomed\\seed0",
+   "model_tag": "phyq_nomed",
+   "dataset": "cwru",
+   "variant": "within_3HP",
+   "snr_convention": "gsnr",
+   "eval_noise_seed": 12345,
+   "batch_size": 256,
+   "max_batches": 1,
+   "cells": {
+    "sas1.0|absolute|-10": {
+     "first_nonfinite_module": "deep_stage.2.conv2.conv_b",
+     "nonfinite_windows": 104,
+     "n_windows": 111,
+     "noisy_input_max_abs": 827196.8125,
+     "stats_stream_input": {
+      "stats_scaler": {
+       "input_max_abs": 1959106560.0,
+       "input_nonfinite": false
+      }
+     },
+     "top_max_abs_modules": [
+      {
+       "module": "deep_stage.2.conv2",
+       "max_abs": 5.284350602761961e+37,
+       "nonfinite": true
+      },
+      {
+       "module": "deep_stage.2.conv2.conv_b",
+       "max_abs": 5.17786693822231e+37,
+       "nonfinite": true
+      },
+      {
+       "module": "deep_stage.2.bn2",
+       "max_abs": 7.687569614444205e+35,
+       "nonfinite": true
+      },
+      {
+       "module": "deep_stage.2.attn",
+       "max_abs": 7.687569614444205e+35,
+       "nonfinite": true
+      },
+      {
+       "module": "deep_stage.2.shrinkage",
+       "max_abs": 7.687569614444205e+35,
+       "nonfinite": true
+      },
+      {
+       "module": "deep_stage.2.act2",
+       "max_abs": 6.759182721199932e+35,
+       "nonfinite": true
+      },
+      {
+       "module": "deep_stage.2",
+       "max_abs": 6.759182721199932e+35,
+       "nonfinite": true
+      },
+      {
+       "module": "deep_stage",
+       "max_abs": 6.759182721199932e+35,
+       "nonfinite": true
+      },
+      {
+       "module": "width_proj",
+       "max_abs": 6.759182721199932e+35,
+       "nonfinite": true
+      },
+      {
+       "module": "transformer.layers.0.self_attn",
+       "max_abs": 8.115320384119452e+34,
+       "nonfinite": true
+      },
+      {
+       "module": "transformer.layers.0.dropout1",
+       "max_abs": 8.115320384119452e+34,
+       "nonfinite": true
+      },
+      {
+       "module": "deep_stage.2.attn.bn1",
+       "max_abs": 3.594785993378655e+34,
+       "nonfinite": true
+      },
+      {
+       "module": "deep_stage.2.attn.act",
+       "max_abs": 3.129594370944042e+34,
+       "nonfinite": true
+      },
+      {
+       "module": "deep_stage.2.attn.act.fc1",
+       "max_abs": 3.098123459265329e+34,
+       "nonfinite": true
+      },
+      {
+       "module": "deep_stage.2.attn.conv_w",
+       "max_abs": 2.7687648076413044e+34,
+       "nonfinite": true
+      }
+     ],
+     "trace_to_first_nonfinite": [
+      {
+       "module": "stem.0.conv_r",
+       "max_abs": 15.170770645141602,
+       "nonfinite": false
+      },
+      {
+       "module": "stem.0.conv_g",
+       "max_abs": 10.628095626831055,
+       "nonfinite": false
+      },
+      {
+       "module": "stem.0.conv_b",
+       "max_abs": 544.0337524414062,
+       "nonfinite": false
+      },
+      {
+       "module": "stem.0",
+       "max_abs": 570.06884765625,
+       "nonfinite": false
+      },
+      {
+       "module": "stem.1",
+       "max_abs": 506.9257507324219,
+       "nonfinite": false
+      },
+      {
+       "module": "stem.2.fc1",
+       "max_abs": 0.6576740741729736,
+       "nonfinite": false
+      },
+      {
+       "module": "stem.2.fc2",
+       "max_abs": 0.5749183297157288,
+       "nonfinite": false
+      },
+      {
+       "module": "stem.2.sigmoid",
+       "max_abs": 1.0,
+       "nonfinite": false
+      },
+      {
+       "module": "stem.2",
+       "max_abs": 820.1199340820312,
+       "nonfinite": false
+      },
+      {
+       "module": "stem.3",
+       "max_abs": 820.1199340820312,
+       "nonfinite": false
+      },
+      {
+       "module": "stem",
+       "max_abs": 820.1199340820312,
+       "nonfinite": false
+      },
+      {
+       "module": "branch_1.0.conv_r",
+       "max_abs": 522.6932373046875,
+       "nonfinite": false
+      },
+      {
+       "module": "branch_1.0.conv_g",
+       "max_abs": 588.754150390625,
+       "nonfinite": false
+      },
+      {
+       "module": "branch_1.0.conv_b",
+       "max_abs": 172993.421875,
+       "nonfinite": false
+      },
+      {
+       "module": "branch_1.0",
+       "max_abs": 291705.0,
+       "nonfinite": false
+      },
+      {
+       "module": "branch_1.1",
+       "max_abs": 11306.9599609375,
+       "nonfinite": false
+      },
+      {
+       "module": "branch_1.2.fc1",
+       "max_abs": 232.8955535888672,
+       "nonfinite": false
+      },
+      {
+       "module": "branch_1.2.fc2",
+       "max_abs": 206.02365112304688,
+       "nonfinite": false
+      },
+      {
+       "module": "branch_1.2.sigmoid",
+       "max_abs": 1.0,
+       "nonfinite": false
+      },
+      {
+       "module": "branch_1.2",
+       "max_abs": 17416.03515625,
+       "nonfinite": false
+      },
+      {
+       "module": "branch_1.3",
+       "max_abs": 17416.03515625,
+       "nonfinite": false
+      },
+      {
+       "module": "branch_1",
+       "max_abs": 17416.03515625,
+       "nonfinite": false
+      },
+      {
+       "module": "branch_2.0.conv_r",
+       "max_abs": 516.34130859375,
+       "nonfinite": false
+      },
+      {
+       "module": "branch_2.0.conv_g",
+       "max_abs": 515.121826171875,
+       "nonfinite": false
+      },
+      {
+       "module": "branch_2.0.conv_b",
+       "max_abs": 161016.09375,
+       "nonfinite": false
+      },
+      {
+       "module": "branch_2.0",
+       "max_abs": 325861.59375,
+       "nonfinite": false
+      },
+      {
+       "module": "branch_2.1",
+       "max_abs": 13758.4541015625,
+       "nonfinite": false
+      },
+      {
+       "module": "branch_2.2.fc1",
+       "max_abs": 153.4847869873047,
+       "nonfinite": false
+      },
+      {
+       "module": "branch_2.2.fc2",
+       "max_abs": 88.32454681396484,
+       "nonfinite": false
+      },
+      {
+       "module": "branch_2.2.sigmoid",
+       "max_abs": 1.0,
+       "nonfinite": false
+      },
+      {
+       "module": "branch_2.2",
+       "max_abs": 23339.271484375,
+       "nonfinite": false
+      },
+      {
+       "module": "branch_2.3",
+       "max_abs": 23339.271484375,
+       "nonfinite": false
+      },
+      {
+       "module": "branch_2",
+       "max_abs": 23339.271484375,
+       "nonfinite": false
+      },
+      {
+       "module": "branch_3.0.conv_r",
+       "max_abs": 504.1986999511719,
+       "nonfinite": false
+      },
+      {
+       "module": "branch_3.0.conv_g",
+       "max_abs": 569.9924926757812,
+       "nonfinite": false
+      },
+      {
+       "module": "branch_3.0.conv_b",
+       "max_abs": 200980.109375,
+       "nonfinite": false
+      },
+      {
+       "module": "branch_3.0",
+       "max_abs": 302064.40625,
+       "nonfinite": false
+      },
+      {
+       "module": "branch_3.1",
+       "max_abs": 23293.41015625,
+       "nonfinite": false
+      },
+      {
+       "module": "branch_3.2.fc1",
+       "max_abs": 147.57362365722656,
+       "nonfinite": false
+      },
+      {
+       "module": "branch_3.2.fc2",
+       "max_abs": 98.87445068359375,
+       "nonfinite": false
+      },
+      {
+       "module": "branch_3.2.sigmoid",
+       "max_abs": 1.0,
+       "nonfinite": false
+      },
+      {
+       "module": "branch_3.2",
+       "max_abs": 37641.28125,
+       "nonfinite": false
+      },
+      {
+       "module": "branch_3.3",
+       "max_abs": 37641.28125,
+       "nonfinite": false
+      },
+      {
+       "module": "branch_3",
+       "max_abs": 37641.28125,
+       "nonfinite": false
+      },
+      {
+       "module": "fusion_conv",
+       "max_abs": 7353.76513671875,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.0.conv1.conv_r",
+       "max_abs": 7241.5986328125,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.0.conv1.conv_g",
+       "max_abs": 11183.076171875,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.0.conv1.conv_b",
+       "max_abs": 28397446.0,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.0.conv1",
+       "max_abs": 64772564.0,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.0.bn1",
+       "max_abs": 2409873.25,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.0.act1.fc1",
+       "max_abs": 40964.14453125,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.0.act1.fc2",
+       "max_abs": 24240.291015625,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.0.act1.sigmoid",
+       "max_abs": 1.0,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.0.act1",
+       "max_abs": 3627847.25,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.0.conv2.conv_r",
+       "max_abs": 2187457.75,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.0.conv2.conv_g",
+       "max_abs": 2948358.5,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.0.conv2.conv_b",
+       "max_abs": 3370580967424.0,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.0.conv2",
+       "max_abs": 4823532961792.0,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.0.bn2",
+       "max_abs": 84114243584.0,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.0.attn.pool",
+       "max_abs": 1016241344.0,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.0.attn.conv1",
+       "max_abs": 1086326016.0,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.0.attn.bn1",
+       "max_abs": 2956008448.0,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.0.attn.act.fc1",
+       "max_abs": 3077056256.0,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.0.attn.act.fc2",
+       "max_abs": 2545981696.0,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.0.attn.act.sigmoid",
+       "max_abs": 1.0,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.0.attn.act",
+       "max_abs": 2889558016.0,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.0.attn.conv_w",
+       "max_abs": 1924874240.0,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.0.attn",
+       "max_abs": 84114243584.0,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.0.shrinkage.avg_pool",
+       "max_abs": 1016241344.0,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.0.shrinkage.fc.0",
+       "max_abs": 264639232.0,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.0.shrinkage.fc.1",
+       "max_abs": 264639232.0,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.0.shrinkage.fc.2",
+       "max_abs": 42044204.0,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.0.shrinkage.fc.3",
+       "max_abs": 1.0,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.0.shrinkage.fc",
+       "max_abs": 1.0,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.0.shrinkage",
+       "max_abs": 84114243584.0,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.0.act2.fc1",
+       "max_abs": 499794720.0,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.0.act2.fc2",
+       "max_abs": 302739232.0,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.0.act2.sigmoid",
+       "max_abs": 1.0,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.0.act2",
+       "max_abs": 70733619200.0,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.0",
+       "max_abs": 70733619200.0,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.1",
+       "max_abs": 70733619200.0,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.2.conv1.conv_r",
+       "max_abs": 20386324480.0,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.2.conv1.conv_g",
+       "max_abs": 37562855424.0,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.2.conv1.conv_b",
+       "max_abs": 6.805724352141842e+20,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.2.conv1",
+       "max_abs": 8.771739103535552e+20,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.2.bn1",
+       "max_abs": 1.5717802393057886e+19,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.2.act1.fc1",
+       "max_abs": 1.0243139659680973e+17,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.2.act1.fc2",
+       "max_abs": 6.357932000568934e+16,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.2.act1.sigmoid",
+       "max_abs": 1.0,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.2.act1",
+       "max_abs": 2.018769099392077e+19,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.2.conv2.conv_r",
+       "max_abs": 5.802826547215729e+18,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.2.conv2.conv_g",
+       "max_abs": 9.369719233535017e+18,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.2.conv2.conv_b",
+       "max_abs": 5.17786693822231e+37,
+       "nonfinite": true
+      },
+      {
+       "module": "deep_stage.2.conv2",
+       "max_abs": 5.284350602761961e+37,
+       "nonfinite": true
+      },
+      {
+       "module": "deep_stage.2.bn2",
+       "max_abs": 7.687569614444205e+35,
+       "nonfinite": true
+      },
+      {
+       "module": "deep_stage.2.attn.pool",
+       "max_abs": 1.4394896760514527e+34,
+       "nonfinite": true
+      }
+     ]
+    },
+    "sas1.5|absolute|-6": {
+     "first_nonfinite_module": "transformer.layers.0.self_attn",
+     "nonfinite_windows": 64,
+     "n_windows": 111,
+     "noisy_input_max_abs": 7040.81103515625,
+     "stats_stream_input": {
+      "stats_scaler": {
+       "input_max_abs": 142183.765625,
+       "input_nonfinite": false
+      }
+     },
+     "top_max_abs_modules": [
+      {
+       "module": "deep_stage.2.conv2.conv_b",
+       "max_abs": 4.1849321954611004e+37,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.2.conv2",
+       "max_abs": 4.0666938604356527e+37,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.2.act2",
+       "max_abs": 6.710216547639616e+35,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.2",
+       "max_abs": 6.710216547639616e+35,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage",
+       "max_abs": 6.710216547639616e+35,
+       "nonfinite": false
+      },
+      {
+       "module": "width_proj",
+       "max_abs": 6.710216547639616e+35,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.2.bn2",
+       "max_abs": 5.845556430772879e+35,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.2.attn",
+       "max_abs": 5.845556430772879e+35,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.2.shrinkage",
+       "max_abs": 5.845556430772879e+35,
+       "nonfinite": false
+      },
+      {
+       "module": "transformer.layers.0.self_attn",
+       "max_abs": 6.359470303062467e+34,
+       "nonfinite": true
+      },
+      {
+       "module": "transformer.layers.0.dropout1",
+       "max_abs": 6.359470303062467e+34,
+       "nonfinite": true
+      },
+      {
+       "module": "deep_stage.2.attn.bn1",
+       "max_abs": 2.198395076000919e+34,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.2.attn.act",
+       "max_abs": 2.097202390957622e+34,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.2.attn.act.fc1",
+       "max_abs": 1.9496320154585533e+34,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.2.attn.conv_w",
+       "max_abs": 1.6728439731308294e+34,
+       "nonfinite": false
+      }
+     ],
+     "trace_to_first_nonfinite": [
+      {
+       "module": "stem.0.conv_r",
+       "max_abs": 12.537967681884766,
+       "nonfinite": false
+      },
+      {
+       "module": "stem.0.conv_g",
+       "max_abs": 10.620561599731445,
+       "nonfinite": false
+      },
+      {
+       "module": "stem.0.conv_b",
+       "max_abs": 543.0655517578125,
+       "nonfinite": false
+      },
+      {
+       "module": "stem.0",
+       "max_abs": 568.9136352539062,
+       "nonfinite": false
+      },
+      {
+       "module": "stem.1",
+       "max_abs": 505.0180358886719,
+       "nonfinite": false
+      },
+      {
+       "module": "stem.2.fc1",
+       "max_abs": 0.6503818035125732,
+       "nonfinite": false
+      },
+      {
+       "module": "stem.2.fc2",
+       "max_abs": 0.5788564085960388,
+       "nonfinite": false
+      },
+      {
+       "module": "stem.2.sigmoid",
+       "max_abs": 1.0,
+       "nonfinite": false
+      },
+      {
+       "module": "stem.2",
+       "max_abs": 817.4533081054688,
+       "nonfinite": false
+      },
+      {
+       "module": "stem.3",
+       "max_abs": 817.4533081054688,
+       "nonfinite": false
+      },
+      {
+       "module": "stem",
+       "max_abs": 817.4533081054688,
+       "nonfinite": false
+      },
+      {
+       "module": "branch_1.0.conv_r",
+       "max_abs": 521.7778930664062,
+       "nonfinite": false
+      },
+      {
+       "module": "branch_1.0.conv_g",
+       "max_abs": 587.6991577148438,
+       "nonfinite": false
+      },
+      {
+       "module": "branch_1.0.conv_b",
+       "max_abs": 149806.046875,
+       "nonfinite": false
+      },
+      {
+       "module": "branch_1.0",
+       "max_abs": 290718.3125,
+       "nonfinite": false
+      },
+      {
+       "module": "branch_1.1",
+       "max_abs": 11262.5546875,
+       "nonfinite": false
+      },
+      {
+       "module": "branch_1.2.fc1",
+       "max_abs": 232.08535766601562,
+       "nonfinite": false
+      },
+      {
+       "module": "branch_1.2.fc2",
+       "max_abs": 205.30372619628906,
+       "nonfinite": false
+      },
+      {
+       "module": "branch_1.2.sigmoid",
+       "max_abs": 1.0,
+       "nonfinite": false
+      },
+      {
+       "module": "branch_1.2",
+       "max_abs": 17354.77734375,
+       "nonfinite": false
+      },
+      {
+       "module": "branch_1.3",
+       "max_abs": 17354.77734375,
+       "nonfinite": false
+      },
+      {
+       "module": "branch_1",
+       "max_abs": 17354.77734375,
+       "nonfinite": false
+      },
+      {
+       "module": "branch_2.0.conv_r",
+       "max_abs": 488.2153625488281,
+       "nonfinite": false
+      },
+      {
+       "module": "branch_2.0.conv_g",
+       "max_abs": 514.1905517578125,
+       "nonfinite": false
+      },
+      {
+       "module": "branch_2.0.conv_b",
+       "max_abs": 160438.8125,
+       "nonfinite": false
+      },
+      {
+       "module": "branch_2.0",
+       "max_abs": 324714.3125,
+       "nonfinite": false
+      },
+      {
+       "module": "branch_2.1",
+       "max_abs": 13708.1884765625,
+       "nonfinite": false
+      },
+      {
+       "module": "branch_2.2.fc1",
+       "max_abs": 146.7270965576172,
+       "nonfinite": false
+      },
+      {
+       "module": "branch_2.2.fc2",
+       "max_abs": 87.12084197998047,
+       "nonfinite": false
+      },
+      {
+       "module": "branch_2.2.sigmoid",
+       "max_abs": 1.0,
+       "nonfinite": false
+      },
+      {
+       "module": "branch_2.2",
+       "max_abs": 20344.8515625,
+       "nonfinite": false
+      },
+      {
+       "module": "branch_2.3",
+       "max_abs": 20344.8515625,
+       "nonfinite": false
+      },
+      {
+       "module": "branch_2",
+       "max_abs": 20344.8515625,
+       "nonfinite": false
+      },
+      {
+       "module": "branch_3.0.conv_r",
+       "max_abs": 465.46063232421875,
+       "nonfinite": false
+      },
+      {
+       "module": "branch_3.0.conv_g",
+       "max_abs": 568.953125,
+       "nonfinite": false
+      },
+      {
+       "module": "branch_3.0.conv_b",
+       "max_abs": 202165.171875,
+       "nonfinite": false
+      },
+      {
+       "module": "branch_3.0",
+       "max_abs": 300952.96875,
+       "nonfinite": false
+      },
+      {
+       "module": "branch_3.1",
+       "max_abs": 23207.701171875,
+       "nonfinite": false
+      },
+      {
+       "module": "branch_3.2.fc1",
+       "max_abs": 147.0461883544922,
+       "nonfinite": false
+      },
+      {
+       "module": "branch_3.2.fc2",
+       "max_abs": 98.5192642211914,
+       "nonfinite": false
+      },
+      {
+       "module": "branch_3.2.sigmoid",
+       "max_abs": 1.0,
+       "nonfinite": false
+      },
+      {
+       "module": "branch_3.2",
+       "max_abs": 37505.52734375,
+       "nonfinite": false
+      },
+      {
+       "module": "branch_3.3",
+       "max_abs": 37505.52734375,
+       "nonfinite": false
+      },
+      {
+       "module": "branch_3",
+       "max_abs": 37505.52734375,
+       "nonfinite": false
+      },
+      {
+       "module": "fusion_conv",
+       "max_abs": 6570.3115234375,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.0.conv1.conv_r",
+       "max_abs": 7047.03857421875,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.0.conv1.conv_g",
+       "max_abs": 10172.2607421875,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.0.conv1.conv_b",
+       "max_abs": 24247730.0,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.0.conv1",
+       "max_abs": 64319828.0,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.0.bn1",
+       "max_abs": 2390869.75,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.0.act1.fc1",
+       "max_abs": 38528.51953125,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.0.act1.fc2",
+       "max_abs": 23181.595703125,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.0.act1.sigmoid",
+       "max_abs": 1.0,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.0.act1",
+       "max_abs": 3005360.5,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.0.conv2.conv_r",
+       "max_abs": 1849925.25,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.0.conv2.conv_g",
+       "max_abs": 2826747.25,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.0.conv2.conv_b",
+       "max_abs": 2770773737472.0,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.0.conv2",
+       "max_abs": 4399102427136.0,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.0.bn2",
+       "max_abs": 82871271424.0,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.0.attn.pool",
+       "max_abs": 1001935104.0,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.0.attn.conv1",
+       "max_abs": 989804864.0,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.0.attn.bn1",
+       "max_abs": 2728646144.0,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.0.attn.act.fc1",
+       "max_abs": 2802445056.0,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.0.attn.act.fc2",
+       "max_abs": 2359515136.0,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.0.attn.act.sigmoid",
+       "max_abs": 1.0,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.0.attn.act",
+       "max_abs": 2632817664.0,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.0.attn.conv_w",
+       "max_abs": 1814201600.0,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.0.attn",
+       "max_abs": 82871271424.0,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.0.shrinkage.avg_pool",
+       "max_abs": 1001935104.0,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.0.shrinkage.fc.0",
+       "max_abs": 212637584.0,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.0.shrinkage.fc.1",
+       "max_abs": 212637584.0,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.0.shrinkage.fc.2",
+       "max_abs": 35643844.0,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.0.shrinkage.fc.3",
+       "max_abs": 1.0,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.0.shrinkage.fc",
+       "max_abs": 1.0,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.0.shrinkage",
+       "max_abs": 82871271424.0,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.0.act2.fc1",
+       "max_abs": 492771200.0,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.0.act2.fc2",
+       "max_abs": 298491424.0,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.0.act2.sigmoid",
+       "max_abs": 1.0,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.0.act2",
+       "max_abs": 66407268352.0,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.0",
+       "max_abs": 66407268352.0,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.1",
+       "max_abs": 55357558784.0,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.2.conv1.conv_r",
+       "max_abs": 17239451648.0,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.2.conv1.conv_g",
+       "max_abs": 26495295488.0,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.2.conv1.conv_b",
+       "max_abs": 5.935583164450147e+20,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.2.conv1",
+       "max_abs": 6.30716883651751e+20,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.2.bn1",
+       "max_abs": 9.495368123822375e+18,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.2.act1.fc1",
+       "max_abs": 7.687134184367718e+16,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.2.act1.fc2",
+       "max_abs": 5.845809119625216e+16,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.2.act1.sigmoid",
+       "max_abs": 1.0,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.2.act1",
+       "max_abs": 1.5316235457826652e+19,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.2.conv2.conv_r",
+       "max_abs": 5.025798381331546e+18,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.2.conv2.conv_g",
+       "max_abs": 6.466518703776203e+18,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.2.conv2.conv_b",
+       "max_abs": 4.1849321954611004e+37,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.2.conv2",
+       "max_abs": 4.0666938604356527e+37,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.2.bn2",
+       "max_abs": 5.845556430772879e+35,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.2.attn.pool",
+       "max_abs": 9.601850419929706e+33,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.2.attn.conv1",
+       "max_abs": 1.0916657870074433e+34,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.2.attn.bn1",
+       "max_abs": 2.198395076000919e+34,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.2.attn.act.fc1",
+       "max_abs": 1.9496320154585533e+34,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.2.attn.act.fc2",
+       "max_abs": 1.1282704360290727e+34,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.2.attn.act.sigmoid",
+       "max_abs": 1.0,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.2.attn.act",
+       "max_abs": 2.097202390957622e+34,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.2.attn.conv_w",
+       "max_abs": 1.6728439731308294e+34,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.2.attn",
+       "max_abs": 5.845556430772879e+35,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.2.shrinkage.avg_pool",
+       "max_abs": 9.601850419929706e+33,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.2.shrinkage.fc.0",
+       "max_abs": 2.148610512660032e+33,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.2.shrinkage.fc.1",
+       "max_abs": 2.148610512660032e+33,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.2.shrinkage.fc.2",
+       "max_abs": 3.4160711664634834e+32,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.2.shrinkage.fc.3",
+       "max_abs": 1.0,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.2.shrinkage.fc",
+       "max_abs": 1.0,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.2.shrinkage",
+       "max_abs": 5.845556430772879e+35,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.2.act2.fc1",
+       "max_abs": 2.222690856263433e+33,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.2.act2.fc2",
+       "max_abs": 1.867519514549756e+33,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.2.act2.sigmoid",
+       "max_abs": 1.0,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.2.act2",
+       "max_abs": 6.710216547639616e+35,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.2",
+       "max_abs": 6.710216547639616e+35,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage",
+       "max_abs": 6.710216547639616e+35,
+       "nonfinite": false
+      },
+      {
+       "module": "width_proj",
+       "max_abs": 6.710216547639616e+35,
+       "nonfinite": false
+      },
+      {
+       "module": "transformer.layers.0.self_attn",
+       "max_abs": 6.359470303062467e+34,
+       "nonfinite": true
+      },
+      {
+       "module": "transformer.layers.0.dropout1",
+       "max_abs": 6.359470303062467e+34,
+       "nonfinite": true
+      },
+      {
+       "module": "transformer.layers.0.norm1",
+       "max_abs": 8.767439842224121,
+       "nonfinite": true
+      },
+      {
+       "module": "transformer.layers.0.linear1",
+       "max_abs": 1.5890542268753052,
+       "nonfinite": true
+      }
+     ]
+    },
+    "student3|absolute|-6": {
+     "first_nonfinite_module": "transformer.layers.0.self_attn",
+     "nonfinite_windows": 5,
+     "n_windows": 111,
+     "noisy_input_max_abs": 220.57164001464844,
+     "stats_stream_input": {
+      "stats_scaler": {
+       "input_max_abs": 1173.146728515625,
+       "input_nonfinite": false
+      }
+     },
+     "top_max_abs_modules": [
+      {
+       "module": "deep_stage.2.conv2",
+       "max_abs": 1.058548167488473e+34,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.2.conv2.conv_b",
+       "max_abs": 1.0236505758840161e+34,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.2.act2",
+       "max_abs": 2.1512898791325602e+32,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.2",
+       "max_abs": 2.1512898791325602e+32,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage",
+       "max_abs": 2.1512898791325602e+32,
+       "nonfinite": false
+      },
+      {
+       "module": "width_proj",
+       "max_abs": 2.1512898791325602e+32,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.2.bn2",
+       "max_abs": 1.5351795009806193e+32,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.2.attn",
+       "max_abs": 1.5351795009806193e+32,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.2.shrinkage",
+       "max_abs": 1.5351795009806193e+32,
+       "nonfinite": false
+      },
+      {
+       "module": "transformer.layers.0.self_attn",
+       "max_abs": 1.9805785763565324e+31,
+       "nonfinite": true
+      },
+      {
+       "module": "transformer.layers.0.dropout1",
+       "max_abs": 1.9805785763565324e+31,
+       "nonfinite": true
+      },
+      {
+       "module": "deep_stage.2.attn.bn1",
+       "max_abs": 7.202573306948807e+30,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.2.attn.act",
+       "max_abs": 5.437334279533384e+30,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.2.attn.act.fc1",
+       "max_abs": 5.312830031685822e+30,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.2.attn.conv_w",
+       "max_abs": 5.295374956239317e+30,
+       "nonfinite": false
+      }
+     ],
+     "trace_to_first_nonfinite": [
+      {
+       "module": "stem.0.conv_r",
+       "max_abs": 11.194977760314941,
+       "nonfinite": false
+      },
+      {
+       "module": "stem.0.conv_g",
+       "max_abs": 7.9092607498168945,
+       "nonfinite": false
+      },
+      {
+       "module": "stem.0.conv_b",
+       "max_abs": 411.82183837890625,
+       "nonfinite": false
+      },
+      {
+       "module": "stem.0",
+       "max_abs": 424.1432189941406,
+       "nonfinite": false
+      },
+      {
+       "module": "stem.1",
+       "max_abs": 348.91314697265625,
+       "nonfinite": false
+      },
+      {
+       "module": "stem.2.fc1",
+       "max_abs": 0.3831903040409088,
+       "nonfinite": false
+      },
+      {
+       "module": "stem.2.fc2",
+       "max_abs": 0.39271068572998047,
+       "nonfinite": false
+      },
+      {
+       "module": "stem.2.sigmoid",
+       "max_abs": 1.0,
+       "nonfinite": false
+      },
+      {
+       "module": "stem.2",
+       "max_abs": 539.4620361328125,
+       "nonfinite": false
+      },
+      {
+       "module": "stem.3",
+       "max_abs": 539.4620361328125,
+       "nonfinite": false
+      },
+      {
+       "module": "stem",
+       "max_abs": 539.4620361328125,
+       "nonfinite": false
+      },
+      {
+       "module": "branch_1.0.conv_r",
+       "max_abs": 395.6231384277344,
+       "nonfinite": false
+      },
+      {
+       "module": "branch_1.0.conv_g",
+       "max_abs": 419.3227844238281,
+       "nonfinite": false
+      },
+      {
+       "module": "branch_1.0.conv_b",
+       "max_abs": 98788.7890625,
+       "nonfinite": false
+      },
+      {
+       "module": "branch_1.0",
+       "max_abs": 141698.0,
+       "nonfinite": false
+      },
+      {
+       "module": "branch_1.1",
+       "max_abs": 6118.71875,
+       "nonfinite": false
+      },
+      {
+       "module": "branch_1.2.fc1",
+       "max_abs": 129.11807250976562,
+       "nonfinite": false
+      },
+      {
+       "module": "branch_1.2.fc2",
+       "max_abs": 117.5204086303711,
+       "nonfinite": false
+      },
+      {
+       "module": "branch_1.2.sigmoid",
+       "max_abs": 1.0,
+       "nonfinite": false
+      },
+      {
+       "module": "branch_1.2",
+       "max_abs": 9618.861328125,
+       "nonfinite": false
+      },
+      {
+       "module": "branch_1.3",
+       "max_abs": 9618.861328125,
+       "nonfinite": false
+      },
+      {
+       "module": "branch_1",
+       "max_abs": 9618.861328125,
+       "nonfinite": false
+      },
+      {
+       "module": "branch_2.0.conv_r",
+       "max_abs": 391.0703430175781,
+       "nonfinite": false
+      },
+      {
+       "module": "branch_2.0.conv_g",
+       "max_abs": 360.721923828125,
+       "nonfinite": false
+      },
+      {
+       "module": "branch_2.0.conv_b",
+       "max_abs": 80058.984375,
+       "nonfinite": false
+      },
+      {
+       "module": "branch_2.0",
+       "max_abs": 186211.828125,
+       "nonfinite": false
+      },
+      {
+       "module": "branch_2.1",
+       "max_abs": 7032.8720703125,
+       "nonfinite": false
+      },
+      {
+       "module": "branch_2.2.fc1",
+       "max_abs": 87.96757507324219,
+       "nonfinite": false
+      },
+      {
+       "module": "branch_2.2.fc2",
+       "max_abs": 51.26545333862305,
+       "nonfinite": false
+      },
+      {
+       "module": "branch_2.2.sigmoid",
+       "max_abs": 1.0,
+       "nonfinite": false
+      },
+      {
+       "module": "branch_2.2",
+       "max_abs": 13364.7880859375,
+       "nonfinite": false
+      },
+      {
+       "module": "branch_2.3",
+       "max_abs": 13364.7880859375,
+       "nonfinite": false
+      },
+      {
+       "module": "branch_2",
+       "max_abs": 13364.7880859375,
+       "nonfinite": false
+      },
+      {
+       "module": "branch_3.0.conv_r",
+       "max_abs": 385.6075744628906,
+       "nonfinite": false
+      },
+      {
+       "module": "branch_3.0.conv_g",
+       "max_abs": 403.3526916503906,
+       "nonfinite": false
+      },
+      {
+       "module": "branch_3.0.conv_b",
+       "max_abs": 115266.5390625,
+       "nonfinite": false
+      },
+      {
+       "module": "branch_3.0",
+       "max_abs": 170663.359375,
+       "nonfinite": false
+      },
+      {
+       "module": "branch_3.1",
+       "max_abs": 13160.4658203125,
+       "nonfinite": false
+      },
+      {
+       "module": "branch_3.2.fc1",
+       "max_abs": 78.02178955078125,
+       "nonfinite": false
+      },
+      {
+       "module": "branch_3.2.fc2",
+       "max_abs": 54.40474319458008,
+       "nonfinite": false
+      },
+      {
+       "module": "branch_3.2.sigmoid",
+       "max_abs": 1.0,
+       "nonfinite": false
+      },
+      {
+       "module": "branch_3.2",
+       "max_abs": 16797.486328125,
+       "nonfinite": false
+      },
+      {
+       "module": "branch_3.3",
+       "max_abs": 16797.486328125,
+       "nonfinite": false
+      },
+      {
+       "module": "branch_3",
+       "max_abs": 16797.486328125,
+       "nonfinite": false
+      },
+      {
+       "module": "fusion_conv",
+       "max_abs": 4212.875,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.0.conv1.conv_r",
+       "max_abs": 4348.638671875,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.0.conv1.conv_g",
+       "max_abs": 6497.8994140625,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.0.conv1.conv_b",
+       "max_abs": 9239551.0,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.0.conv1",
+       "max_abs": 22565602.0,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.0.bn1",
+       "max_abs": 735242.3125,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.0.act1.fc1",
+       "max_abs": 14650.953125,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.0.act1.fc2",
+       "max_abs": 9007.8095703125,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.0.act1.sigmoid",
+       "max_abs": 1.0,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.0.act1",
+       "max_abs": 1158317.75,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.0.conv2.conv_r",
+       "max_abs": 738375.625,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.0.conv2.conv_g",
+       "max_abs": 1034073.5,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.0.conv2.conv_b",
+       "max_abs": 438484795392.0,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.0.conv2",
+       "max_abs": 659799212032.0,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.0.bn2",
+       "max_abs": 8913227776.0,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.0.attn.pool",
+       "max_abs": 124316080.0,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.0.attn.conv1",
+       "max_abs": 133846744.0,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.0.attn.bn1",
+       "max_abs": 363089504.0,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.0.attn.act.fc1",
+       "max_abs": 390564448.0,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.0.attn.act.fc2",
+       "max_abs": 317817344.0,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.0.attn.act.sigmoid",
+       "max_abs": 1.0,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.0.attn.act",
+       "max_abs": 356023776.0,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.0.attn.conv_w",
+       "max_abs": 235668272.0,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.0.attn",
+       "max_abs": 8855433216.0,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.0.shrinkage.avg_pool",
+       "max_abs": 124316080.0,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.0.shrinkage.fc.0",
+       "max_abs": 33421244.0,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.0.shrinkage.fc.1",
+       "max_abs": 33421244.0,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.0.shrinkage.fc.2",
+       "max_abs": 5493583.5,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.0.shrinkage.fc.3",
+       "max_abs": 1.0,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.0.shrinkage.fc",
+       "max_abs": 1.0,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.0.shrinkage",
+       "max_abs": 8855433216.0,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.0.act2.fc1",
+       "max_abs": 53562220.0,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.0.act2.fc2",
+       "max_abs": 36987200.0,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.0.act2.sigmoid",
+       "max_abs": 1.0,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.0.act2",
+       "max_abs": 9115309056.0,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.0",
+       "max_abs": 9115309056.0,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.1",
+       "max_abs": 6755345408.0,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.2.conv1.conv_r",
+       "max_abs": 2419831040.0,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.2.conv1.conv_g",
+       "max_abs": 4374156288.0,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.2.conv1.conv_b",
+       "max_abs": 1.0612336697712574e+19,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.2.conv1",
+       "max_abs": 1.2843459095725867e+19,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.2.bn1",
+       "max_abs": 2.042844157176709e+17,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.2.act1.fc1",
+       "max_abs": 1289425954799616.0,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.2.act1.fc2",
+       "max_abs": 940712996634624.0,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.2.act1.sigmoid",
+       "max_abs": 1.0,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.2.act1",
+       "max_abs": 1.997123199518638e+17,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.2.conv2.conv_r",
+       "max_abs": 9.073122707767296e+16,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.2.conv2.conv_g",
+       "max_abs": 1.3692567911032422e+17,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.2.conv2.conv_b",
+       "max_abs": 1.0236505758840161e+34,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.2.conv2",
+       "max_abs": 1.058548167488473e+34,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.2.bn2",
+       "max_abs": 1.5351795009806193e+32,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.2.attn.pool",
+       "max_abs": 2.651759442511575e+30,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.2.attn.conv1",
+       "max_abs": 3.922197825679836e+30,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.2.attn.bn1",
+       "max_abs": 7.202573306948807e+30,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.2.attn.act.fc1",
+       "max_abs": 5.312830031685822e+30,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.2.attn.act.fc2",
+       "max_abs": 4.0785530376338744e+30,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.2.attn.act.sigmoid",
+       "max_abs": 1.0,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.2.attn.act",
+       "max_abs": 5.437334279533384e+30,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.2.attn.conv_w",
+       "max_abs": 5.295374956239317e+30,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.2.attn",
+       "max_abs": 1.5351795009806193e+32,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.2.shrinkage.avg_pool",
+       "max_abs": 2.651759442511575e+30,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.2.shrinkage.fc.0",
+       "max_abs": 6.133461722877066e+29,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.2.shrinkage.fc.1",
+       "max_abs": 5.9993850492740684e+29,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.2.shrinkage.fc.2",
+       "max_abs": 9.539621364426183e+28,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.2.shrinkage.fc.3",
+       "max_abs": 1.0,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.2.shrinkage.fc",
+       "max_abs": 1.0,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.2.shrinkage",
+       "max_abs": 1.5351795009806193e+32,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.2.act2.fc1",
+       "max_abs": 9.502739493300312e+29,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.2.act2.fc2",
+       "max_abs": 6.777360548498847e+29,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.2.act2.sigmoid",
+       "max_abs": 1.0,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.2.act2",
+       "max_abs": 2.1512898791325602e+32,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.2",
+       "max_abs": 2.1512898791325602e+32,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage",
+       "max_abs": 2.1512898791325602e+32,
+       "nonfinite": false
+      },
+      {
+       "module": "width_proj",
+       "max_abs": 2.1512898791325602e+32,
+       "nonfinite": false
+      },
+      {
+       "module": "transformer.layers.0.self_attn",
+       "max_abs": 1.9805785763565324e+31,
+       "nonfinite": true
+      },
+      {
+       "module": "transformer.layers.0.dropout1",
+       "max_abs": 1.9805785763565324e+31,
+       "nonfinite": true
+      },
+      {
+       "module": "transformer.layers.0.norm1",
+       "max_abs": 10.983763694763184,
+       "nonfinite": true
+      },
+      {
+       "module": "transformer.layers.0.linear1",
+       "max_abs": 1.7083874940872192,
+       "nonfinite": true
+      }
+     ]
+    }
+   }
+  },
+  {
+   "run_dir": "results\\lod_smoke2\\cwru\\within_3HP\\phyq_rc_imp\\seed0",
+   "model_tag": "phyq_rc_imp",
+   "dataset": "cwru",
+   "variant": "within_3HP",
+   "snr_convention": "gsnr",
+   "eval_noise_seed": 12345,
+   "batch_size": 256,
+   "max_batches": 1,
+   "cells": {
+    "sas1.0|absolute|-10": {
+     "first_nonfinite_module": null,
+     "nonfinite_windows": 0,
+     "n_windows": 111,
+     "noisy_input_max_abs": 827196.8125,
+     "stats_stream_input": {
+      "stats_scaler": {
+       "input_max_abs": 1959106560.0,
+       "input_nonfinite": false
+      }
+     },
+     "top_max_abs_modules": [
+      {
+       "module": "stats_scaler",
+       "max_abs": 95951944.0,
+       "nonfinite": false,
+       "input_max_abs": 1959106560.0,
+       "input_nonfinite": false
+      },
+      {
+       "module": "aux_net.1",
+       "max_abs": 35285724.0,
+       "nonfinite": false
+      },
+      {
+       "module": "aux_net.2",
+       "max_abs": 23817702.0,
+       "nonfinite": false
+      },
+      {
+       "module": "aux_net.3",
+       "max_abs": 23817702.0,
+       "nonfinite": false
+      },
+      {
+       "module": "aux_net.4",
+       "max_abs": 6999283.0,
+       "nonfinite": false
+      },
+      {
+       "module": "aux_net.5",
+       "max_abs": 5226874.0,
+       "nonfinite": false
+      },
+      {
+       "module": "aux_net",
+       "max_abs": 5226874.0,
+       "nonfinite": false
+      },
+      {
+       "module": "aux_net.0",
+       "max_abs": 5211402.5,
+       "nonfinite": false
+      },
+      {
+       "module": "fusion_gate.0",
+       "max_abs": 1405729.75,
+       "nonfinite": false
+      },
+      {
+       "module": "stem.0.conv_b",
+       "max_abs": 543.707275390625,
+       "nonfinite": false
+      },
+      {
+       "module": "branch_1.0",
+       "max_abs": 227.81727600097656,
+       "nonfinite": false
+      },
+      {
+       "module": "branch_2.0",
+       "max_abs": 120.81768798828125,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.0.conv2.conv_b",
+       "max_abs": 65.44107055664062,
+       "nonfinite": false
+      },
+      {
+       "module": "branch_1.0.conv_b",
+       "max_abs": 64.88095092773438,
+       "nonfinite": false
+      },
+      {
+       "module": "branch_3.0.conv_b",
+       "max_abs": 61.13915252685547,
+       "nonfinite": false
+      }
+     ],
+     "trace_to_first_nonfinite": []
+    },
+    "sas1.5|absolute|-6": {
+     "first_nonfinite_module": null,
+     "nonfinite_windows": 0,
+     "n_windows": 111,
+     "noisy_input_max_abs": 7040.81103515625,
+     "stats_stream_input": {
+      "stats_scaler": {
+       "input_max_abs": 142183.765625,
+       "input_nonfinite": false
+      }
+     },
+     "top_max_abs_modules": [
+      {
+       "module": "deep_stage.2.conv2",
+       "max_abs": 85245755392.0,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.2.conv2.conv_b",
+       "max_abs": 74340974592.0,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.2.act2",
+       "max_abs": 4838833152.0,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.2",
+       "max_abs": 4838833152.0,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage",
+       "max_abs": 4838833152.0,
+       "nonfinite": false
+      },
+      {
+       "module": "width_proj",
+       "max_abs": 4838833152.0,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.2.bn2",
+       "max_abs": 4615130112.0,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.2.attn",
+       "max_abs": 4615130112.0,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.2.shrinkage",
+       "max_abs": 4615130112.0,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.2.attn.pool",
+       "max_abs": 1162243968.0,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.2.shrinkage.avg_pool",
+       "max_abs": 1162243968.0,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.2.attn.bn1",
+       "max_abs": 1023414016.0,
+       "nonfinite": false
+      },
+      {
+       "module": "transformer.layers.0.self_attn",
+       "max_abs": 878901696.0,
+       "nonfinite": false
+      },
+      {
+       "module": "transformer.layers.0.dropout1",
+       "max_abs": 878901696.0,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.2.attn.act",
+       "max_abs": 812459008.0,
+       "nonfinite": false
+      }
+     ],
+     "trace_to_first_nonfinite": []
+    },
+    "student3|absolute|-6": {
+     "first_nonfinite_module": null,
+     "nonfinite_windows": 0,
+     "n_windows": 111,
+     "noisy_input_max_abs": 220.57164001464844,
+     "stats_stream_input": {
+      "stats_scaler": {
+       "input_max_abs": 1173.146728515625,
+       "input_nonfinite": false
+      }
+     },
+     "top_max_abs_modules": [
+      {
+       "module": "deep_stage.2.conv2",
+       "max_abs": 332962976.0,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.2.conv2.conv_b",
+       "max_abs": 251508272.0,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.2.act2",
+       "max_abs": 22762376.0,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.2",
+       "max_abs": 22762376.0,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage",
+       "max_abs": 22762376.0,
+       "nonfinite": false
+      },
+      {
+       "module": "width_proj",
+       "max_abs": 22762376.0,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.2.bn2",
+       "max_abs": 19453632.0,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.2.attn",
+       "max_abs": 19453632.0,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.2.shrinkage",
+       "max_abs": 19453632.0,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.2.attn.bn1",
+       "max_abs": 5599476.0,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.2.attn.act",
+       "max_abs": 5141416.0,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.2.attn.pool",
+       "max_abs": 4938671.0,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.2.shrinkage.avg_pool",
+       "max_abs": 4938671.0,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.2.attn.act.fc1",
+       "max_abs": 3985262.5,
+       "nonfinite": false
+      },
+      {
+       "module": "deep_stage.2.attn.conv1",
+       "max_abs": 3587155.25,
+       "nonfinite": false
+      }
+     ],
+     "trace_to_first_nonfinite": []
+    }
+   }
+  },
+  {
+   "run_dir": "results\\lod_smoke2\\cwru\\within_3HP\\wdcnn\\seed0",
+   "model_tag": "wdcnn",
+   "dataset": "cwru",
+   "variant": "within_3HP",
+   "snr_convention": "gsnr",
+   "eval_noise_seed": 12345,
+   "batch_size": 256,
+   "max_batches": 1,
+   "cells": {
+    "sas1.0|absolute|-10": {
+     "first_nonfinite_module": null,
+     "nonfinite_windows": 0,
+     "n_windows": 111,
+     "noisy_input_max_abs": 827196.8125,
+     "stats_stream_input": {},
+     "top_max_abs_modules": [
+      {
+       "module": "f.2.1",
+       "max_abs": 16.40991973876953,
+       "nonfinite": false
+      },
+      {
+       "module": "f.2.2",
+       "max_abs": 16.40991973876953,
+       "nonfinite": false
+      },
+      {
+       "module": "f.2.3",
+       "max_abs": 16.40991973876953,
+       "nonfinite": false
+      },
+      {
+       "module": "f.2",
+       "max_abs": 16.40991973876953,
+       "nonfinite": false
+      },
+      {
+       "module": "f.1.1",
+       "max_abs": 15.938263893127441,
+       "nonfinite": false
+      },
+      {
+       "module": "f.1.2",
+       "max_abs": 15.938263893127441,
+       "nonfinite": false
+      },
+      {
+       "module": "f.1.3",
+       "max_abs": 15.938263893127441,
+       "nonfinite": false
+      },
+      {
+       "module": "f.1",
+       "max_abs": 15.938263893127441,
+       "nonfinite": false
+      },
+      {
+       "module": "f.3.1",
+       "max_abs": 13.53691291809082,
+       "nonfinite": false
+      },
+      {
+       "module": "f.3.2",
+       "max_abs": 13.471358299255371,
+       "nonfinite": false
+      },
+      {
+       "module": "f.3.3",
+       "max_abs": 13.471358299255371,
+       "nonfinite": false
+      },
+      {
+       "module": "f.3",
+       "max_abs": 13.471358299255371,
+       "nonfinite": false
+      },
+      {
+       "module": "f.4.1",
+       "max_abs": 12.582509994506836,
+       "nonfinite": false
+      },
+      {
+       "module": "f.4.2",
+       "max_abs": 12.582509994506836,
+       "nonfinite": false
+      },
+      {
+       "module": "f.4.3",
+       "max_abs": 12.582509994506836,
+       "nonfinite": false
+      }
+     ],
+     "trace_to_first_nonfinite": []
+    },
+    "sas1.5|absolute|-6": {
+     "first_nonfinite_module": null,
+     "nonfinite_windows": 0,
+     "n_windows": 111,
+     "noisy_input_max_abs": 7040.81103515625,
+     "stats_stream_input": {},
+     "top_max_abs_modules": [
+      {
+       "module": "f.1.1",
+       "max_abs": 14.410579681396484,
+       "nonfinite": false
+      },
+      {
+       "module": "f.1.2",
+       "max_abs": 14.410579681396484,
+       "nonfinite": false
+      },
+      {
+       "module": "f.1.3",
+       "max_abs": 14.410579681396484,
+       "nonfinite": false
+      },
+      {
+       "module": "f.1",
+       "max_abs": 14.410579681396484,
+       "nonfinite": false
+      },
+      {
+       "module": "f.2.1",
+       "max_abs": 13.732335090637207,
+       "nonfinite": false
+      },
+      {
+       "module": "f.3.1",
+       "max_abs": 12.976326942443848,
+       "nonfinite": false
+      },
+      {
+       "module": "f.3.2",
+       "max_abs": 12.976326942443848,
+       "nonfinite": false
+      },
+      {
+       "module": "f.3.3",
+       "max_abs": 12.976326942443848,
+       "nonfinite": false
+      },
+      {
+       "module": "f.3",
+       "max_abs": 12.976326942443848,
+       "nonfinite": false
+      },
+      {
+       "module": "f.2.2",
+       "max_abs": 12.48160171508789,
+       "nonfinite": false
+      },
+      {
+       "module": "f.2.3",
+       "max_abs": 12.48160171508789,
+       "nonfinite": false
+      },
+      {
+       "module": "f.2",
+       "max_abs": 12.48160171508789,
+       "nonfinite": false
+      },
+      {
+       "module": "f.4.1",
+       "max_abs": 11.973700523376465,
+       "nonfinite": false
+      },
+      {
+       "module": "f.0.1",
+       "max_abs": 11.242486953735352,
+       "nonfinite": false
+      },
+      {
+       "module": "f.0.2",
+       "max_abs": 10.806824684143066,
+       "nonfinite": false
+      }
+     ],
+     "trace_to_first_nonfinite": []
+    },
+    "student3|absolute|-6": {
+     "first_nonfinite_module": null,
+     "nonfinite_windows": 0,
+     "n_windows": 111,
+     "noisy_input_max_abs": 220.57164001464844,
+     "stats_stream_input": {},
+     "top_max_abs_modules": [
+      {
+       "module": "f.0.1",
+       "max_abs": 9.012870788574219,
+       "nonfinite": false
+      },
+      {
+       "module": "f.1.1",
+       "max_abs": 8.927553176879883,
+       "nonfinite": false
+      },
+      {
+       "module": "f.3.1",
+       "max_abs": 8.731230735778809,
+       "nonfinite": false
+      },
+      {
+       "module": "f.3.2",
+       "max_abs": 8.731230735778809,
+       "nonfinite": false
+      },
+      {
+       "module": "f.3.3",
+       "max_abs": 8.731230735778809,
+       "nonfinite": false
+      },
+      {
+       "module": "f.3",
+       "max_abs": 8.731230735778809,
+       "nonfinite": false
+      },
+      {
+       "module": "f.1.2",
+       "max_abs": 8.512815475463867,
+       "nonfinite": false
+      },
+      {
+       "module": "f.1.3",
+       "max_abs": 8.512815475463867,
+       "nonfinite": false
+      },
+      {
+       "module": "f.1",
+       "max_abs": 8.512815475463867,
+       "nonfinite": false
+      },
+      {
+       "module": "f.2.1",
+       "max_abs": 8.374085426330566,
+       "nonfinite": false
+      },
+      {
+       "module": "f.2.2",
+       "max_abs": 8.374085426330566,
+       "nonfinite": false
+      },
+      {
+       "module": "f.2.3",
+       "max_abs": 8.374085426330566,
+       "nonfinite": false
+      },
+      {
+       "module": "f.2",
+       "max_abs": 8.374085426330566,
+       "nonfinite": false
+      },
+      {
+       "module": "f.0.2",
+       "max_abs": 8.350951194763184,
+       "nonfinite": false
+      },
+      {
+       "module": "f.0.3",
+       "max_abs": 8.350951194763184,
+       "nonfinite": false
+      }
+     ],
+     "trace_to_first_nonfinite": []
+    }
+   }
+  },
+  {
+   "run_dir": "results\\lod_smoke2\\cwru\\within_3HP\\wdcnn_lsl\\seed0",
+   "model_tag": "wdcnn_lsl",
+   "dataset": "cwru",
+   "variant": "within_3HP",
+   "snr_convention": "gsnr",
+   "eval_noise_seed": 12345,
+   "batch_size": 256,
+   "max_batches": 1,
+   "cells": {
+    "sas1.0|absolute|-10": {
+     "first_nonfinite_module": null,
+     "nonfinite_windows": 0,
+     "n_windows": 111,
+     "noisy_input_max_abs": 827196.8125,
+     "stats_stream_input": {},
+     "top_max_abs_modules": [
+      {
+       "module": "score",
+       "max_abs": 6.097169876098633,
+       "nonfinite": false
+      },
+      {
+       "module": "backbone.f.0.1",
+       "max_abs": 5.280817031860352,
+       "nonfinite": false
+      },
+      {
+       "module": "backbone.f.0.2",
+       "max_abs": 5.280817031860352,
+       "nonfinite": false
+      },
+      {
+       "module": "backbone.f.0.3",
+       "max_abs": 5.280817031860352,
+       "nonfinite": false
+      },
+      {
+       "module": "backbone.f.0",
+       "max_abs": 5.280817031860352,
+       "nonfinite": false
+      },
+      {
+       "module": "backbone.f.1.1",
+       "max_abs": 5.043492317199707,
+       "nonfinite": false
+      },
+      {
+       "module": "backbone.f.1.2",
+       "max_abs": 5.043492317199707,
+       "nonfinite": false
+      },
+      {
+       "module": "backbone.f.1.3",
+       "max_abs": 5.043492317199707,
+       "nonfinite": false
+      },
+      {
+       "module": "backbone.f.1",
+       "max_abs": 5.043492317199707,
+       "nonfinite": false
+      },
+      {
+       "module": "backbone.f.2.1",
+       "max_abs": 4.210708141326904,
+       "nonfinite": false
+      },
+      {
+       "module": "backbone.f.2.2",
+       "max_abs": 4.210708141326904,
+       "nonfinite": false
+      },
+      {
+       "module": "backbone.f.2.3",
+       "max_abs": 4.210708141326904,
+       "nonfinite": false
+      },
+      {
+       "module": "backbone.f.2",
+       "max_abs": 4.210708141326904,
+       "nonfinite": false
+      },
+      {
+       "module": "backbone.f.3.1",
+       "max_abs": 4.013261318206787,
+       "nonfinite": false
+      },
+      {
+       "module": "backbone.f.3.2",
+       "max_abs": 3.5844430923461914,
+       "nonfinite": false
+      }
+     ],
+     "trace_to_first_nonfinite": []
+    },
+    "sas1.5|absolute|-6": {
+     "first_nonfinite_module": null,
+     "nonfinite_windows": 0,
+     "n_windows": 111,
+     "noisy_input_max_abs": 7040.81103515625,
+     "stats_stream_input": {},
+     "top_max_abs_modules": [
+      {
+       "module": "backbone.f.0.1",
+       "max_abs": 4.942729949951172,
+       "nonfinite": false
+      },
+      {
+       "module": "backbone.f.2.1",
+       "max_abs": 4.538533687591553,
+       "nonfinite": false
+      },
+      {
+       "module": "backbone.f.2.2",
+       "max_abs": 4.538533687591553,
+       "nonfinite": false
+      },
+      {
+       "module": "backbone.f.2.3",
+       "max_abs": 4.538533687591553,
+       "nonfinite": false
+      },
+      {
+       "module": "backbone.f.2",
+       "max_abs": 4.538533687591553,
+       "nonfinite": false
+      },
+      {
+       "module": "backbone.f.1.1",
+       "max_abs": 4.493690490722656,
+       "nonfinite": false
+      },
+      {
+       "module": "backbone.f.0.2",
+       "max_abs": 4.413179874420166,
+       "nonfinite": false
+      },
+      {
+       "module": "backbone.f.0.3",
+       "max_abs": 4.413179874420166,
+       "nonfinite": false
+      },
+      {
+       "module": "backbone.f.0",
+       "max_abs": 4.413179874420166,
+       "nonfinite": false
+      },
+      {
+       "module": "backbone.f.1.2",
+       "max_abs": 4.410623550415039,
+       "nonfinite": false
+      },
+      {
+       "module": "backbone.f.1.3",
+       "max_abs": 4.410623550415039,
+       "nonfinite": false
+      },
+      {
+       "module": "backbone.f.1",
+       "max_abs": 4.410623550415039,
+       "nonfinite": false
+      },
+      {
+       "module": "score",
+       "max_abs": 4.3929243087768555,
+       "nonfinite": false
+      },
+      {
+       "module": "backbone.f.3.1",
+       "max_abs": 3.8530097007751465,
+       "nonfinite": false
+      },
+      {
+       "module": "backbone.f.4.1",
+       "max_abs": 3.7702462673187256,
+       "nonfinite": false
+      }
+     ],
+     "trace_to_first_nonfinite": []
+    },
+    "student3|absolute|-6": {
+     "first_nonfinite_module": null,
+     "nonfinite_windows": 0,
+     "n_windows": 111,
+     "noisy_input_max_abs": 220.57164001464844,
+     "stats_stream_input": {},
+     "top_max_abs_modules": [
+      {
+       "module": "backbone.f.0.1",
+       "max_abs": 4.664852619171143,
+       "nonfinite": false
+      },
+      {
+       "module": "score",
+       "max_abs": 4.544737339019775,
+       "nonfinite": false
+      },
+      {
+       "module": "backbone.f.3.1",
+       "max_abs": 4.463138103485107,
+       "nonfinite": false
+      },
+      {
+       "module": "backbone.f.0.2",
+       "max_abs": 4.348684310913086,
+       "nonfinite": false
+      },
+      {
+       "module": "backbone.f.0.3",
+       "max_abs": 4.348684310913086,
+       "nonfinite": false
+      },
+      {
+       "module": "backbone.f.0",
+       "max_abs": 4.348684310913086,
+       "nonfinite": false
+      },
+      {
+       "module": "backbone.f.1.1",
+       "max_abs": 4.279665946960449,
+       "nonfinite": false
+      },
+      {
+       "module": "backbone.f.1.2",
+       "max_abs": 4.279665946960449,
+       "nonfinite": false
+      },
+      {
+       "module": "backbone.f.1.3",
+       "max_abs": 4.279665946960449,
+       "nonfinite": false
+      },
+      {
+       "module": "backbone.f.1",
+       "max_abs": 4.279665946960449,
+       "nonfinite": false
+      },
+      {
+       "module": "backbone.f.2.1",
+       "max_abs": 4.274205207824707,
+       "nonfinite": false
+      },
+      {
+       "module": "backbone.f.2.2",
+       "max_abs": 4.209778785705566,
+       "nonfinite": false
+      },
+      {
+       "module": "backbone.f.2.3",
+       "max_abs": 4.209778785705566,
+       "nonfinite": false
+      },
+      {
+       "module": "backbone.f.2",
+       "max_abs": 4.209778785705566,
+       "nonfinite": false
+      },
+      {
+       "module": "backbone.f.4.1",
+       "max_abs": 4.155438423156738,
+       "nonfinite": false
+      }
+     ],
+     "trace_to_first_nonfinite": []
+    }
+   }
+  }
+ ]
+}
