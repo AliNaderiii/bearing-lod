@@ -19,6 +19,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -40,7 +41,20 @@ PARTNER = {"phyq_lsl_front": "phyq_nomed", "phyq_lsl_all": "phyq_nomed", "noquad
 IGNORE_PREFIX = ("eval.", "model.score.", "paths.", "_")
 IGNORE_KEYS = {"save_checkpoint", "cuda_safe", "results_dir", "device",
                "data.root", "data.cache_dir"}          # machine-specific folders, not protocol
-NEW_KEY_DEFAULTS = {"train.noise_aug.snr_convention": "power", "selection.snr_convention": "power"}
+NEW_KEY_DEFAULTS = {"train.noise_aug.snr_convention": "power", "selection.snr_convention": "power",
+                    "model.fusion": "gated"}   # paper-1 code had no key; its only behaviour was gated fusion
+# Paper-1 CWRU config.yaml files say channels [DE, FE], but every reported CWRU run used DE only (C=1 in each
+# train.log: the signal cache had been built with [DE]; documented in configs/datasets/cwru.yaml, v10.5).
+# The difference is accepted only when the reference run's own log confirms the effective channel count.
+LOG_C = re.compile(r"\|\s*C=(\d+)\s*\|")
+
+
+def effective_channels(ref_cfg_path: Path):
+    for log in sorted(ref_cfg_path.parent.glob("*.log")):
+        m = LOG_C.search(log.read_text(encoding="utf-8", errors="replace"))
+        if m:
+            return int(m.group(1)), log.name
+    return None, None
 
 
 def paper1_experiment(tag: str, dataset: str) -> str:
@@ -128,6 +142,16 @@ def run(paper1_root: Path, suites=SUITES, strict_new_keys=False):
             else:
                 allow = ("train.amp",) if not tag.startswith("phyq") else ()
                 changed, only_new, only_old = compare(cfg, load_yaml(str(path)), allow)
+                keep = []
+                for c in changed:
+                    if c["key"] == "data.channels" and isinstance(c["paper2"], list):
+                        n_eff, log = effective_channels(path)
+                        if n_eff is not None and n_eff == len(c["paper2"]):
+                            row.setdefault("documented", []).append(
+                                {**c, "note": f"paper-1 run used C={n_eff} per {log}"})
+                            continue
+                    keep.append(c)
+                changed = keep
                 row.update(changed=changed, only_paper2=only_new, only_paper1=only_old)
                 bad = bool(changed) or (strict_new_keys and (only_new or only_old))
                 row["status"] = "FAIL" if bad else ("REVIEW" if (only_new or only_old) else "OK")
@@ -160,7 +184,9 @@ def main():
             review = ", ".join(c["key"] for c in r.get("only_paper2", []) + r.get("only_paper1", []))
             print(f"{r['status']:>22s} {r['dataset']}/{r['variant']}/{r['model_tag']}  {extra}"
                   + (f"  [one-sided keys: {review}]" if review else ""))
-    print(f"{rep['n_checked']} configs checked, {rep['n_fail']} failing -> {out}")
+    n_doc = sum(1 for r in rep["checks"] if r.get("documented"))
+    print(f"{rep['n_checked']} configs checked, {rep['n_fail']} failing, {n_doc} with a documented "
+          f"log-verified difference (CWRU channels) -> {out}")
     if rep["n_fail"]:
         raise SystemExit(1)
 

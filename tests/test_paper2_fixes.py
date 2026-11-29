@@ -213,6 +213,27 @@ def test_config_parity_passes_on_identical_paper1_configs_and_fails_on_epoch_cha
     assert rep["n_fail"] == 1
 
 
+def test_config_parity_accepts_cwru_channels_only_when_train_log_confirms_c1(tmp_path):
+    cp = _script("check_config_parity")
+    specs = cp.resolved_specs(["lod_tierB_drsn"])
+    for (ds, var, tag), cfg in specs.items():
+        old = copy.deepcopy(cfg)
+        old["data"]["channels"] = ["DE", "FE"]           # what the paper-1 config.yaml files state
+        old["model"].pop("fusion", None)
+        p = tmp_path / cp.paper1_experiment(tag, ds) / ds / var / cp.PAPER1[tag] / "seed0" / "config.yaml"
+        p.parent.mkdir(parents=True)
+        p.write_text(yaml.safe_dump(old))
+    rep = cp.run(tmp_path, ["lod_tierB_drsn"])
+    assert rep["n_fail"] == 4                            # no log -> not accepted
+    for p in tmp_path.rglob("config.yaml"):
+        (p.parent / "train.log").write_text("x | INFO | [data] cwru | chronological | train/val/test = 1/1/1 | C=1 | fs=12000\n")
+    rep = cp.run(tmp_path, ["lod_tierB_drsn"])
+    assert rep["n_fail"] == 0 and all(r.get("documented") for r in rep["checks"])
+    for p in tmp_path.rglob("train.log"):
+        p.write_text("[data] cwru | C=2 | fs=12000\n")
+    assert cp.run(tmp_path, ["lod_tierB_drsn"])["n_fail"] == 4
+
+
 def test_lsl_partner_parity_detects_extra_differences():
     cp = _script("check_config_parity")
     specs = cp.resolved_specs(["lod_tierA"])
