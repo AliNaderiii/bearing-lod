@@ -226,14 +226,14 @@ def eval_generator(base_seed: int, snr: float, kind: str, batch_id: int) -> torc
 class TrainNoiseAugment:
     """On-the-fly training augmentation: random SNR per sample, random type, mode relative/absolute/mixed."""
 
-    def __init__(self, cfg: dict, ref_power: Optional[torch.Tensor], convention: str = "power"):
+    def __init__(self, cfg: dict, ref_power: Optional[torch.Tensor]):
         self.enabled = bool(cfg.get("enabled", False))
         self.p = float(cfg.get("prob", 0.8))
         self.snr_range = tuple(cfg.get("snr_range", (-10.0, 10.0)))
         self.types: Sequence[str] = cfg.get("types", ["white"])
         self.mode = cfg.get("mode", "relative")
         self.ref_power = ref_power
-        self.convention = str(cfg.get("snr_convention", convention))
+        self.convention = str(cfg.get("snr_convention", "power"))   # train.noise_aug.snr_convention only
 
     def __call__(self, x: torch.Tensor) -> torch.Tensor:
         if not self.enabled:

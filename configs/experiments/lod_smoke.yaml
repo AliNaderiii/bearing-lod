@@ -17,4 +17,3 @@ overrides:
   - eval.snrs=[0,-6]
   - eval.snr_convention=gsnr
   - eval.report_nonfinite=true
-  - selection.snr_convention=gsnr

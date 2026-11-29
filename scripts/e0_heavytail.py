@@ -66,9 +66,22 @@ def _make_detection_samples(alpha, trials, seed, noise_seed, n=2048, theta=0.5, 
     return n0, n1 + theta*s
 
 
-def _detector_order(alpha, trials, seed, noise_seed, n_boot, c_grid=(1., 3., 5., 9., 15., 30.)):
-    """Validation-select post-filter clip c; compare it with Huber-before-BP square law."""
-    n, theta, gsnr_db = 2048, 0.5, -6.0
+C_GRID = (0.02, 0.05, 0.1, 0.25, 0.5, 1., 2., 3., 5., 9., 15., 30.)
+ORDER_GSNR_DB = (-6.0, -12.0, -18.0)
+
+
+def _deflection_ci(p, q, rng, n_boot):
+    """Deflection (mean_H1 - mean_H0) / sd_H0 with a stratified bootstrap 95% CI."""
+    d = lambda a, b: float((np.mean(a) - np.mean(b)) / (np.std(b, ddof=1) + 1e-30))
+    boot = np.empty(n_boot)
+    for i in range(n_boot):
+        boot[i] = d(p[rng.integers(0, len(p), len(p))], q[rng.integers(0, len(q), len(q))])
+    return d(p, q), [float(x) for x in np.quantile(boot, [0.025, 0.975])]
+
+
+def _detector_order(alpha, trials, seed, noise_seed, n_boot, gsnr_db=-6.0, c_grid=C_GRID):
+    """Validation-select post-filter clip c; compare it with Huber-before-BP square law (one G-SNR)."""
+    n, theta = 2048, 0.5
     h = firwin(31, [0.10, 0.24], fs=1.0, pass_zero=False, window="hann")
 
     def stats(x):
@@ -82,28 +95,41 @@ def _detector_order(alpha, trials, seed, noise_seed, n_boot, c_grid=(1., 3., 5.,
         post = {float(c): np.sum(np.minimum(y*y, float(c)*s2), axis=-1) for c in c_grid}
         return huber, post
 
+    off = int(round(-gsnr_db * 10))          # distinct, recorded streams per operating point
     nv = max(100, trials//2)
-    v0, v1 = _make_detection_samples(alpha, nv, seed+17001, noise_seed+27001, n, theta, gsnr_db)
+    vs, vn = seed + 17001 + off, noise_seed + 27001 + off
+    v0, v1 = _make_detection_samples(alpha, nv, vs, vn, n, theta, gsnr_db)
     vh0, vp0 = stats(v0); vh1, vp1 = stats(v1)
     val_auc = {c: auc_ci(vp1[c], vp0[c], np.random.default_rng(seed+int(c*100)), n_boot=200)[0]
                for c in c_grid}
-    c_selected = max(c_grid, key=lambda c: (val_auc[float(c)], -float(c)))
+    # c is selected on VALIDATION deflection (the primary detector-level metric; AUC ties at 1.0 at
+    # easy operating points would otherwise decide the selection arbitrarily).
+    defl = lambda p, q: float((np.mean(p) - np.mean(q)) / (np.std(q, ddof=1) + 1e-30))
+    val_defl = {float(c): defl(vp1[float(c)], vp0[float(c)]) for c in c_grid}
+    c_selected = max(c_grid, key=lambda c: (val_defl[float(c)], -float(c)))
+    boundary = c_selected in (min(c_grid), max(c_grid))
 
-    t0, t1 = _make_detection_samples(alpha, trials, seed+37001, noise_seed+47001, n, theta, gsnr_db)
+    ts, tn = seed + 37001 + off, noise_seed + 47001 + off
+    t0, t1 = _make_detection_samples(alpha, trials, ts, tn, n, theta, gsnr_db)
     th0, tp0 = stats(t0); th1, tp1 = stats(t1)
     hub_auc, hub_ci = auc_ci(th1, th0, np.random.default_rng(seed+57001), n_boot)
     clip_auc, clip_ci = auc_ci(tp1[float(c_selected)], tp0[float(c_selected)],
                                np.random.default_rng(seed+67001), n_boot)
     c9_auc, c9_ci = auc_ci(tp1[9.0], tp0[9.0], np.random.default_rng(seed+77001), n_boot)
-    deflection = lambda p, q: float((np.mean(p)-np.mean(q))/(np.std(q, ddof=1)+1e-30))
+    hub_d = _deflection_ci(th1, th0, np.random.default_rng(seed+87001), n_boot)
+    clip_d = _deflection_ci(tp1[float(c_selected)], tp0[float(c_selected)], np.random.default_rng(seed+97001), n_boot)
+    c9_d = _deflection_ci(tp1[9.0], tp0[9.0], np.random.default_rng(seed+107001), n_boot)
     return {"alpha":alpha,"n_samples":n,"trials_per_hypothesis":trials,"theta":theta,"gsnr_db":gsnr_db,
             "bandpass_fir_taps":31,"bandpass_cycles_per_sample":[0.10,0.24],"huber_k":1.5,
-            "validation_trials_per_hypothesis":nv,"validation_seed":seed+17001,"validation_noise_seed":noise_seed+27001,
+            "validation_trials_per_hypothesis":nv,"validation_seed":vs,"validation_noise_seed":vn,
+            "test_seed":ts,"test_noise_seed":tn,
             "clip_c_grid":[float(c) for c in c_grid],"validation_auc_by_c":{str(c):val_auc[float(c)] for c in c_grid},
-            "selected_clip_c":float(c_selected),"huber_pre_bp":{"auc":hub_auc,"ci95":hub_ci,"deflection":deflection(th1,th0)},
-            "post_bp_clip_selected":{"auc":clip_auc,"ci95":clip_ci,
-                "deflection":deflection(tp1[float(c_selected)],tp0[float(c_selected)])},
-            "post_bp_clip_c9":{"auc":c9_auc,"ci95":c9_ci,"deflection":deflection(tp1[9.0],tp0[9.0])}}
+            "validation_deflection_by_c":{str(c):val_defl[float(c)] for c in c_grid},"selection_metric":"validation deflection",
+            "selected_clip_c":float(c_selected),"selected_c_on_grid_boundary":bool(boundary),
+            "primary_metric":"deflection (stratified bootstrap 95% CI)",
+            "huber_pre_bp":{"deflection":hub_d[0],"deflection_ci95":hub_d[1],"auc":hub_auc,"ci95":hub_ci},
+            "post_bp_clip_selected":{"deflection":clip_d[0],"deflection_ci95":clip_d[1],"auc":clip_auc,"ci95":clip_ci},
+            "post_bp_clip_c9":{"deflection":c9_d[0],"deflection_ci95":c9_d[1],"auc":c9_auc,"ci95":c9_ci}}
 
 
 def run(trials=300, seed=41, noise_seed=9041, theta=0.5, alphas=(1.0, 1.5, 1.8, 2.0),
@@ -130,7 +156,8 @@ def run(trials=300, seed=41, noise_seed=9041, theta=0.5, alphas=(1.0, 1.5, 1.8, 
                 auc,ci=auc_ci(a[method],b[method],rng,n_boot=n_boot)
                 rows.append({"alpha":alpha,"n":n,"trials_per_hypothesis":trials,"theta":theta,
                              "method":method,"auc":auc,"ci95_stratified":ci})
-    order_rows = [_detector_order(a, trials, seed, noise_seed, n_boot) for a in alphas if a < 2.0]
+    order_rows = [_detector_order(a, trials, seed, noise_seed, n_boot, g)
+                  for g in ORDER_GSNR_DB for a in alphas if a < 2.0]
     return {"seed":seed,"noise_seed":noise_seed,"theta":theta,"trials_per_hypothesis":trials,
             "signal":"unit-variance AR(1), rho=0.8 for rates; random-phase AM carrier for order comparison",
             "stable_parameterization":"CMS symmetric, characteristic function exp(-|t|^alpha)",
@@ -147,7 +174,7 @@ if __name__ == '__main__':
     p.add_argument('--lengths',type=int,nargs='+',default=[256,1024,4096])
     p.add_argument('--bootstrap',type=int,default=2000)
     p.add_argument('--base-git-sha',default=None,help='known clean base revision when this checkout has no remote/history')
-    p.add_argument('--out',default='results/lod_pilot/e0_heavytail_v2.json')
+    p.add_argument('--out',default='docs/paper2/data/e0_heavytail_v3.json')
     a=p.parse_args(); args=vars(a); out=Path(args.pop('out'))
     try:
         revision=subprocess.check_output(['git','rev-parse','HEAD'],text=True,stderr=subprocess.DEVNULL).strip()

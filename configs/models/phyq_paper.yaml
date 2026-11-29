@@ -16,6 +16,7 @@ model:
     form: rational
     deriv_channel: false
     whiten: false
+    init_k: 3.0          # g(u) = u / (1 + (u/k)^4) at init (bounded); null = near-identity init
   prefilter:             # Neural MED (original LearnedFilter), fitted on TRAIN windows only, then frozen
     enabled: true
     epochs: 3

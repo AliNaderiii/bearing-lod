@@ -276,17 +276,21 @@ class PhyQTransNet(nn.Module):
         scfg = cfg.get("score", {}) or {}
         self.score_enabled = bool(scfg.get("enabled", False))
         self.score_placement = str(scfg.get("placement", "front"))
+        self.score_deriv = self.score_enabled and bool(scfg.get("deriv_channel", False))
         if self.score_enabled and self.score_placement not in ("front", "all"):
             raise ValueError("model.score.placement must be front|all")
-        if self.score_enabled and self.score_placement == "all" and bool(scfg.get("deriv_channel", False)):
-            raise ValueError("model.score.deriv_channel currently supports front placement only")
+        if self.score_enabled and self.score_placement == "all" and not quad:
+            raise ValueError("model.score.placement=all needs quadratic layers (model.quad=true)")
+        # Paper 2 (feedback 03, B1): the score front acts in SIGNAL units BEFORE the stream split, so the
+        # deep path and the statistical stream both see the bounded signal. placement=all = this front
+        # plus one signal-unit score in front of every further quadratic layer.
         self.score_whitener = LearnableWhitening(in_ch) if self.score_enabled and bool(scfg.get("whiten", False)) else None
         self.score_front = LearnableScore(in_ch, form=str(scfg.get("form", "rational")),
-                                          deriv_channel=bool(scfg.get("deriv_channel", False)),
-                                          bounded=bool(scfg.get("bounded", True))) \
-            if self.score_enabled and self.score_placement == "front" else None
-        self.score_h = self.score_fused = self.score_deep = None
-        stem_in = in_ch * (2 if self.score_front is not None and bool(scfg.get("deriv_channel", False)) else 1)
+                                          deriv_channel=self.score_deriv,
+                                          bounded=bool(scfg.get("bounded", True)), signal_units=True,
+                                          init_k=scfg.get("init_k", 3.0)) \
+            if self.score_enabled else None
+        stem_in = in_ch * (2 if self.score_deriv else 1)
         self.stem = nn.Sequential(_conv(quad, stem_in, c1, 15, 2, 7, clip), nn.BatchNorm1d(c1), _act(act, c1),
                                   nn.MaxPool1d(2))
         self.branch_1 = nn.Sequential(_conv(quad, c1, c2, 31, 1, 15, clip), nn.BatchNorm1d(c2), _act(act, c2), nn.MaxPool1d(2))
@@ -315,12 +319,14 @@ class PhyQTransNet(nn.Module):
         self.streams = ["deep", "stats"] if self.use_stats else ["deep"]
         self.last_alpha = None
         if self.score_enabled and self.score_placement == "all":
+            stem_quad = self.stem[0]
             for block in (self.stem, self.branch_1, self.branch_2, self.branch_3, self.deep_stage):
                 for layer in block.modules():
-                    if isinstance(layer, QuadraticConv1d):
+                    if isinstance(layer, QuadraticConv1d) and layer is not stem_quad:
                         layer.input_score = LearnableScore(layer.conv_r.in_channels,
-                                                            form=str(scfg.get("form", "rational")),
-                                                            bounded=bool(scfg.get("bounded", True)))
+                                                           form=str(scfg.get("form", "rational")),
+                                                           bounded=bool(scfg.get("bounded", True)),
+                                                           signal_units=True, init_k=scfg.get("init_k", 3.0))
         self._init_weights()
 
     def _init_weights(self):        # original
@@ -386,9 +392,15 @@ class PhyQTransNet(nn.Module):
     # ------------------------------------------------------------ forward
     def forward(self, x):
         x = self._apply_prefilter(x)
-        xs = x
+        deriv = None
         if self.score_whitener is not None:
-            xs = self.score_whitener(xs)
+            x = self.score_whitener(x)
+        if self.score_front is not None:                  # signal units, before the stream split
+            if self.score_deriv:
+                x, deriv = self.score_front(x)
+            else:
+                x = self.score_front(x)
+        xs = x
         if self.input_norm == "instance":                 # Eq. (8)
             xs = (x - x.mean(-1, keepdim=True)) / (x.std(-1, keepdim=True) + 1e-5)
         elif self.input_norm == "robust":                 # E3: median / MAD (impulse-insensitive scale)
@@ -397,18 +409,11 @@ class PhyQTransNet(nn.Module):
                 med = xf.median(dim=-1, keepdim=True).values
                 mad = (xf - med).abs().median(dim=-1, keepdim=True).values
                 xs = ((xf - med) / (1.4826 * mad + 1e-5)).to(x.dtype)
-        if self.score_front is not None:
-            xs = self.score_front(xs)
+        if deriv is not None:
+            xs = torch.cat([xs, deriv.to(xs.dtype)], dim=1)
         h = self.stem(xs)
-        if self.score_h is not None:
-            h = self.score_h(h)
         fused = (self.branch_1(h) + self.branch_2(h) + self.branch_3(h)) / 3.0
-        if self.score_fused is not None:
-            fused = self.score_fused(fused)
-        deep_in = self.fusion_conv(fused)
-        if self.score_deep is not None:
-            deep_in = self.score_deep(deep_in)
-        cnn_out = self.width_proj(self.deep_stage(deep_in))
+        cnn_out = self.width_proj(self.deep_stage(self.fusion_conv(fused)))
         if self.use_tf:
             t = cnn_out.permute(0, 2, 1)
             t = t + self.pos_embedding[:, :t.size(1), :].to(t.dtype)

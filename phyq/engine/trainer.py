@@ -71,8 +71,9 @@ def train(model: nn.Module, data, cfg: Dict, device: torch.device, seed: int, lo
         sched = None
     amp = bool(tcfg.get("amp", True)) and device.type == "cuda"
     scaler = torch.amp.GradScaler("cuda", enabled=amp)
-    aug = TrainNoiseAugment(tcfg.get("noise_aug", {}), data.ref_power.to(device),
-                            cfg.get("eval", {}).get("snr_convention", "power"))
+    # Paper 2 (feedback 03, B3): training augmentation keeps its OWN convention (default power, as in
+    # paper 1); it never inherits eval.snr_convention.
+    aug = TrainNoiseAugment(tcfg.get("noise_aug", {}), data.ref_power.to(device))
     ls = float(tcfg.get("label_smoothing", 0.0))
     mix_a = float(tcfg.get("mixup_alpha", 0.0))
     shift = bool(tcfg.get("random_shift", True))

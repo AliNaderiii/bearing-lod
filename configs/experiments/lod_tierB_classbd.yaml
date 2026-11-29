@@ -1,0 +1,20 @@
+# Tier B (exploratory backbone generality): ClassBD +/- LSL. Paper-1 settings: physics_loss=false always;
+# main_tuned lr 0.001, 40 epochs (CWRU, SDUST); main_benchmark lr 0.002, 40 epochs (art2real).
+name: lod
+runs:
+  - {dataset: cwru, variants: [within_0HP, within_1HP, within_2HP, within_3HP], seeds: [0, 1, 2], overrides: [train.lr=0.001, train.epochs=40]}
+  - {dataset: sdust, variants: [chrono], seeds: [0, 1, 2], overrides: [train.lr=0.001, train.epochs=40]}
+  - {dataset: pu, variants: [art2real], seeds: [0, 1, 2]}
+models:
+  - {tag: classbd, config: classbd, overrides: [model.physics_loss=false]}
+  - {tag: classbd_lsl, config: classbd, overrides: [model.physics_loss=false, model.score.enabled=true, model.score.placement=front]}
+seeds: [0, 1, 2]
+overrides:
+  - train.amp=false
+  - save_checkpoint=true
+  - cuda_safe=1
+  - eval.noise_types=[white,pink,impulsive,sas1.0,sas1.5,sas1.8,classa0.1_0.01,student1.5,student3,student5]
+  - eval.snr_modes=[absolute,relative]
+  - eval.snrs=[0,-6,-10]
+  - eval.snr_convention=gsnr
+  - eval.report_nonfinite=true

@@ -1,14 +1,13 @@
-# Exploratory backbone generality; Tier-A confirmation is primary.
-name: lod_tierB
+# Tier B (exploratory backbone generality): WDCNN +/- LSL. Paper-1 settings: main_tuned lr 0.002,
+# 80 epochs (CWRU, SDUST); main_benchmark base settings (art2real). Checked by check_config_parity.py.
+name: lod
 runs:
-  - {dataset: cwru, variants: [within_0HP, within_1HP, within_2HP, within_3HP], seeds: [0, 1, 2]}
-  - {dataset: sdust, variants: [chrono], seeds: [0, 1, 2]}
+  - {dataset: cwru, variants: [within_0HP, within_1HP, within_2HP, within_3HP], seeds: [0, 1, 2], overrides: [train.lr=0.002, train.epochs=80]}
+  - {dataset: sdust, variants: [chrono], seeds: [0, 1, 2], overrides: [train.lr=0.002, train.epochs=80]}
   - {dataset: pu, variants: [art2real], seeds: [0, 1, 2]}
 models:
   - {tag: wdcnn, config: wdcnn}
   - {tag: wdcnn_lsl, config: wdcnn, overrides: [model.score.enabled=true, model.score.placement=front]}
-  - {tag: classbd, config: classbd}
-  - {tag: classbd_lsl, config: classbd, overrides: [model.score.enabled=true, model.score.placement=front]}
 seeds: [0, 1, 2]
 overrides:
   - train.amp=false
@@ -19,4 +18,3 @@ overrides:
   - eval.snrs=[0,-6,-10]
   - eval.snr_convention=gsnr
   - eval.report_nonfinite=true
-  - selection.snr_convention=gsnr

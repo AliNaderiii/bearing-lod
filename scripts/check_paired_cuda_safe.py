@@ -6,7 +6,8 @@ from pathlib import Path
 
 PAIRS = [("phyq_nomed", "phyq_lsl_front"), ("phyq_nomed", "phyq_lsl_all"),
          ("phyq_linear", "noquad_lsl"), ("wdcnn", "wdcnn_lsl"),
-         ("classbd", "classbd_lsl")]
+         ("classbd", "classbd_lsl"), ("phyq_nomed", "phyq_linear"),
+         ("phyq_lsl_front", "phyq_rc_imp"), ("phyq_nomed", "phyq_rc_imp")]
 
 
 def main():
@@ -16,7 +17,6 @@ def main():
                    help="optional model pairs as left:right; defaults to preregistered pairs")
     a = p.parse_args()
     pairs = [tuple(q.split(":", 1)) for q in a.pairs] if a.pairs else PAIRS
-    files = {f.parent.parent.name: f for f in Path(a.root).rglob("metrics.json")}
     # Pair within the same dataset, variant, and seed directory.
     bad = []
     checked = 0

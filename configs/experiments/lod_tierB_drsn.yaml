@@ -1,7 +1,7 @@
-# DRSN-CW comparator is limited to CWRU as preregistered.
-name: lod_tierB_drsn
+# Tier B comparator: DRSN-CW on CWRU only (as preregistered). Paper-1 main_tuned: lr 0.001, 80 epochs.
+name: lod
 runs:
-  - {dataset: cwru, variants: [within_0HP, within_1HP, within_2HP, within_3HP], seeds: [0, 1, 2]}
+  - {dataset: cwru, variants: [within_0HP, within_1HP, within_2HP, within_3HP], seeds: [0, 1, 2], overrides: [train.lr=0.001, train.epochs=80]}
 models:
   - {tag: drsn_cw, config: drsn}
 seeds: [0, 1, 2]
@@ -14,4 +14,3 @@ overrides:
   - eval.snrs=[0,-6,-10]
   - eval.snr_convention=gsnr
   - eval.report_nonfinite=true
-  - selection.snr_convention=gsnr

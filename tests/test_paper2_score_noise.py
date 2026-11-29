@@ -83,13 +83,29 @@ def test_infinite_variance_noise_rejects_power_snr():
 
 
 def test_score_layer_identity_initialization_and_bounded_large_input():
-    layer = LearnableScore(2, bounded=True)
+    from phyq.models.score import robust_location_scale
     x = torch.randn(3, 2, 512)
-    med = x.median(-1, keepdim=True).values
-    scale = 1.4826 * (x - med).abs().median(-1, keepdim=True).values + 1e-6
-    assert torch.allclose(layer(x), (x - med) / scale, atol=2e-5, rtol=2e-5)
-    y = layer(torch.tensor([[[1e20, -1e20]]], dtype=torch.float32))
-    assert torch.isfinite(y).all() and y.abs().max() < 1e10
+    # signal units (Paper-2 protocol): identity on the bulk at initialisation
+    layer = LearnableScore(2, bounded=True, init_k=None)
+    assert torch.allclose(layer(x), x, atol=1e-4, rtol=1e-4)
+    # dimensionless form: the robustly normalised input
+    layer_u = LearnableScore(2, bounded=True, signal_units=False, init_k=None)
+    med, s = robust_location_scale(x)
+    assert torch.allclose(layer_u(x), (x - med) / s, atol=2e-5, rtol=2e-5)
+    # a 1e15 impulse is mapped back into a few robust scales of the window
+    xi = torch.randn(1, 1, 2048)
+    xi[0, 0, 100] = 1e15
+    y = layer(xi)
+    assert torch.isfinite(y).all() and y.abs().max() < 1e3
+    # default bounded init: g(u) = u / (1 + (u/3)^4), so |x_tilde - med| <= 1.72 s
+    g = LearnableScore(1, signal_units=False)
+    u = torch.linspace(-50, 50, 2001).view(1, 1, -1)
+    med, s = robust_location_scale(u)
+    uu = (u - med) / s
+    assert torch.allclose(g(u), uu / (1 + (uu / 3) ** 4), atol=1e-5, rtol=1e-4)
+    y3 = LearnableScore(1)(xi)
+    m3, s3 = robust_location_scale(xi)
+    assert ((y3 - m3).abs() <= 1.72 * s3).all()
 
 
 def test_score_disabled_build_is_bitwise_identical_to_legacy_config():

@@ -1,10 +1,13 @@
-# Tier A confirmatory suite. Freeze the run manifest and preregistration before test evaluation.
+# Tier A confirmatory suite (feedback 03): per-task training hyper-parameters copied from paper 1
+# (main_tuned: lr 0.002, 80 epochs on CWRU/IMS/NREL/SDUST; main_benchmark: base 40 epochs on PU) and
+# verified by scripts/check_config_parity.py. Training augmentation and validation selection keep the
+# paper-1 POWER convention; only test evaluation uses G-SNR. Freeze PREREG + RUN_MANIFEST before running.
 name: lod
 runs:
-  - {dataset: cwru, variants: [within_0HP, within_1HP, within_2HP, within_3HP], seeds: [0, 1, 2]}
-  - {dataset: ims, variants: [chrono], seeds: [0, 1, 2]}
-  - {dataset: nrel, variants: [expwise], seeds: [0, 1, 2]}
-  - {dataset: sdust, variants: [chrono], seeds: [0, 1, 2]}
+  - {dataset: cwru, variants: [within_0HP, within_1HP, within_2HP, within_3HP], seeds: [0, 1, 2], overrides: [train.lr=0.002, train.epochs=80]}
+  - {dataset: ims, variants: [chrono], seeds: [0, 1, 2], overrides: [train.lr=0.002, train.epochs=80]}
+  - {dataset: nrel, variants: [expwise], seeds: [0, 1, 2], overrides: [train.lr=0.002, train.epochs=80]}
+  - {dataset: sdust, variants: [chrono], seeds: [0, 1, 2], overrides: [train.lr=0.002, train.epochs=80]}
   - {dataset: pu, variants: [fold0, fold1, fold2, fold3, fold4], seeds: [0, 1]}
   - {dataset: pu, variants: [art2real], seeds: [0, 1, 2]}
 models:
@@ -24,4 +27,3 @@ overrides:
   - eval.snrs=[0,-6,-10]
   - eval.snr_convention=gsnr
   - eval.report_nonfinite=true
-  - selection.snr_convention=gsnr
