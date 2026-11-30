@@ -1,0 +1,11 @@
+11:16:49 | INFO | [memory] cached signals 1.4 GB, RAM 7.7 GB -> load into RAM
+11:16:51 | INFO | [data] nrel | group | train/val/test = 4800/800/800 | C=8 | fs=40000.0
+11:16:51 | WARNING |   [cuda-safe level 1] cuDNN heuristics (no benchmark), math attention, no cuFFT plan cache
+11:16:52 | INFO | [run] nrel | expwise | phyq_paper | seed 0 | params 1,416,867 | device cuda
+11:16:55 | INFO |   [memory] ~29 MB/sample (train), free 3.22/4.00 GB -> micro-batch 32 x accum 2 (effective batch 64)
+11:17:42 | INFO |   ep   1 loss 0.5821 acc 69.9 val 89.39 (best 89.39@1)
+11:20:10 | INFO |   ep   5 loss 0.1507 acc 98.5 val 99.73 (best 99.73@5)
+11:23:17 | INFO |   ep  10 loss 0.1274 acc 99.6 val 99.93 (best 100.00@9)
+11:26:26 | INFO |   ep  15 loss 0.1252 acc 99.8 val 99.83 (best 100.00@9)
+11:28:49 | INFO |   early stop at epoch 19 (best 9)
+11:31:27 | INFO | [done] clean acc 100.00 F1 100.00 | best val 100.00@9 | 710s
