@@ -1,0 +1,24 @@
+# R3 upper reference for H5 (PREREG section 2): PhyQ+LSL-front trained end to end WITH the target
+# interference family as training augmentation. Only for the H5 tasks (CWRU 4 loads x 3 seeds, SDUST 3,
+# art2real 3) and the three Holm-family cells. Infinite-variance families can only be scaled by G-SNR, so
+# R3 is the one place where train.noise_aug.snr_convention=gsnr is used. Validation selection stays power/white.
+# Not evidence of blind generalisation; used only as the H5 denominator.
+name: lod
+runs:
+  - {dataset: cwru, variants: [within_0HP, within_1HP, within_2HP, within_3HP], seeds: [0, 1, 2], overrides: [train.lr=0.002, train.epochs=80]}
+  - {dataset: sdust, variants: [chrono], seeds: [0, 1, 2], overrides: [train.lr=0.002, train.epochs=80]}
+  - {dataset: pu, variants: [art2real], seeds: [0, 1, 2]}
+models:
+  - {tag: phyq_lsl_front_r3_sas1.0, config: phyq_paper, overrides: [model.prefilter.enabled=false, model.score.enabled=true, model.score.placement=front, "train.noise_aug.types=[sas1.0]", train.noise_aug.snr_convention=gsnr]}
+  - {tag: phyq_lsl_front_r3_sas1.5, config: phyq_paper, overrides: [model.prefilter.enabled=false, model.score.enabled=true, model.score.placement=front, "train.noise_aug.types=[sas1.5]", train.noise_aug.snr_convention=gsnr]}
+  - {tag: phyq_lsl_front_r3_classa0.1_0.01, config: phyq_paper, overrides: [model.prefilter.enabled=false, model.score.enabled=true, model.score.placement=front, "train.noise_aug.types=[classa0.1_0.01]", train.noise_aug.snr_convention=gsnr]}
+seeds: [0, 1, 2]
+overrides:
+  - train.amp=false
+  - save_checkpoint=true
+  - cuda_safe=1
+  - eval.noise_types=[white,pink,impulsive,sas1.0,sas1.5,sas1.8,classa0.1_0.01,student1.5,student3,student5]
+  - eval.snr_modes=[absolute,relative]
+  - eval.snrs=[0,-6,-10]
+  - eval.snr_convention=gsnr
+  - eval.report_nonfinite=true

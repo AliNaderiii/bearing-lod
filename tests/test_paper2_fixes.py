@@ -2,6 +2,9 @@
 hyper-parameters (B2), power-convention training/selection (B3), eval_only from config.yaml,
 non-finite diagnostics and config parity."""
 import copy
+import json
+
+import numpy as np
 import importlib.util
 from pathlib import Path
 
@@ -139,9 +142,9 @@ def test_paper2_suites_use_paper1_training_hyperparameters():
 
 def test_suite_sizes():
     n = {s: len(list(expand(str(EXP / f"{s}.yaml")))) for s in
-         ("lod_tierA", "lod_tierB_wdcnn", "lod_tierB_classbd", "lod_tierB_drsn", "lod_smoke2")}
+         ("lod_tierA", "lod_tierB_wdcnn", "lod_tierB_classbd", "lod_tierB_drsn", "lod_smoke2", "lod_r3")}
     assert n == {"lod_tierA": 204, "lod_tierB_wdcnn": 36, "lod_tierB_classbd": 36, "lod_tierB_drsn": 12,
-                 "lod_smoke2": 10}
+                 "lod_smoke2": 10, "lod_r3": 54}
 
 
 # ----------------------------------------------------------------------------------------- B3
@@ -153,7 +156,10 @@ def test_training_and_selection_keep_the_power_convention():
     for f in EXP.glob("lod*.yaml"):
         for r in expand(str(f)):
             assert r.cfg.get("selection", {}).get("snr_convention", "power") == "power", f.name
-            assert r.cfg["train"]["noise_aug"].get("snr_convention", "power") == "power", f.name
+            want = "gsnr" if f.name == "lod_r3.yaml" else "power"     # R3 trains on infinite-variance families
+            assert r.cfg["train"]["noise_aug"].get("snr_convention", "power") == want, f.name
+            if f.name == "lod_r3.yaml":
+                assert r.cfg["train"]["noise_aug"]["types"] == [r.model_tag.split("_r3_")[1]]
 
 
 # ----------------------------------------------------------------------------------------- tools
@@ -289,12 +295,101 @@ def test_run_manifest_covers_every_planned_run_and_hash_is_machine_independent()
     mrm = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mrm)
     rows = list(mrm.rows())
-    assert len(rows) == 204 + 36 + 36 + 12
+    assert len(rows) == 204 + 36 + 36 + 12 + 54
     assert len({(r["suite"], r["dataset"], r["variant"], r["model_tag"], r["seed"]) for r in rows}) == len(rows)
     assert all(r["eval_convention"] == "gsnr" and r["selection_convention"] == "power"
-               and r["train_aug_convention"] == "power" for r in rows)
+               and r["train_aug_convention"] == ("gsnr" if r["suite"] == "lod_r3" else "power") for r in rows)
     c = {"data": {"name": "x", "root": "D:/a", "cache_dir": "D:/c"}, "paths": {"a": 1}, "train": {"lr": 1}}
     d = {"data": {"name": "x", "root": "/home/u", "cache_dir": "/tmp"}, "paths": {"b": 2}, "train": {"lr": 1}}
     assert mrm.config_hash(c) == mrm.config_hash(d)
     d["train"]["lr"] = 2
     assert mrm.config_hash(c) != mrm.config_hash(d)
+
+
+# ---------------------------------------------------------------- preregistered analysis
+def test_no_decision_metrics_count_nonfinite_windows_as_errors():
+    from phyq.engine.metrics import no_decision_metrics, compute_metrics
+    y = np.array([0, 0, 1, 1, 2, 2])
+    p = np.eye(3)[[0, 0, 1, 1, 2, 2]].astype(float)
+    bad = np.array([False, True, False, False, False, True])
+    nd = no_decision_metrics(p, y, 3, bad)
+    assert compute_metrics(p, y, 3)["macro_f1"] == 100.0
+    assert abs(nd["acc_nd"] - 400 / 6) < 1e-9 and nd["nonfinite_windows"] == 2
+    from sklearn.metrics import f1_score
+    pred = p.argmax(1); pred[bad] = -1
+    assert abs(nd["macro_f1_nd"] - 100 * f1_score(y, pred, average="macro", labels=[0, 1, 2], zero_division=0)) < 1e-9
+
+
+def test_fast_macro_f1_matches_sklearn():
+    from sklearn.metrics import f1_score
+    la = _script("lod_analysis")
+    rng = np.random.default_rng(0)
+    for _ in range(50):
+        k = int(rng.integers(2, 11))
+        y = rng.integers(0, k, 40)
+        pred = rng.integers(-1, k, 40)
+        ref = 100 * f1_score(y, pred, average="macro", labels=list(range(k)), zero_division=0)
+        assert abs(la.macro_f1(y, pred, k) - ref) < 1e-9
+
+
+def _fake_run(root, unit, tag, f1_shift, nonfinite=0, k=4, n=40, seed=0):
+    ds, var, s = unit
+    d = root / ds / var / tag / f"seed{s}"
+    d.mkdir(parents=True, exist_ok=True)
+    rng = np.random.default_rng(seed)
+    y = np.repeat(np.arange(k), n // k)
+    test = {"clean": None, "noise": {}, "nonfinite_output": {"clean": {"count": 0, "denominator": n}}}
+    arrays = {"y": y}
+    agg = 0
+    la = _script("lod_analysis")
+    for fam, mode, snr in [("clean", None, None)] + [(f, m, s_) for f in la.FAMILIES for m in la.MODES for s_ in la.SNRS]:
+        correct = rng.random(n) < min(0.95, 0.5 + f1_shift)
+        pred = np.where(correct, y, (y + 1) % k)
+        probs = np.eye(k)[pred]
+        bad = np.zeros(n, bool)
+        if fam != "clean" and nonfinite:
+            bad[:nonfinite] = True
+            agg += nonfinite
+        p2 = pred.copy(); p2[bad] = -1
+        m = {"macro_f1": la.macro_f1(y, pred, k), "macro_f1_nd": la.macro_f1(y, p2, k),
+             "acc_nd": float((p2 == y).mean() * 100), "acc": float((pred == y).mean() * 100)}
+        key = la.npz_key(fam, mode, snr)
+        arrays[key] = probs
+        arrays["nf__" + key] = bad
+        if fam == "clean":
+            test["clean"] = m
+        else:
+            test["noise"].setdefault(fam, {}).setdefault(mode, {})[snr] = m
+    test["nonfinite_output"]["noise_aggregate"] = {"count": agg, "denominator": n * 60}
+    (d / "metrics.json").write_text(json.dumps({"test": test}))
+    np.savez(d / "test_probs.npz", **arrays)
+    return d
+
+
+def test_lod_analysis_end_to_end_on_a_fake_results_tree(tmp_path):
+    la = _script("lod_analysis")
+    units = [("cwru", f"within_{i}HP", s) for i in range(4) for s in range(3)]
+    for j, u in enumerate(units):
+        _fake_run(tmp_path, u, "phyq_nomed", 0.0, nonfinite=10, seed=j)
+        _fake_run(tmp_path, u, "phyq_lsl_front", 0.3, seed=100 + j)
+        _fake_run(tmp_path, u, "phyq_linear", 0.1, seed=200 + j)
+        _fake_run(tmp_path, u, "noquad_lsl", 0.1, seed=200 + j)       # identical to its partner
+        _fake_run(tmp_path, u, "phyq_lsl_all", 0.2, seed=300 + j)
+    rep = la.run(tmp_path, b_boot=50, units=units)
+    assert rep["H3_primary"]["supported"] is True
+    assert rep["H3_primary"]["conditions"]["clean"]["n_pairs"] == 12
+    primary = [v for k, v in rep["holm_family"].items() if k.startswith("phyq_lsl_front vs phyq_nomed")]
+    assert all(v["reject"] for v in primary)
+    secondary = [v for k, v in rep["holm_family"].items() if k.startswith("noquad_lsl")]
+    assert all(v["p"] == 1.0 and not v["reject"] for v in secondary)
+    assert rep["H4_tierA"]["supported"] is True and rep["H4_tierA"]["total_nonfinite"] == 0
+    assert rep["H5"]["sas1.0"]["status"] == "no data"
+    assert "| clean |" in la.markdown(rep)
+
+
+def test_holm_step_down():
+    la = _script("lod_analysis")
+    r = la.holm({"a": 0.001, "b": 0.03, "c": 0.04})
+    assert r["a"]["reject"] and not r["b"]["reject"] and not r["c"]["reject"]   # 0.03 > 0.05/2, then stop
+    assert abs(r["b"]["p_holm"] - 0.06) < 1e-12 and abs(r["c"]["p_holm"] - 0.06) < 1e-12
+    assert all(la.holm({"a": 0.001, "b": 0.02, "c": 0.04})[k]["reject"] for k in "abc")

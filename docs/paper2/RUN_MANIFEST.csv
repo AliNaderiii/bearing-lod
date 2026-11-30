@@ -1,12 +1,12 @@
 tier,model_tag,task_set,runs,seeds,estimated_gpu_hours,estimate_status,source_or_assumption,execution_policy_or_note,config_sha256_or_source,code_sha_or_source_revision
-TierA,phyq_nomed,all 34 task-seed cells,34,"0,1,2; PU 0,1",16.1,planned,paper-1 GTX1650 metrics wall_time_s projection,1 for all paired Paper-2 arms,TO_BE_FROZEN,TO_BE_FROZEN
-TierA,phyq_lsl_front,all 34 task-seed cells,34,"0,1,2; PU 0,1",18.5,planned,phyq_nomed plus 15 percent LSL overhead assumption,1 for all paired Paper-2 arms,TO_BE_FROZEN,TO_BE_FROZEN
-TierA,phyq_lsl_all,all 34 task-seed cells,34,"0,1,2; PU 0,1",21.0,planned,phyq_nomed plus 30 percent LSL overhead assumption,1 for all paired Paper-2 arms,TO_BE_FROZEN,TO_BE_FROZEN
-TierA,phyq_rc_imp,all 34 task-seed cells,34,"0,1,2; PU 0,1",18.9,planned,paper-1 GTX1650 metrics wall_time_s projection,1 for all paired Paper-2 arms,TO_BE_FROZEN,TO_BE_FROZEN
-TierA,phyq_linear,all 34 task-seed cells,34,"0,1,2; PU 0,1",10.2,planned,paper-1 noquad projection,1 for all paired Paper-2 arms,TO_BE_FROZEN,TO_BE_FROZEN
-TierA,noquad_lsl,all 34 task-seed cells,34,"0,1,2; PU 0,1",11.7,planned,noquad plus 15 percent LSL overhead assumption,1 for all paired Paper-2 arms,TO_BE_FROZEN,TO_BE_FROZEN
-TierB,wdcnn_plus_lsl_and_controls,CWRU SDUST art2real,72,0-2,12.0,planned,provided GTX1650 projection allocated to WDCNN and ClassBD contrasts across 18 task-seed cells each,1 for all paired Paper-2 arms,TO_BE_FROZEN,TO_BE_FROZEN
-TierB,drsn_cw,CWRU only,12,0-2,2.0,planned,provided GTX1650 projection allocated to DRSN-CW on four CWRU loads,1 for all paired Paper-2 arms,TO_BE_FROZEN,TO_BE_FROZEN
+TierA,phyq_nomed,all 34 task-seed cells,34,"0,1,2; PU 0,1",16.1,planned,paper-1 GTX1650 metrics wall_time_s projection,1 for all paired Paper-2 arms,see RUN_MANIFEST_RUNS.csv (per-run SHA-256),tag prereg-v1
+TierA,phyq_lsl_front,all 34 task-seed cells,34,"0,1,2; PU 0,1",18.5,planned,phyq_nomed plus 15 percent LSL overhead assumption,1 for all paired Paper-2 arms,see RUN_MANIFEST_RUNS.csv (per-run SHA-256),tag prereg-v1
+TierA,phyq_lsl_all,all 34 task-seed cells,34,"0,1,2; PU 0,1",21.0,planned,phyq_nomed plus 30 percent LSL overhead assumption,1 for all paired Paper-2 arms,see RUN_MANIFEST_RUNS.csv (per-run SHA-256),tag prereg-v1
+TierA,phyq_rc_imp,all 34 task-seed cells,34,"0,1,2; PU 0,1",18.9,planned,paper-1 GTX1650 metrics wall_time_s projection,1 for all paired Paper-2 arms,see RUN_MANIFEST_RUNS.csv (per-run SHA-256),tag prereg-v1
+TierA,phyq_linear,all 34 task-seed cells,34,"0,1,2; PU 0,1",10.2,planned,paper-1 noquad projection,1 for all paired Paper-2 arms,see RUN_MANIFEST_RUNS.csv (per-run SHA-256),tag prereg-v1
+TierA,noquad_lsl,all 34 task-seed cells,34,"0,1,2; PU 0,1",11.7,planned,noquad plus 15 percent LSL overhead assumption,1 for all paired Paper-2 arms,see RUN_MANIFEST_RUNS.csv (per-run SHA-256),tag prereg-v1
+TierB,wdcnn_plus_lsl_and_controls,CWRU SDUST art2real,72,0-2,12.0,planned,provided GTX1650 projection allocated to WDCNN and ClassBD contrasts across 18 task-seed cells each,1 for all paired Paper-2 arms,see RUN_MANIFEST_RUNS.csv (per-run SHA-256),tag prereg-v1
+TierB,drsn_cw,CWRU only,12,0-2,2.0,planned,provided GTX1650 projection allocated to DRSN-CW on four CWRU loads,1 for all paired Paper-2 arms,see RUN_MANIFEST_RUNS.csv (per-run SHA-256),tag prereg-v1
 Reference,phyq_nomed,34 task-seed cells,34,"0,1,2; PU 0,1",16.1,provided wall-time projection,CWRU 0.6; IMS 2.2; NREL 0.3; SDUST 6.2; PU 4.7; art2real 2.0,not applicable,provided source metrics,AliNaderiii/bearing@89260b9
 Reference,phyq_nomed_noquad,34 task-seed cells,34,"0,1,2; PU 0,1",10.2,provided wall-time projection,CWRU 0.3; IMS 2.3; NREL 0.1; SDUST 2.9; PU 2.9; art2real 1.7,not applicable,provided source metrics,AliNaderiii/bearing@89260b9
 Reference,phyq_rc_imp,34 task-seed cells,34,"0,1,2; PU 0,1",18.9,provided wall-time projection,CWRU 0.7; IMS 2.4; NREL 0.3; SDUST 7.5; PU 5.9; art2real 2.0,not applicable,provided source metrics,AliNaderiii/bearing@89260b9
@@ -14,5 +14,5 @@ Reference,width_matched_twin,34 task-seed cells,34,"0,1,2; PU 0,1",10.7,provided
 Reference,classbd,34 task-seed cells,34,"0,1,2; PU 0,1",6.9,provided wall-time projection,CWRU 0.3; IMS 0.9; NREL 0.2; SDUST 2.4; PU 2.4; art2real 0.7,not applicable,provided source metrics,AliNaderiii/bearing@89260b9
 Reference,wdcnn,34 task-seed cells,34,"0,1,2; PU 0,1",2.2,provided wall-time projection,CWRU 0.0; IMS 0.1; NREL 0.1; SDUST 1.6; PU 0.3; art2real 0.1,not applicable,provided source metrics,AliNaderiii/bearing@89260b9
 Reference,drsn_cw,34 task-seed cells,34,"0,1,2; PU 0,1",5.7,provided wall-time projection,CWRU 0.3; IMS 1.2; NREL 0.2; SDUST 3.2; PU 0.7; art2real 0.2,not applicable,provided source metrics,AliNaderiii/bearing@89260b9
-H5_R3,phyq_lsl_target_trained,CWRU SDUST art2real x 3 families,per frozen cell,0-2,26.0,planned,about 9 GPU-hours per target family,1 for all paired Paper-2 arms,TO_BE_FROZEN,TO_BE_FROZEN
-TOTAL,all,planned full study,per manifest,as above,136.4,approximate,about six continuous days with plus or minus 15 percent uncertainty,1 for all paired Paper-2 arms,TO_BE_FROZEN,TO_BE_FROZEN
+H5_R3,phyq_lsl_target_trained,CWRU 4x3 + SDUST 3 + art2real 3 = 18 units x 3 families (lod_r3.yaml),54,0-2,26.0,planned,about 9 GPU-hours per target family,1 for all paired Paper-2 arms,see RUN_MANIFEST_RUNS.csv (per-run SHA-256),tag prereg-v1
+TOTAL,all,planned full study,per manifest,as above,136.4,approximate,about six continuous days with plus or minus 15 percent uncertainty,1 for all paired Paper-2 arms,see RUN_MANIFEST_RUNS.csv (per-run SHA-256),tag prereg-v1

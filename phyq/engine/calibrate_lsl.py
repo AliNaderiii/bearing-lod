@@ -115,6 +115,24 @@ def calibrate_r2(model: nn.Module, x_healthy: np.ndarray, ref_power: torch.Tenso
     # Clean target: the R1 model (R1 LSL included) on clean healthy windows, computed once.
     with torch.no_grad():
         target = torch.cat([feats(model, X[i:i + 256].to(device)) for i in range(0, n, 256)], 0)
+    # Diagnostic only (does not drive the fit): full-sample SW with fixed noise and fixed projections,
+    # before and after calibration, so that a calibration which does not reduce the objective is visible.
+    dgen = torch.Generator().manual_seed(seed + 1)
+    d_snr = torch.tensor([float(s) for s in p["snrs"]])[torch.randint(len(p["snrs"]), (n,), generator=dgen)]
+    x_diag = add_noise(X, d_snr, family, p["mode"], ref_power, gen=dgen, convention=p["convention"])
+    theta_diag = torch.randn(target.shape[1], 1024, generator=dgen)
+    theta_diag = (theta_diag / theta_diag.norm(dim=0, keepdim=True)).to(target.device)
+
+    def full_sw():
+        with torch.no_grad():
+            f = torch.cat([feats(model, x_diag[i:i + 256].to(device)) for i in range(0, n, 256)], 0)
+            if not torch.isfinite(f).all():
+                return float("nan")
+            pa, _ = torch.sort(f @ theta_diag, dim=0)
+            pb, _ = torch.sort(target @ theta_diag, dim=0)
+            return float((pa - pb).pow(2).mean())
+
+    sw_full_before = full_sw()
     opt = torch.optim.Adam(list(sp.values()), lr=float(p["lr"]))
     gen = torch.Generator().manual_seed(seed)
     snrs = torch.tensor([float(s) for s in p["snrs"]])
@@ -139,11 +157,13 @@ def calibrate_r2(model: nn.Module, x_healthy: np.ndarray, ref_power: torch.Tenso
         opt.step()
         if step % log_every == 0 or step == int(p["steps"]) - 1:
             log.append({"step": step, "sw": sw.item(), "prox": float(prox.detach()), "loss": loss.item()})
+    sw_full_after = full_sw()
     feats.close()
     for prm in model.parameters():
         prm.requires_grad_(False)
     drift = {k: float((sp[k].detach() - theta0[k]).norm()) for k in sp}
     return {"family": family, "seed": int(seed), "n_windows": int(n), "params": {k: (list(v) if isinstance(v, tuple) else v)
                                                                                for k, v in p.items()},
-            "skipped_nonfinite_steps": skipped, "log": log, "param_drift_l2": drift,
+            "skipped_nonfinite_steps": skipped, "log": log,
+            "sw_full_before": sw_full_before, "sw_full_after": sw_full_after, "param_drift_l2": drift,
             "score_parameter_names": sorted(sp)}

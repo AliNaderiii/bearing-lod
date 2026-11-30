@@ -8,7 +8,7 @@ import torch
 from torch.utils.data import DataLoader
 
 from ..data.noise import add_noise, eval_generator
-from .metrics import compute_metrics
+from .metrics import compute_metrics, no_decision_metrics
 
 
 @torch.no_grad()
@@ -25,6 +25,7 @@ def predict(model, ds, device, batch_size: int = 256, snr: Optional[float] = Non
     achieved_gsnr = []
     nonfinite_windows = 0
     n_windows = 0
+    bad_masks = []
     for b, (x, _) in enumerate(dl):
         n_windows += int(x.shape[0])
         if snr is not None:
@@ -51,11 +52,13 @@ def predict(model, ds, device, batch_size: int = 256, snr: Optional[float] = Non
                 logits = torch.nan_to_num(logits, nan=0.0, posinf=3.0e38, neginf=-3.0e38)
             p = p + torch.softmax(logits, -1)
         nonfinite_windows += int(batch_bad.sum().item())
+        bad_masks.append(batch_bad.cpu().numpy())
         out.append((p / max(1, tta_shifts)).cpu().numpy())
     probs = np.concatenate(out, 0) if out else np.zeros((0, 1))
     if return_info:
         return probs, {"achieved_gsnr_db": float(np.mean(achieved_gsnr)) if achieved_gsnr else None,
-                       "nonfinite_windows": nonfinite_windows, "n_windows": n_windows}
+                       "nonfinite_windows": nonfinite_windows, "n_windows": n_windows,
+                       "nonfinite_mask": (np.concatenate(bad_masks) if bad_masks else np.zeros(0, bool))}
     return (probs, float(np.mean(achieved_gsnr)) if achieved_gsnr else float("nan")) if return_gsnr else probs
 
 
@@ -82,6 +85,9 @@ def evaluate_grid(model, ds, device, n_classes: int, ecfg: Dict, ref_power: torc
         p = predict(model, ds, device, bs, None, ref_power=ref_power, tta_shifts=tta_shifts, amp=amp)
     res["clean"] = compute_metrics(p, y, n_classes)
     probs_store["clean"] = p
+    if report_nonfinite:                    # paper 2: no-decision metrics (non-finite window = error)
+        res["clean"].update(no_decision_metrics(p, y, n_classes, clean_info["nonfinite_mask"]))
+        probs_store["nf|clean"] = clean_info["nonfinite_mask"]
     for kind in ecfg.get("noise_types", ["white"]):
         for mode in ecfg.get("snr_modes", ["relative"]):
             for snr in ecfg.get("snrs", []):
@@ -96,7 +102,11 @@ def evaluate_grid(model, ds, device, n_classes: int, ecfg: Dict, ref_power: torc
                             "count": info["nonfinite_windows"], "denominator": info["n_windows"]}
                 else:
                     p = predict(model, ds, device, bs, snr, kind, mode, ref_power, seed, tta_shifts, amp)
-                res["noise"].setdefault(kind, {}).setdefault(mode, {})[str(snr)] = compute_metrics(p, y, n_classes)
+                m = compute_metrics(p, y, n_classes)
+                if report_nonfinite:
+                    m.update(no_decision_metrics(p, y, n_classes, info["nonfinite_mask"]))
+                    probs_store[f"nf|{kind}|{mode}|{snr}"] = info["nonfinite_mask"]
+                res["noise"].setdefault(kind, {}).setdefault(mode, {})[str(snr)] = m
                 probs_store[f"{kind}|{mode}|{snr}"] = p
     if report_nonfinite:
         def _records(obj):

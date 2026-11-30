@@ -30,14 +30,18 @@ if str(ROOT) not in sys.path:
 from phyq.suite import expand
 from phyq.utils.config import interpolate, load_yaml
 
-SUITES = ["lod_tierA", "lod_tierB_wdcnn", "lod_tierB_classbd", "lod_tierB_drsn"]
+SUITES = ["lod_tierA", "lod_tierB_wdcnn", "lod_tierB_classbd", "lod_tierB_drsn", "lod_r3"]
 TUNED = {"cwru", "ims", "nrel", "sdust"}           # paper-1 main_tuned tasks; PU = main_benchmark
 PAPER1 = {                                          # paper-2 tag -> paper-1 tag (experiment by task)
     "phyq_nomed": "phyq_nomed", "phyq_linear": "phyq_nomed_noquad", "phyq_rc_imp": "phyq_rc_imp",
     "wdcnn": "wdcnn", "classbd": "classbd", "drsn_cw": "drsn",
 }
 PARTNER = {"phyq_lsl_front": "phyq_nomed", "phyq_lsl_all": "phyq_nomed", "noquad_lsl": "phyq_linear",
-           "wdcnn_lsl": "wdcnn", "classbd_lsl": "classbd"}
+           "wdcnn_lsl": "wdcnn", "classbd_lsl": "classbd",
+           **{f"phyq_lsl_front_r3_{f}": "phyq_lsl_front" for f in ("sas1.0", "sas1.5", "classa0.1_0.01")}}
+# R3 arms may differ from phyq_lsl_front only in the training-noise family and its (G-SNR) convention.
+PARTNER_ALLOWED = {f"phyq_lsl_front_r3_{f}": ("train.noise_aug.types", "train.noise_aug.snr_convention")
+                   for f in ("sas1.0", "sas1.5", "classa0.1_0.01")}
 IGNORE_PREFIX = ("eval.", "model.score.", "paths.", "_")
 IGNORE_KEYS = {"save_checkpoint", "cuda_safe", "results_dir", "device",
                "data.root", "data.cache_dir"}          # machine-specific folders, not protocol
@@ -129,8 +133,10 @@ def run(paper1_root: Path, suites=SUITES, strict_new_keys=False):
                 row["status"] = "MISSING_PARTNER"
             else:
                 fn, fp = flatten(cfg), flatten(partner)
+                extra = PARTNER_ALLOWED.get(tag, ())
                 diff = sorted(k for k in set(fn) | set(fp)
-                              if not k.startswith(("model.score.", "_")) and not same(fn.get(k), fp.get(k)))
+                              if not k.startswith(("model.score.", "_")) and k not in extra
+                              and not same(fn.get(k), fp.get(k)))
                 row["changed"] = [{"key": k, "paper2": fn.get(k), "reference": fp.get(k)} for k in diff]
                 row["status"] = "FAIL" if diff else "OK"
         elif tag in PAPER1:

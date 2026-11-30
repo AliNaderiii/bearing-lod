@@ -26,7 +26,7 @@ if str(ROOT) not in sys.path:
 from phyq.suite import expand
 from phyq.utils.config import interpolate
 
-SUITES = ["lod_tierA", "lod_tierB_wdcnn", "lod_tierB_classbd", "lod_tierB_drsn"]
+SUITES = ["lod_tierA", "lod_tierB_wdcnn", "lod_tierB_classbd", "lod_tierB_drsn", "lod_r3"]
 MACHINE_KEYS = ("paths", "results_dir", "device")
 
 
@@ -75,15 +75,22 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--suites", nargs="+", default=SUITES)
     ap.add_argument("--out", default="docs/paper2/RUN_MANIFEST_RUNS.csv")
+    ap.add_argument("--sha-out", default="docs/paper2/RUN_MANIFEST_SHA256.txt")
     a = ap.parse_args()
     rs = list(rows(a.suites))
     out = Path(a.out)
     out.parent.mkdir(parents=True, exist_ok=True)
     with open(out, "w", newline="", encoding="utf-8") as f:
-        w = csv.DictWriter(f, fieldnames=list(rs[0]))
+        w = csv.DictWriter(f, fieldnames=list(rs[0]), lineterminator="\n")
         w.writeheader()
         w.writerows(rs)
     digest = hashlib.sha256(out.read_bytes()).hexdigest()
+    revs = sorted({r["code_revision"] for r in rs})
+    if a.sha_out:
+        Path(a.sha_out).write_text(f"{digest}  {out.as_posix()}\nruns: {len(rs)}\ncode_revision: {', '.join(revs)}\n",
+                                   encoding="utf-8", newline="\n")
+    if any(r.endswith("-dirty") for r in revs):
+        print("WARNING: working tree is dirty; the freeze manifest must be generated from a clean commit")
     print(f"{len(rs)} planned runs -> {out}  sha256 {digest}")
 
 

@@ -9,7 +9,7 @@ For each run folder (config.yaml + model.pt of an LSL model) and each target fam
 Never trains the backbone, never touches test data during calibration, never overwrites.
 
 Example (PowerShell, one line):
-  python scripts/calibrate_lsl.py --root results/lod_tierA --models phyq_lsl_front --families sas1.0 classa0.1_0.01 student3
+  python scripts/calibrate_lsl.py --root results/lod_tierA --models phyq_lsl_front --families sas1.0 sas1.5 classa0.1_0.01
 """
 from __future__ import annotations
 
@@ -32,7 +32,7 @@ from phyq.utils.config import load_yaml
 sys.path.insert(0, str(ROOT / "scripts"))
 from eval_only import evaluate_checkpoint, sha256_file  # noqa: E402
 
-CONFIRMATORY = ["sas1.0", "classa0.1_0.01", "student3"]
+CONFIRMATORY = ["sas1.0", "sas1.5", "classa0.1_0.01"]   # the three Holm-family cells (PREREG H5)
 
 
 def run_one(rd: Path, family: str, device, steps=None, batch_size=None):
@@ -67,7 +67,7 @@ def run_one(rd: Path, family: str, device, steps=None, batch_size=None):
                                     "healthy_class": data.class_names[hl], "calibration": log,
                                     "variant": cfg.get("_variant"), "model_tag": cfg.get("_model_tag")})
     print(f"  saved {out_m.name}  drift {sum(log['param_drift_l2'].values()):.4f}  "
-          f"sw {log['log'][0]['sw']:.4f} -> {log['log'][-1]['sw']:.4f}")
+          f"full-sample SW {log['sw_full_before']:.4f} -> {log['sw_full_after']:.4f}")
     return True
 
 
