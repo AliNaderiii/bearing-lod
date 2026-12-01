@@ -1,0 +1,21 @@
+21:00:57 | INFO | [cache] 200/2376 recordings
+21:00:57 | INFO | [cache] 400/2376 recordings
+21:00:57 | INFO | [cache] 600/2376 recordings
+21:00:57 | INFO | [cache] 800/2376 recordings
+21:00:57 | INFO | [cache] 1000/2376 recordings
+21:00:57 | INFO | [cache] 1200/2376 recordings
+21:00:57 | INFO | [cache] 1400/2376 recordings
+21:00:57 | INFO | [cache] 1600/2376 recordings
+21:00:57 | INFO | [cache] 1800/2376 recordings
+21:00:57 | INFO | [cache] 2000/2376 recordings
+21:00:57 | INFO | [cache] 2200/2376 recordings
+21:00:57 | INFO | [memory] cached signals 0.2 GB, RAM 7.7 GB -> load into RAM
+21:00:57 | INFO | [data] ims | time_blocks | train/val/test = 22032/4590/4600 | C=1 | fs=20000.0
+21:00:57 | WARNING |   [cuda-safe level 1] cuDNN heuristics (no benchmark), math attention, no cuFFT plan cache
+21:00:58 | INFO | [run] ims | chrono | phyq_paper | seed 1 | params 786,917 | device cuda
+21:00:59 | INFO |   [memory] ~12 MB/sample (train), free 3.22/4.00 GB -> micro-batch 64 x accum 1 (effective batch 64)
+21:01:44 | INFO |   ep   1 loss 0.7623 acc 69.8 val 65.97 (best 65.97@1)
+21:04:39 | INFO |   ep   5 loss 0.5205 acc 82.4 val 70.78 (best 77.32@2)
+21:08:20 | INFO |   ep  10 loss 0.4918 acc 83.7 val 62.15 (best 77.32@2)
+21:09:48 | INFO |   early stop at epoch 12 (best 2)
+21:12:12 | INFO | [done] clean acc 83.00 F1 82.79 | best val 77.32@2 | 527s
