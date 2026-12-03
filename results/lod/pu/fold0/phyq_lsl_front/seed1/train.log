@@ -1,0 +1,17 @@
+03:14:18 | INFO | [cache] 200/1360 recordings
+03:14:18 | INFO | [cache] 400/1360 recordings
+03:14:18 | INFO | [cache] 600/1360 recordings
+03:14:18 | INFO | [cache] 800/1360 recordings
+03:14:18 | INFO | [cache] 1000/1360 recordings
+03:14:18 | INFO | [cache] 1200/1360 recordings
+03:14:19 | INFO | [memory] cached signals 0.3 GB, RAM 7.7 GB -> load into RAM
+03:14:19 | INFO | [data] pu | group_kfold | train/val/test = 5760/960/1600 | C=1 | fs=16000.0
+03:14:19 | WARNING |   [cuda-safe level 1] cuDNN heuristics (no benchmark), math attention, no cuFFT plan cache
+03:14:19 | INFO | [run] pu | fold0 | phyq_paper | seed 1 | params 1,448,680 | device cuda
+03:14:21 | INFO |   [memory] ~70 MB/sample (train), free 3.22/4.00 GB -> micro-batch 16 x accum 2 (effective batch 32)
+03:15:35 | INFO |   ep   1 loss 0.7658 acc 67.8 val 55.59 (best 55.59@1)
+03:20:26 | INFO |   ep   5 loss 0.3047 acc 94.4 val 56.07 (best 57.04@4)
+03:26:30 | INFO |   ep  10 loss 0.2418 acc 97.0 val 56.96 (best 58.43@8)
+03:32:34 | INFO |   ep  15 loss 0.2211 acc 98.0 val 54.57 (best 58.43@8)
+03:36:13 | INFO |   early stop at epoch 18 (best 8)
+03:41:26 | INFO | [done] clean acc 58.44 F1 48.37 | best val 58.43@8 | 1311s
