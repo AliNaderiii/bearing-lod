@@ -1,0 +1,27 @@
+16:03:22 | INFO | [cache] 200/2240 recordings
+16:03:22 | INFO | [cache] 400/2240 recordings
+16:03:22 | INFO | [cache] 600/2240 recordings
+16:03:22 | INFO | [cache] 800/2240 recordings
+16:03:22 | WARNING | [skip] D:/Bearing Project/Dataset/data/Paderborn\KA08\N15_M01_F10_KA08_2.mat: Expecting matrix here
+16:03:22 | INFO | [cache] 1000/2240 recordings
+16:03:22 | INFO | [cache] 1200/2240 recordings
+16:03:22 | INFO | [cache] 1400/2240 recordings
+16:03:22 | INFO | [cache] 1600/2240 recordings
+16:03:22 | INFO | [cache] 1800/2240 recordings
+16:03:22 | INFO | [cache] 2000/2240 recordings
+16:03:22 | INFO | [cache] 2200/2240 recordings
+16:03:23 | INFO | [memory] cached signals 0.5 GB, RAM 7.7 GB -> load into RAM
+16:03:23 | INFO | [data] pu | group | train/val/test = 7040/1916/3520 | C=1 | fs=16000.0
+16:03:23 | WARNING |   [cuda-safe level 1] cuDNN heuristics (no benchmark), math attention, no cuFFT plan cache
+16:03:24 | INFO | [run] pu | art2real | classbd | seed 1 | params 67,266,076 | device cuda
+16:03:25 | INFO |   [memory] ~21 MB/sample (train), free 3.22/4.00 GB -> micro-batch 32 x accum 1 (effective batch 32)
+16:04:30 | INFO |   ep   1 loss 0.8296 acc 62.7 val 20.66 (best 20.66@1)
+16:08:40 | INFO |   ep   5 loss 0.4275 acc 88.1 val 48.47 (best 52.30@3)
+16:13:53 | INFO |   ep  10 loss 0.3739 acc 91.1 val 56.30 (best 56.30@10)
+16:19:05 | INFO |   ep  15 loss 0.3504 acc 91.8 val 52.57 (best 56.54@11)
+16:24:18 | INFO |   ep  20 loss 0.3301 acc 93.0 val 59.62 (best 60.21@17)
+16:29:30 | INFO |   ep  25 loss 0.3232 acc 93.2 val 49.01 (best 60.21@17)
+16:34:42 | INFO |   ep  30 loss 0.2999 acc 94.4 val 60.41 (best 60.41@30)
+16:39:55 | INFO |   ep  35 loss 0.2944 acc 94.4 val 60.70 (best 60.70@35)
+16:45:07 | INFO |   ep  40 loss 0.2876 acc 94.5 val 58.50 (best 60.70@35)
+16:51:46 | INFO | [done] clean acc 60.80 F1 60.79 | best val 60.70@35 | 2501s

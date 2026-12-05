@@ -1,0 +1,11 @@
+14:09:35 | INFO | [memory] cached signals 0.0 GB, RAM 7.7 GB -> load into RAM
+14:09:35 | INFO | [data] cwru | chronological | train/val/test = 1351/111/111 | C=1 | fs=12000.0
+14:09:35 | WARNING |   [cuda-safe level 1] cuDNN heuristics (no benchmark), math attention, no cuFFT plan cache
+14:09:35 | INFO | [run] cwru | within_1HP | classbd | seed 2 | params 4,269,275 | device cuda
+14:09:36 | INFO |   [memory] ~3 MB/sample (train), free 3.22/4.00 GB -> micro-batch 64 x accum 1 (effective batch 64)
+14:09:39 | INFO |   ep   1 loss 2.2879 acc 13.5 val 1.80 (best 1.80@1)
+14:09:45 | INFO |   ep   5 loss 0.6647 acc 88.1 val 83.62 (best 86.98@4)
+14:09:52 | INFO |   ep  10 loss 0.5184 acc 93.5 val 83.97 (best 93.98@8)
+14:09:59 | INFO |   ep  15 loss 0.4355 acc 96.4 val 92.30 (best 93.98@8)
+14:10:04 | INFO |   early stop at epoch 18 (best 8)
+14:10:08 | INFO | [done] clean acc 100.00 F1 100.00 | best val 93.98@8 | 26s
