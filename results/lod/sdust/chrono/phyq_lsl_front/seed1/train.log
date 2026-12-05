@@ -1,0 +1,24 @@
+04:08:37 | INFO | [cache] 200/381 recordings
+04:08:37 | INFO | [memory] cached signals 8.9 GB, RAM 7.7 GB -> memory-map from disk
+04:08:39 | INFO | [data] sdust | chronological | train/val/test = 24384/6096/6096 | C=6 | fs=25600.0
+04:08:39 | WARNING |   [cuda-safe level 1] cuDNN heuristics (no benchmark), math attention, no cuFFT plan cache
+04:08:40 | INFO | [run] sdust | chrono | phyq_paper | seed 1 | params 1,411,171 | device cuda
+04:08:41 | INFO |   [memory] ~17 MB/sample (train), free 3.22/4.00 GB -> micro-batch 64 x accum 1 (effective batch 64)
+04:10:46 | INFO |   ep   1 loss 1.9310 acc 29.7 val 45.24 (best 45.24@1)
+04:18:45 | INFO |   ep   5 loss 0.7390 acc 81.6 val 76.86 (best 77.09@4)
+04:28:27 | INFO |   ep  10 loss 0.6018 acc 87.4 val 86.44 (best 86.44@10)
+04:38:23 | INFO |   ep  15 loss 0.5412 acc 89.8 val 85.56 (best 88.63@14)
+04:48:02 | INFO |   ep  20 loss 0.5133 acc 91.1 val 89.99 (best 89.99@20)
+04:57:39 | INFO |   ep  25 loss 0.4949 acc 91.7 val 89.91 (best 90.45@22)
+05:07:20 | INFO |   ep  30 loss 0.4861 acc 91.9 val 91.24 (best 91.24@30)
+05:17:02 | INFO |   ep  35 loss 0.4594 acc 93.2 val 91.57 (best 91.77@34)
+05:26:45 | INFO |   ep  40 loss 0.4480 acc 93.5 val 92.29 (best 92.29@40)
+05:36:26 | INFO |   ep  45 loss 0.4340 acc 94.1 val 92.63 (best 92.63@45)
+05:46:07 | INFO |   ep  50 loss 0.4429 acc 93.7 val 92.68 (best 92.88@47)
+05:55:46 | INFO |   ep  55 loss 0.4175 acc 94.8 val 93.09 (best 93.19@53)
+06:05:27 | INFO |   ep  60 loss 0.4139 acc 94.9 val 93.51 (best 93.78@59)
+06:15:07 | INFO |   ep  65 loss 0.4138 acc 94.8 val 93.77 (best 93.78@59)
+06:24:42 | INFO |   ep  70 loss 0.4043 acc 95.2 val 93.99 (best 93.99@70)
+06:34:29 | INFO |   ep  75 loss 0.4091 acc 94.9 val 94.04 (best 94.11@74)
+06:44:10 | INFO |   ep  80 loss 0.4045 acc 95.1 val 94.09 (best 94.12@76)
+06:52:38 | INFO | [done] clean acc 99.70 F1 99.70 | best val 94.12@76 | 9327s

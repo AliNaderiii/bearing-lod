@@ -1,0 +1,13 @@
+14:39:29 | INFO | [cache] 200/381 recordings
+14:39:29 | INFO | [memory] cached signals 8.9 GB, RAM 7.7 GB -> memory-map from disk
+14:39:30 | INFO | [data] sdust | chronological | train/val/test = 24384/6096/6096 | C=6 | fs=25600.0
+14:39:30 | WARNING |   [cuda-safe level 1] cuDNN heuristics (no benchmark), math attention, no cuFFT plan cache
+14:39:31 | INFO | [run] sdust | chrono | phyq_paper | seed 2 | params 793,611 | device cuda
+14:39:32 | INFO |   [memory] ~13 MB/sample (train), free 3.22/4.00 GB -> micro-batch 64 x accum 1 (effective batch 64)
+14:41:04 | INFO |   ep   1 loss 1.5014 acc 49.4 val 53.32 (best 53.32@1)
+14:46:46 | INFO |   ep   5 loss 0.6146 acc 87.0 val 76.38 (best 76.38@5)
+14:52:51 | INFO |   ep  10 loss 0.5579 acc 89.4 val 82.17 (best 85.66@9)
+14:58:30 | INFO |   ep  15 loss 0.5147 acc 91.2 val 83.51 (best 89.68@14)
+15:03:57 | INFO |   ep  20 loss 0.4890 acc 92.0 val 87.83 (best 89.68@14)
+15:08:31 | INFO |   early stop at epoch 24 (best 14)
+15:15:14 | INFO | [done] clean acc 97.39 F1 97.32 | best val 89.68@14 | 1737s
