@@ -1,0 +1,41 @@
+08:48:25 | INFO | [cache] 200/381 recordings
+08:48:25 | INFO | [memory] cached signals 8.9 GB, RAM 7.7 GB -> memory-map from disk
+08:48:27 | INFO | [data] sdust | chronological | train/val/test = 24384/6096/6096 | C=6 | fs=25600.0
+08:48:27 | WARNING |   [cuda-safe level 1] cuDNN heuristics (no benchmark), math attention, no cuFFT plan cache
+08:48:27 | INFO | [run] sdust | chrono | phyq_paper | seed 2 | params 1,411,171 | device cuda
+08:48:29 | INFO |   [memory] ~17 MB/sample (train), free 3.22/4.00 GB -> micro-batch 64 x accum 1 (effective batch 64)
+08:50:45 | INFO |   ep   1 loss 1.8938 acc 33.1 val 24.97 (best 24.97@1)
+08:59:29 | INFO |   ep   5 loss 0.7360 acc 81.7 val 81.31 (best 81.31@5)
+09:10:04 | INFO |   ep  10 loss 0.5854 acc 88.3 val 76.97 (best 85.80@9)
+09:22:12 | INFO |   ep  15 loss 0.5250 acc 90.7 val 85.24 (best 86.91@13)
+09:32:55 | INFO |   ep  20 loss 0.4797 acc 92.3 val 88.65 (best 88.68@16)
+09:45:22 | INFO |   ep  25 loss 0.4626 acc 93.2 val 89.61 (best 89.61@25)
+10:01:32 | INFO |   ep  30 loss 0.4688 acc 92.9 val 89.16 (best 89.61@25)
+10:17:03 | INFO |   ep  35 loss 0.4422 acc 93.8 val 90.04 (best 90.32@33)
+10:32:45 | INFO |   ep  40 loss 0.4164 acc 94.9 val 91.63 (best 91.63@40)
+10:50:53 | INFO |   ep  45 loss 0.4179 acc 94.8 val 91.31 (best 91.90@43)
+11:04:33 | INFO |   ep  50 loss 0.4030 acc 95.3 val 91.97 (best 91.97@50)
+12:16:40 | INFO | [cache] 200/381 recordings
+12:16:43 | INFO | [memory] cached signals 8.9 GB, RAM 7.7 GB -> memory-map from disk
+12:16:47 | INFO | [data] sdust | chronological | train/val/test = 24384/6096/6096 | C=6 | fs=25600.0
+12:16:48 | WARNING |   [cuda-safe level 1] cuDNN heuristics (no benchmark), math attention, no cuFFT plan cache
+12:16:48 | INFO | [run] sdust | chrono | phyq_paper | seed 2 | params 1,411,171 | device cuda
+12:16:52 | INFO |   [memory] ~17 MB/sample (train), free 3.22/4.00 GB -> micro-batch 64 x accum 1 (effective batch 64)
+12:31:48 | INFO |   ep   1 loss 1.8957 acc 33.0 val 25.30 (best 25.30@1)
+12:40:06 | INFO |   ep   5 loss 0.7305 acc 82.0 val 75.34 (best 75.34@5)
+12:49:27 | INFO |   ep  10 loss 0.5806 acc 88.4 val 83.60 (best 83.60@10)
+12:58:35 | INFO |   ep  15 loss 0.5267 acc 90.6 val 88.34 (best 88.34@15)
+13:07:41 | INFO |   ep  20 loss 0.4739 acc 92.5 val 88.54 (best 88.54@20)
+13:17:23 | INFO |   ep  25 loss 0.4616 acc 93.1 val 89.84 (best 89.84@25)
+13:27:23 | INFO |   ep  30 loss 0.4600 acc 93.1 val 85.51 (best 90.21@28)
+13:36:29 | INFO |   ep  35 loss 0.4441 acc 93.7 val 89.79 (best 91.00@33)
+13:44:59 | INFO |   ep  40 loss 0.4163 acc 94.9 val 91.79 (best 91.79@40)
+13:53:23 | INFO |   ep  45 loss 0.4168 acc 94.8 val 90.75 (best 91.79@40)
+14:01:47 | INFO |   ep  50 loss 0.4048 acc 95.2 val 92.19 (best 92.27@48)
+14:10:12 | INFO |   ep  55 loss 0.3956 acc 95.6 val 92.31 (best 92.31@55)
+14:19:00 | INFO |   ep  60 loss 0.3981 acc 95.5 val 92.40 (best 92.76@57)
+14:27:24 | INFO |   ep  65 loss 0.3848 acc 95.9 val 93.13 (best 93.13@65)
+14:36:02 | INFO |   ep  70 loss 0.3849 acc 96.0 val 93.21 (best 93.21@70)
+14:44:26 | INFO |   ep  75 loss 0.3760 acc 96.4 val 93.14 (best 93.23@71)
+14:52:52 | INFO |   ep  80 loss 0.3773 acc 96.1 val 93.26 (best 93.26@80)
+15:01:14 | INFO | [done] clean acc 99.56 F1 99.54 | best val 93.26@80 | 9357s
